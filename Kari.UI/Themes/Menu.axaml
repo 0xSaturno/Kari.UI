@@ -1,0 +1,152 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:Kari.UI.Controls">
+
+  <ControlTheme x:Key="{x:Type Menu}" TargetType="Menu">
+    <Setter Property="controls:KariMenu.Placement" Value="BottomEdgeAlignedLeft" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    <Setter Property="FontSize" Value="{DynamicResource KariFontSizeControl}" />
+    <Setter Property="ItemsPanel">
+      <ItemsPanelTemplate>
+        <StackPanel Orientation="Horizontal" Spacing="2" />
+      </ItemsPanelTemplate>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate TargetType="Menu">
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                Padding="{TemplateBinding Padding}">
+          <ItemsPresenter x:Name="PART_ItemsPresenter"
+                          ItemsPanel="{TemplateBinding ItemsPanel}"
+                          KeyboardNavigation.TabNavigation="Continue" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type MenuFlyoutPresenter}" TargetType="MenuFlyoutPresenter">
+    <Setter Property="Background" Value="{DynamicResource KariPopupBg}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariPopupBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariPopupRadius}" />
+    <Setter Property="Padding" Value="4" />
+    <Setter Property="MinWidth" Value="176" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="MenuFlyoutPresenter">
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                Padding="{TemplateBinding Padding}"
+                BoxShadow="{DynamicResource KariToastShadow}">
+          <ScrollViewer HorizontalScrollBarVisibility="Disabled"
+                        VerticalScrollBarVisibility="Auto">
+            <ItemsPresenter x:Name="PART_ItemsPresenter"
+                            ItemsPanel="{TemplateBinding ItemsPanel}"
+                            KeyboardNavigation.TabNavigation="Continue" />
+          </ScrollViewer>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type MenuItem}" TargetType="MenuItem">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    <Setter Property="FontSize" Value="{DynamicResource KariFontSizeMenu}" />
+    <Setter Property="Padding" Value="10,6" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariCompactRadius}" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="MenuItem">
+        <Panel>
+          <Border x:Name="PART_LayoutRoot"
+                  Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{TemplateBinding CornerRadius}"
+                  Padding="{TemplateBinding Padding}">
+            <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+              <ContentPresenter x:Name="PART_IconPresenter"
+                                Grid.Column="0"
+                                Content="{TemplateBinding Icon}"
+                                Margin="0,0,8,0"
+                                VerticalAlignment="Center"
+                                IsVisible="{TemplateBinding Icon, Converter={x:Static ObjectConverters.IsNotNull}}" />
+              <ContentPresenter x:Name="PART_HeaderPresenter"
+                                Grid.Column="1"
+                                Content="{TemplateBinding Header}"
+                                ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Stretch"
+                                RecognizesAccessKey="True" />
+              <TextBlock x:Name="PART_InputGestureText"
+                         Grid.Column="2"
+                         Margin="16,0,0,0"
+                         FontSize="{DynamicResource KariFontSizeLabel}"
+                         Foreground="{DynamicResource KariTextPlaceholder}"
+                         Text="{TemplateBinding InputGesture}"
+                         VerticalAlignment="Center"
+                         IsVisible="{TemplateBinding InputGesture, Converter={x:Static ObjectConverters.IsNotNull}}" />
+              <PathIcon x:Name="PART_ChevronPath"
+                        Grid.Column="3"
+                        Width="9" Height="9"
+                        Margin="8,0,0,0"
+                        VerticalAlignment="Center"
+                        Foreground="{DynamicResource KariTextMuted}"
+                        Data="{StaticResource KariIcon.ChevronRight}"
+                        IsVisible="False" />
+            </Grid>
+          </Border>
+
+          <Popup x:Name="PART_Popup"
+                 IsOpen="{TemplateBinding IsSubMenuOpen, Mode=TwoWay}"
+                 Placement="{TemplateBinding (controls:KariMenu.Placement)}"
+                 HorizontalOffset="2"
+                 IsLightDismissEnabled="False"
+                 WindowManagerAddShadowHint="False">
+            <Border Background="{DynamicResource KariPopupBg}"
+                    BorderBrush="{DynamicResource KariPopupBorder}"
+                    BorderThickness="1"
+                    CornerRadius="{DynamicResource KariPopupRadius}"
+                    Padding="4"
+                    MinWidth="168">
+              <ScrollViewer HorizontalScrollBarVisibility="Disabled"
+                            VerticalScrollBarVisibility="Auto">
+                <ItemsPresenter x:Name="PART_ItemsPresenter"
+                                ItemsPanel="{TemplateBinding ItemsPanel}" />
+              </ScrollViewer>
+            </Border>
+          </Popup>
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:selected /template/ Border#PART_LayoutRoot, ^:pointerover /template/ Border#PART_LayoutRoot">
+      <Setter Property="Background" Value="{DynamicResource KariAccentMenuHover}" />
+    </Style>
+    <Style Selector="^:selected, ^:pointerover">
+      <Setter Property="Foreground" Value="{DynamicResource KariTextHover}" />
+    </Style>
+    <Style Selector="^:not(:empty) /template/ PathIcon#PART_ChevronPath">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="0.38" />
+      <Setter Property="Cursor" Value="Arrow" />
+    </Style>
+    <Style Selector="^.danger">
+      <Setter Property="Foreground" Value="{DynamicResource KariDangerText}" />
+    </Style>
+    <Style Selector="^.danger:selected /template/ Border#PART_LayoutRoot, ^.danger:pointerover /template/ Border#PART_LayoutRoot">
+      <Setter Property="Background" Value="{DynamicResource KariDangerBgHover}" />
+    </Style>
+    <Style Selector="^.danger:selected, ^.danger:pointerover">
+      <Setter Property="Foreground" Value="{DynamicResource KariDangerTextHover}" />
+    </Style>
+  </ControlTheme>
+
+</ResourceDictionary>

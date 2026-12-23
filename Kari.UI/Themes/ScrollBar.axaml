@@ -1,0 +1,42 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:Kari.UI.Controls">
+
+  <ControlTheme x:Key="{x:Type ScrollBar}" TargetType="ScrollBar">
+    <Setter Property="AllowAutoHide" Value="False" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Margin" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Opacity" Value="1" />
+    <Setter Property="Transitions" Value="{x:Null}" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="ScrollBar">
+        <controls:KariScrollTrack Orientation="{TemplateBinding Orientation}"
+                                  Minimum="{TemplateBinding Minimum}"
+                                  Maximum="{TemplateBinding Maximum}"
+                                  Value="{TemplateBinding Value}"
+                                  ViewportSize="{TemplateBinding ViewportSize}"
+                                  TrackHoverBrush="{DynamicResource KariOverlaySubtle}"
+                                  TrackDragBrush="{DynamicResource KariOverlayDrag}"
+                                  ThumbIdleBrush="{DynamicResource KariScrollThumbIdle}"
+                                  ThumbTrackHoverBrush="{DynamicResource KariScrollThumbTrackHover}"
+                                  ThumbHoverBrush="{DynamicResource KariScrollThumbHover}"
+                                  ThumbDragBrush="{DynamicResource KariAccent}" />
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:vertical">
+      <Setter Property="Width" Value="{DynamicResource KariScrollBarThickness}" />
+      <Setter Property="MinWidth" Value="{DynamicResource KariScrollBarThickness}" />
+      <Setter Property="MaxWidth" Value="{DynamicResource KariScrollBarThickness}" />
+      <Setter Property="MinHeight" Value="24" />
+    </Style>
+    <Style Selector="^:horizontal">
+      <Setter Property="Height" Value="{DynamicResource KariScrollBarThickness}" />
+      <Setter Property="MinHeight" Value="{DynamicResource KariScrollBarThickness}" />
+      <Setter Property="MaxHeight" Value="{DynamicResource KariScrollBarThickness}" />
+      <Setter Property="MinWidth" Value="24" />
+    </Style>
+  </ControlTheme>
+
+</ResourceDictionary>

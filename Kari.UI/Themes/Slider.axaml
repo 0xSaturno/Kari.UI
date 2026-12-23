@@ -1,0 +1,229 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:Kari.UI.Controls">
+
+  <ControlTheme x:Key="KariSliderThumb" TargetType="Thumb">
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Background" Value="{DynamicResource KariSliderThumbBg}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariAccent}" />
+    <Setter Property="BorderThickness" Value="2" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="Thumb">
+        <Panel Background="Transparent">
+          <Border x:Name="ThumbCircle"
+                  Width="13"
+                  Height="13"
+                  CornerRadius="7"
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Center"
+                  Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  BoxShadow="{DynamicResource KariSliderThumbShadow}" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:pointerover /template/ Border#ThumbCircle">
+      <Setter Property="BoxShadow" Value="{DynamicResource KariSliderThumbHoverShadow}" />
+    </Style>
+    <Style Selector="^:pressed">
+      <Setter Property="Background" Value="{DynamicResource KariAccent}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource KariAccentLight}" />
+    </Style>
+    <Style Selector="^:pressed /template/ Border#ThumbCircle">
+      <Setter Property="BoxShadow" Value="{DynamicResource KariSliderThumbPressedShadow}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type Slider}" TargetType="Slider">
+    <Setter Property="controls:SliderReset.Enabled" Value="True" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource KariAccent}" />
+    <Setter Property="Cursor" Value="Hand" />
+
+    <Style Selector="^:horizontal">
+      <Setter Property="MinHeight" Value="{DynamicResource KariSliderHeight}" />
+      <Setter Property="Height" Value="{DynamicResource KariSliderHeight}" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="Slider">
+          <Panel x:Name="SliderContainer" Background="Transparent">
+            <Border x:Name="TrackRailBg"
+                    Height="5"
+                    Margin="2,0"
+                    CornerRadius="2.5"
+                    VerticalAlignment="Center"
+                    Background="{DynamicResource KariSliderRailBg}"
+                    BorderBrush="{DynamicResource KariSliderRailBorder}"
+                    BorderThickness="1"
+                    IsHitTestVisible="False" />
+
+            <Track x:Name="PART_Track"
+                   Orientation="Horizontal"
+                   Minimum="{TemplateBinding Minimum}"
+                   Maximum="{TemplateBinding Maximum}"
+                   Value="{TemplateBinding Value, Mode=TwoWay}"
+                   IsDirectionReversed="{TemplateBinding IsDirectionReversed}">
+              <Track.DecreaseButton>
+                <RepeatButton x:Name="PART_DecreaseButton"
+                              Background="Transparent"
+                              BorderThickness="0"
+                              Padding="0"
+                              MinWidth="0"
+                              MinHeight="0"
+                              HorizontalAlignment="Stretch"
+                              VerticalAlignment="Stretch"
+                              Focusable="False"
+                              IsTabStop="False">
+                  <RepeatButton.Template>
+                    <ControlTemplate TargetType="RepeatButton">
+                      <Panel Background="Transparent">
+                        <Border x:Name="ActiveTrackFill"
+                                Height="5"
+                                Margin="2,0,0,0"
+                                CornerRadius="2.5,0,0,2.5"
+                                VerticalAlignment="Center"
+                                Background="{DynamicResource KariSliderActiveTrackBrush}" />
+                      </Panel>
+                    </ControlTemplate>
+                  </RepeatButton.Template>
+                </RepeatButton>
+              </Track.DecreaseButton>
+
+              <Track.IncreaseButton>
+                <RepeatButton x:Name="PART_IncreaseButton"
+                              Background="Transparent"
+                              BorderThickness="0"
+                              Padding="0"
+                              MinWidth="0"
+                              MinHeight="0"
+                              HorizontalAlignment="Stretch"
+                              VerticalAlignment="Stretch"
+                              Focusable="False"
+                              IsTabStop="False">
+                  <RepeatButton.Template>
+                    <ControlTemplate TargetType="RepeatButton">
+                      <Border Background="Transparent" />
+                    </ControlTemplate>
+                  </RepeatButton.Template>
+                </RepeatButton>
+              </Track.IncreaseButton>
+
+              <Track.Thumb>
+                <Thumb x:Name="PART_Thumb"
+                       Theme="{StaticResource KariSliderThumb}"
+                       Width="14"
+                       Height="22" />
+              </Track.Thumb>
+            </Track>
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+
+    <Style Selector="^:vertical">
+      <Setter Property="MinWidth" Value="{DynamicResource KariSliderHeight}" />
+      <Setter Property="Width" Value="{DynamicResource KariSliderHeight}" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="Slider">
+          <Panel x:Name="SliderContainer" Background="Transparent">
+            <Border x:Name="TrackRailBg"
+                    Width="5"
+                    Margin="0,2"
+                    CornerRadius="2.5"
+                    HorizontalAlignment="Center"
+                    Background="{DynamicResource KariSliderRailBg}"
+                    BorderBrush="{DynamicResource KariSliderRailBorder}"
+                    BorderThickness="1"
+                    IsHitTestVisible="False" />
+
+            <Track x:Name="PART_Track"
+                   Orientation="Vertical"
+                   Minimum="{TemplateBinding Minimum}"
+                   Maximum="{TemplateBinding Maximum}"
+                   Value="{TemplateBinding Value, Mode=TwoWay}"
+                   IsDirectionReversed="{TemplateBinding IsDirectionReversed}">
+              <Track.DecreaseButton>
+                <RepeatButton x:Name="PART_DecreaseButton"
+                              Background="Transparent"
+                              BorderThickness="0"
+                              Padding="0"
+                              MinWidth="0"
+                              MinHeight="0"
+                              HorizontalAlignment="Stretch"
+                              VerticalAlignment="Stretch"
+                              Focusable="False"
+                              IsTabStop="False">
+                  <RepeatButton.Template>
+                    <ControlTemplate TargetType="RepeatButton">
+                      <Panel Background="Transparent">
+                        <Border x:Name="ActiveTrackFill"
+                                Width="5"
+                                Margin="0,0,0,2"
+                                CornerRadius="0,0,2.5,2.5"
+                                HorizontalAlignment="Center"
+                                Background="{DynamicResource KariSliderActiveTrackVerticalBrush}" />
+                      </Panel>
+                    </ControlTemplate>
+                  </RepeatButton.Template>
+                </RepeatButton>
+              </Track.DecreaseButton>
+
+              <Track.IncreaseButton>
+                <RepeatButton x:Name="PART_IncreaseButton"
+                              Background="Transparent"
+                              BorderThickness="0"
+                              Padding="0"
+                              MinWidth="0"
+                              MinHeight="0"
+                              HorizontalAlignment="Stretch"
+                              VerticalAlignment="Stretch"
+                              Focusable="False"
+                              IsTabStop="False">
+                  <RepeatButton.Template>
+                    <ControlTemplate TargetType="RepeatButton">
+                      <Border Background="Transparent" />
+                    </ControlTemplate>
+                  </RepeatButton.Template>
+                </RepeatButton>
+              </Track.IncreaseButton>
+
+              <Track.Thumb>
+                <Thumb x:Name="PART_Thumb"
+                       Theme="{StaticResource KariSliderThumb}"
+                       Width="22"
+                       Height="14" />
+              </Track.Thumb>
+            </Track>
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+
+    <Style Selector="^:pointerover /template/ Border#TrackRailBg">
+      <Setter Property="Background" Value="{DynamicResource KariSliderRailBgHover}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource KariSliderRailBorderHover}" />
+    </Style>
+    <Style Selector="^:pointerover /template/ Thumb#PART_Thumb">
+      <Setter Property="Background" Value="{DynamicResource KariSliderThumbBgHover}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource KariAccentText}" />
+    </Style>
+    <Style Selector="^:pressed /template/ Thumb#PART_Thumb">
+      <Setter Property="Background" Value="{DynamicResource KariAccent}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource KariAccentLight}" />
+    </Style>
+    <Style Selector="^:focus-visible /template/ Border#TrackRailBg">
+      <Setter Property="BorderBrush" Value="{DynamicResource KariAccent}" />
+    </Style>
+    <Style Selector="^:focus-visible /template/ Thumb#PART_Thumb">
+      <Setter Property="Background" Value="{DynamicResource KariAccent}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource KariAccentLight}" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="0.4" />
+    </Style>
+  </ControlTheme>
+
+</ResourceDictionary>

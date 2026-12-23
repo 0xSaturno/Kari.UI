@@ -1,0 +1,224 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <ControlTheme x:Key="KariSpinRepeatButton" TargetType="RepeatButton">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextMuted}" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="RepeatButton">
+        <Border x:Name="SpinBtnRoot"
+                Background="{TemplateBinding Background}">
+          <ContentPresenter Content="{TemplateBinding Content}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource KariOverlayControlHover}" />
+      <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    </Style>
+    <Style Selector="^:pressed">
+      <Setter Property="Background" Value="{DynamicResource KariAccentSelection}" />
+      <Setter Property="Foreground" Value="{DynamicResource KariAccentText}" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="0.28" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type ButtonSpinner}" TargetType="ButtonSpinner">
+    <Setter Property="MinHeight" Value="{DynamicResource KariControlHeight}" />
+    <Setter Property="MinWidth" Value="76" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariControlRadius}" />
+    <Setter Property="Background" Value="{DynamicResource KariInputBg}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariBorderControl}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="ButtonSpinner">
+        <Panel>
+          <Border x:Name="BorderRoot"
+                  Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{TemplateBinding CornerRadius}"
+                  ClipToBounds="True">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+              <Border Grid.Column="0"
+                      Width="{DynamicResource KariStepperButtonWidth}"
+                      Background="{DynamicResource KariStepperCapBg}"
+                      BorderBrush="{DynamicResource KariDivider}"
+                      BorderThickness="0,0,1,0"
+                      IsVisible="{TemplateBinding ShowButtonSpinner}">
+                <RepeatButton x:Name="PART_DecreaseButton"
+                              Theme="{StaticResource KariSpinRepeatButton}"
+                              IsTabStop="False"
+                              Focusable="False">
+                  <PathIcon Width="9" Height="9"
+                            IsHitTestVisible="False"
+                            Foreground="{Binding $parent[RepeatButton].Foreground}"
+                            Data="M4,11 H20 V13.2 H4 Z" />
+                </RepeatButton>
+              </Border>
+  
+              <ContentPresenter x:Name="PART_ContentPresenter"
+                                Grid.Column="1"
+                                Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                VerticalAlignment="Center" />
+  
+              <Border Grid.Column="2"
+                      Width="{DynamicResource KariStepperButtonWidth}"
+                      Background="{DynamicResource KariStepperCapBg}"
+                      BorderBrush="{DynamicResource KariDivider}"
+                      BorderThickness="1,0,0,0"
+                      IsVisible="{TemplateBinding ShowButtonSpinner}">
+                <RepeatButton x:Name="PART_IncreaseButton"
+                              Theme="{StaticResource KariSpinRepeatButton}"
+                              IsTabStop="False"
+                              Focusable="False">
+                  <PathIcon Width="9" Height="9"
+                            IsHitTestVisible="False"
+                            Foreground="{Binding $parent[RepeatButton].Foreground}"
+                            Data="M11,4 H13.2 V11 H20 V13.2 H13.2 V20 H11 V13.2 H4 V11 H11 Z" />
+                </RepeatButton>
+              </Border>
+            </Grid>
+          </Border>
+          <!-- The square − / + caps cover the border's rounded corners, so draw it again on top -->
+          <Border BorderBrush="{Binding #BorderRoot.BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{TemplateBinding CornerRadius}"
+                  IsHitTestVisible="False" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:pointerover /template/ Border#BorderRoot">
+      <Setter Property="Background" Value="{DynamicResource KariInputBgHover}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource KariBorderHover}" />
+    </Style>
+    <Style Selector="^:focus-within /template/ Border#BorderRoot">
+      <Setter Property="Background" Value="{DynamicResource KariInputBgFocus}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource KariAccent}" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource KariDisabledOpacity}" />
+    </Style>
+    <!-- Dimmed once as a whole; the disabled parts must not dim themselves again -->
+    <Style Selector="^:disabled /template/ RepeatButton">
+      <Setter Property="Opacity" Value="1" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type NumericUpDown}" TargetType="NumericUpDown">
+    <Setter Property="MinHeight" Value="{DynamicResource KariControlHeight}" />
+    <Setter Property="Height" Value="{DynamicResource KariControlHeight}" />
+    <Setter Property="MinWidth" Value="78" />
+    <Setter Property="Padding" Value="4,0" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariControlRadius}" />
+    <Setter Property="FontSize" Value="{DynamicResource KariFontSizeControl}" />
+    <Setter Property="FontFamily" Value="{DynamicResource KariFontMono}" />
+    <Setter Property="Background" Value="{DynamicResource KariInputBg}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariBorderControl}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="NumericUpDown">
+        <ButtonSpinner x:Name="PART_Spinner"
+                       Background="{TemplateBinding Background}"
+                       BorderBrush="{TemplateBinding BorderBrush}"
+                       BorderThickness="{TemplateBinding BorderThickness}"
+                       CornerRadius="{TemplateBinding CornerRadius}"
+                       AllowSpin="{TemplateBinding AllowSpin}"
+                       ShowButtonSpinner="{TemplateBinding ShowButtonSpinner}"
+                       ButtonSpinnerLocation="{TemplateBinding ButtonSpinnerLocation}"
+                       HorizontalContentAlignment="Stretch"
+                       VerticalContentAlignment="Stretch"
+                       DataValidationErrors.Errors="{TemplateBinding (DataValidationErrors.Errors)}">
+          <TextBox x:Name="PART_TextBox"
+                   MinWidth="0"
+                   MinHeight="0"
+                   Padding="{TemplateBinding Padding}"
+                   Background="Transparent"
+                   BorderThickness="0"
+                   Foreground="{TemplateBinding Foreground}"
+                   FontFamily="{TemplateBinding FontFamily}"
+                   FontSize="{TemplateBinding FontSize}"
+                   FontWeight="{TemplateBinding FontWeight}"
+                   HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                   VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                   Text="{TemplateBinding Text}"
+                   Watermark="{TemplateBinding Watermark}"
+                   IsReadOnly="{TemplateBinding IsReadOnly}"
+                   AcceptsReturn="False"
+                   TextWrapping="NoWrap"
+                   SelectionBrush="{DynamicResource KariAccentTextSelection}"
+                   SelectionForegroundBrush="{DynamicResource KariTextOnAccent}"
+                   CaretBrush="{DynamicResource KariAccent}">
+            <TextBox.Template>
+              <ControlTemplate TargetType="TextBox">
+                <ScrollViewer x:Name="PART_ScrollViewer"
+                              HorizontalScrollBarVisibility="Hidden"
+                              VerticalScrollBarVisibility="Hidden"
+                              AllowAutoHide="True">
+                  <Panel Margin="{TemplateBinding Padding}" VerticalAlignment="Center">
+                    <TextBlock x:Name="PART_Watermark"
+                               Text="{TemplateBinding Watermark}"
+                               Foreground="{DynamicResource KariTextPlaceholder}"
+                               HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                               VerticalAlignment="Center"
+                               IsVisible="{TemplateBinding Text, Converter={x:Static StringConverters.IsNullOrEmpty}}" />
+                    <TextPresenter x:Name="PART_TextPresenter"
+                                   Text="{TemplateBinding Text, Mode=TwoWay}"
+                                   CaretIndex="{TemplateBinding CaretIndex}"
+                                   SelectionStart="{TemplateBinding SelectionStart}"
+                                   SelectionEnd="{TemplateBinding SelectionEnd}"
+                                   TextAlignment="{TemplateBinding TextAlignment}"
+                                   TextWrapping="{TemplateBinding TextWrapping}"
+                                   LineHeight="{TemplateBinding LineHeight}"
+                                   LetterSpacing="{TemplateBinding LetterSpacing}"
+                                   PasswordChar="{TemplateBinding PasswordChar}"
+                                   RevealPassword="{TemplateBinding RevealPassword}"
+                                   SelectionBrush="{TemplateBinding SelectionBrush}"
+                                   SelectionForegroundBrush="{TemplateBinding SelectionForegroundBrush}"
+                                   CaretBrush="{TemplateBinding CaretBrush}"
+                                   HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                   VerticalAlignment="Center" />
+                  </Panel>
+                </ScrollViewer>
+              </ControlTemplate>
+            </TextBox.Template>
+          </TextBox>
+        </ButtonSpinner>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource KariDisabledOpacity}" />
+    </Style>
+    <!-- Dimmed once as a whole; the disabled parts must not dim themselves again -->
+    <Style Selector="^:disabled /template/ ButtonSpinner#PART_Spinner, ^:disabled /template/ TextBox#PART_TextBox">
+      <Setter Property="Opacity" Value="1" />
+    </Style>
+  </ControlTheme>
+
+</ResourceDictionary>

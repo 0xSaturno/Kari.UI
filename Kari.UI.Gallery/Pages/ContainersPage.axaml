@@ -1,0 +1,62 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:kari="using:Kari.UI.Controls"
+             x:Class="Kari.UI.Gallery.Pages.ContainersPage">
+  <StackPanel Spacing="12">
+
+    <kari:KariCard Header="KariCard" Icon="{StaticResource KariIcon.Layers}" IconBrush="{DynamicResource KariAccent}">
+      <kari:KariCard.HeaderRightContent>
+        <Button Classes="studioBtn" Content="HeaderRightContent" />
+      </kari:KariCard.HeaderRightContent>
+      <TextBlock Text="Header, Icon, IconBrush and HeaderRightContent." />
+    </kari:KariCard>
+
+    <Border Classes="inspectorCard">
+      <TextBlock Text="Border.inspectorCard / Border.kariCard" />
+    </Border>
+
+    <Expander Header="Expander" IsExpanded="True">
+      <TextBlock Text="Expanded content" />
+    </Expander>
+    <Expander Header="Expander, collapsed">
+      <TextBlock Text="Expanded content" />
+    </Expander>
+    <Expander Header="Expander, disabled" IsEnabled="False" />
+
+    <Grid ColumnDefinitions="*,12,*">
+      <kari:KariCard Header="TabControl">
+        <TabControl>
+          <TabItem Header="Bones"><TextBlock Text="Bones content" /></TabItem>
+          <TabItem Header="Slots"><TextBlock Text="Slots content" /></TabItem>
+          <TabItem Header="Disabled" IsEnabled="False" />
+        </TabControl>
+      </kari:KariCard>
+      <kari:KariCard Grid.Column="2" Header="TabControl.segmented + TabItem.segmented">
+        <TabControl Classes="segmented">
+          <TabItem Classes="segmented" Header="Bones"><TextBlock Text="Bones content" /></TabItem>
+          <TabItem Classes="segmented" Header="Slots"><TextBlock Text="Slots content" /></TabItem>
+          <TabItem Classes="segmented" Header="Disabled" IsEnabled="False" />
+        </TabControl>
+      </kari:KariCard>
+    </Grid>
+
+    <kari:KariCard Header="ScrollViewer (KariScrollTrack, always visible)">
+      <ScrollViewer Height="110" HorizontalScrollBarVisibility="Auto">
+        <Border Width="1600" Height="400" Background="{DynamicResource KariAccentHeroGradient}" CornerRadius="{DynamicResource KariCardRadius}" />
+      </ScrollViewer>
+    </kari:KariCard>
+
+    <kari:KariCard Header="GridSplitter">
+      <Grid ColumnDefinitions="*,4,*" Height="70">
+        <Border Background="{DynamicResource KariSurface0}" />
+        <GridSplitter Grid.Column="1" />
+        <Border Grid.Column="2" Background="{DynamicResource KariSurface2}" />
+      </Grid>
+    </kari:KariCard>
+
+    <kari:KariCard Header="Separator">
+      <Separator />
+    </kari:KariCard>
+
+  </StackPanel>
+</UserControl>

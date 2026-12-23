@@ -1,0 +1,119 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:Kari.UI.Controls">
+
+  <ControlTheme x:Key="{x:Type controls:KariToastHost}" TargetType="controls:KariToastHost">
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Bottom" />
+    <Setter Property="Margin" Value="16,0,16,32" />
+    <Setter Property="MaxWidth" Value="640" />
+    <Setter Property="IsHitTestVisible" Value="False" />
+    <Setter Property="Background" Value="{DynamicResource KariToastBg}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariAccentBorderSubtle}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="Padding" Value="12,7" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="controls:KariToastHost">
+        <Border x:Name="PART_ToastBorder"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                Padding="{TemplateBinding Padding}"
+                BoxShadow="{DynamicResource KariToastShadow}"
+                IsVisible="{TemplateBinding IsToastOpen}"
+                Opacity="{TemplateBinding ToastOpacity}">
+          <Border.Transitions>
+            <Transitions>
+              <DoubleTransition Property="Opacity" Duration="0:0:0.15" />
+            </Transitions>
+          </Border.Transitions>
+
+          <Grid ColumnDefinitions="Auto,Auto,Auto,*" VerticalAlignment="Center">
+            <Panel Grid.Column="0" Width="16" Height="16" Margin="0,0,9,0" VerticalAlignment="Center">
+              <PathIcon x:Name="PART_IconUndo" Width="14" Height="14"
+                        Data="{StaticResource KariIcon.Undo}"
+                        Foreground="{DynamicResource KariSemanticWarning}"
+                        IsVisible="False" />
+              <PathIcon x:Name="PART_IconRedo" Width="14" Height="14"
+                        Data="{StaticResource KariIcon.Redo}"
+                        Foreground="{DynamicResource KariAccent}"
+                        IsVisible="False" />
+              <PathIcon x:Name="PART_IconSuccess" Width="14" Height="14"
+                        Data="{StaticResource KariIcon.Check}"
+                        Foreground="{DynamicResource KariSemanticSuccess}"
+                        IsVisible="False" />
+              <PathIcon x:Name="PART_IconWarning" Width="14" Height="14"
+                        Data="{StaticResource KariIcon.Warning}"
+                        Foreground="{DynamicResource KariSemanticDanger}"
+                        IsVisible="False" />
+              <PathIcon x:Name="PART_IconInfo" Width="14" Height="14"
+                        Data="{StaticResource KariIcon.Info}"
+                        Foreground="{DynamicResource KariAccentText}"
+                        IsVisible="False" />
+            </Panel>
+
+            <TextBlock Grid.Column="1"
+                       Text="{TemplateBinding BadgeText}"
+                       FontSize="{DynamicResource KariFontSizeBadge}"
+                       FontWeight="Bold"
+                       LetterSpacing="0.8"
+                       Foreground="{DynamicResource KariTextPrimary}"
+                       Margin="0,0,9,0"
+                       VerticalAlignment="Center" />
+
+            <Border Grid.Column="2"
+                    Width="1"
+                    Height="12"
+                    Background="{DynamicResource KariOverlayDivider}"
+                    Margin="0,0,9,0"
+                    VerticalAlignment="Center" />
+
+            <TextBlock Grid.Column="3"
+                       Text="{TemplateBinding Message}"
+                       FontSize="{DynamicResource KariFontSizeMenu}"
+                       Foreground="{DynamicResource KariTextSecondary}"
+                       TextWrapping="Wrap"
+                       MaxLines="2"
+                       TextTrimming="CharacterEllipsis"
+                       VerticalAlignment="Center" />
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:undo">
+      <Setter Property="BorderBrush" Value="{DynamicResource KariSemanticWarningBorder}" />
+    </Style>
+    <Style Selector="^:undo /template/ PathIcon#PART_IconUndo">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+
+    <Style Selector="^:redo">
+      <Setter Property="BorderBrush" Value="{DynamicResource KariAccentBorder}" />
+    </Style>
+    <Style Selector="^:redo /template/ PathIcon#PART_IconRedo">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+
+    <Style Selector="^:success">
+      <Setter Property="BorderBrush" Value="{DynamicResource KariSemanticSuccessBorder}" />
+    </Style>
+    <Style Selector="^:success /template/ PathIcon#PART_IconSuccess">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+
+    <Style Selector="^:warning">
+      <Setter Property="BorderBrush" Value="{DynamicResource KariSemanticDangerBorder}" />
+    </Style>
+    <Style Selector="^:warning /template/ PathIcon#PART_IconWarning">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+
+    <Style Selector="^:info /template/ PathIcon#PART_IconInfo">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+  </ControlTheme>
+
+</ResourceDictionary>

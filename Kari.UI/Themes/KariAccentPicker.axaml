@@ -1,0 +1,53 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:Kari.UI.Controls">
+
+  <ControlTheme x:Key="{x:Type controls:KariAccentPicker}" TargetType="controls:KariAccentPicker">
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="controls:KariAccentPicker">
+        <StackPanel Spacing="10">
+          <!-- Curated Accent Presets -->
+          <WrapPanel x:Name="PART_PresetsPanel" Orientation="Horizontal" />
+
+          <!-- Custom Hue Spectrum + Hex Entry -->
+          <Grid ColumnDefinitions="Auto,*,Auto,Auto" VerticalAlignment="Center">
+            <Border Grid.Column="0"
+                    Width="26"
+                    Height="26"
+                    CornerRadius="{DynamicResource KariControlRadius}"
+                    Background="{TemplateBinding ActiveBrush}"
+                    BorderBrush="{DynamicResource KariOverlayBorder}"
+                    BorderThickness="1"
+                    Margin="0,0,10,0"
+                    ToolTip.Tip="Active accent color" />
+
+            <controls:KariHueStrip x:Name="PART_HueStrip"
+                                   Grid.Column="1"
+                                   Margin="0,0,10,0"
+                                   VerticalAlignment="Center"
+                                   ToolTip.Tip="Drag to pick any custom accent hue" />
+
+            <TextBox x:Name="PART_HexBox"
+                     Grid.Column="2"
+                     Width="86"
+                     Margin="0,0,6,0"
+                     FontFamily="{DynamicResource KariFontMono}"
+                     HorizontalContentAlignment="Center"
+                     Watermark="#38BDF8"
+                     ToolTip.Tip="Hex accent color (e.g. #38BDF8)" />
+
+            <Button x:Name="PART_ResetButton"
+                    Grid.Column="3"
+                    Classes="studioBtn"
+                    Height="{DynamicResource KariControlHeight}"
+                    Padding="10,0"
+                    Content="Reset"
+                    ToolTip.Tip="Reset to default Sky accent" />
+          </Grid>
+        </StackPanel>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+</ResourceDictionary>

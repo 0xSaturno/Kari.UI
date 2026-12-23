@@ -1,0 +1,215 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- ======================================================================= -->
+  <!-- Kari.UI — Surface, Border, Text & Semantic Design Tokens                -->
+  <!-- Accent tokens live in Tokens/Accents/*.axaml for 1-line accent swaps.   -->
+  <!-- ======================================================================= -->
+
+  <!-- Core Surface Colors -->
+  <Color x:Key="KariCanvasBgColor">#0B0E15</Color>
+  <Color x:Key="KariTitleBarBgColor">#12151D</Color>
+  <Color x:Key="KariTitleBarBorderColor">#202636</Color>
+  <Color x:Key="KariSurface0Color">#0F131C</Color>
+  <Color x:Key="KariSurface1Color">#131722</Color>
+  <Color x:Key="KariSurface2Color">#171B24</Color>
+  <Color x:Key="KariPopupBgColor">#181D28</Color>
+  <Color x:Key="KariToastBgColor">#EE131824</Color>
+
+  <!-- Interactive Input & Button Surfaces -->
+  <Color x:Key="KariInputBgColor">#1B202C</Color>
+  <Color x:Key="KariInputBgHoverColor">#232938</Color>
+  <Color x:Key="KariInputBgFocusColor">#202736</Color>
+  <Color x:Key="KariStepperCapBgColor">#141925</Color>
+
+  <Color x:Key="KariButtonBgColor">#1B2130</Color>
+  <Color x:Key="KariButtonGridBgColor">#182030</Color>
+  <Color x:Key="KariButtonBgHoverColor">#232E45</Color>
+  <Color x:Key="KariButtonBgPressedColor">#1C263A</Color>
+  <Color x:Key="KariButtonBorderColor">#2C354A</Color>
+  <Color x:Key="KariButtonGridBorderColor">#2A344B</Color>
+  <Color x:Key="KariButtonBorderHoverColor">#485B80</Color>
+
+  <Color x:Key="KariTextBoxBgColor">#161B26</Color>
+  <Color x:Key="KariTextBoxBgHoverColor">#1C2230</Color>
+  <Color x:Key="KariTextBoxBgFocusColor">#1A2130</Color>
+
+  <Color x:Key="KariCheckBoxBgColor">#181D29</Color>
+  <Color x:Key="KariCheckBoxBgHoverColor">#22293A</Color>
+
+  <Color x:Key="KariSliderRailBgColor">#1C2333</Color>
+  <Color x:Key="KariSliderRailBgHoverColor">#232B3E</Color>
+
+  <Color x:Key="KariListZebraOddColor">#151B28</Color>
+  <Color x:Key="KariListRowHoverColor">#1E273B</Color>
+
+  <!-- Borders & Dividers -->
+  <Color x:Key="KariBorderSubtleColor">#242C3E</Color>
+  <Color x:Key="KariBorderControlColor">#30394F</Color>
+  <Color x:Key="KariBorderHoverColor">#4B5878</Color>
+  <Color x:Key="KariDividerColor">#2A3348</Color>
+  <Color x:Key="KariPopupBorderColor">#3B4763</Color>
+  <Color x:Key="KariFlyoutBorderColor">#2A344B</Color>
+  <Color x:Key="KariScrubBorderColor">#2B3347</Color>
+  <Color x:Key="KariTextBoxBorderColor">#2C354B</Color>
+  <Color x:Key="KariTextBoxBorderHoverColor">#465474</Color>
+  <Color x:Key="KariCheckBoxBorderColor">#3C4760</Color>
+  <Color x:Key="KariCheckBoxBorderHoverColor">#5B6B8F</Color>
+  <Color x:Key="KariSliderRailBorderColor">#2E3850</Color>
+  <Color x:Key="KariSliderRailBorderHoverColor">#465578</Color>
+  <Color x:Key="KariMenuSeparatorColor">#334059</Color>
+  <Color x:Key="KariSplitterColor">#1D2230</Color>
+
+  <!-- Text Hierarchy -->
+  <Color x:Key="KariTextPrimaryColor">#E2E8F0</Color>
+  <Color x:Key="KariTextSecondaryColor">#CBD5E1</Color>
+  <Color x:Key="KariTextMutedColor">#94A3B8</Color>
+  <Color x:Key="KariTextNavMutedColor">#8E9BB2</Color>
+  <Color x:Key="KariTextIconMutedColor">#A8B5C9</Color>
+  <Color x:Key="KariTextPlaceholderColor">#64748B</Color>
+  <Color x:Key="KariTextBrightColor">#F1F5F9</Color>
+  <Color x:Key="KariTextHoverColor">#F8FAFC</Color>
+  <Color x:Key="KariTextOnAccentColor">#FFFFFF</Color>
+
+  <!-- Semantic Accents -->
+  <Color x:Key="KariSemanticWarningColor">#FBBF24</Color>
+  <Color x:Key="KariSemanticWarningBorderColor">#88FBBF24</Color>
+  <Color x:Key="KariSemanticSuccessColor">#34D399</Color>
+  <Color x:Key="KariSemanticSuccessBorderColor">#8834D399</Color>
+  <Color x:Key="KariSemanticDangerColor">#F87171</Color>
+  <Color x:Key="KariSemanticDangerBorderColor">#88F87171</Color>
+  <Color x:Key="KariSemanticPurpleColor">#A78BFA</Color>
+  <Color x:Key="KariDangerBgHoverColor">#2CEF4444</Color>
+  <Color x:Key="KariDangerSurfaceHoverColor">#2D1B22</Color>
+  <Color x:Key="KariDangerSurfacePressedColor">#3B1E28</Color>
+  <Color x:Key="KariDangerSurfaceBorderHoverColor">#7F3A44</Color>
+  <Color x:Key="KariDangerSurfaceBorderPressedColor">#EF4444</Color>
+  <Color x:Key="KariDangerTextColor">#FCA5A5</Color>
+  <Color x:Key="KariDangerTextPressedColor">#FECACA</Color>
+  <Color x:Key="KariDangerTextHoverColor">#FEE2E2</Color>
+
+  <!-- Translucent Overlays & Scrollbar Neutral Tones -->
+  <Color x:Key="KariOverlaySubtleColor">#14FFFFFF</Color>
+  <Color x:Key="KariOverlayHoverSoftColor">#18FFFFFF</Color>
+  <Color x:Key="KariOverlayIconHoverColor">#1CFFFFFF</Color>
+  <Color x:Key="KariOverlayDragColor">#1EFFFFFF</Color>
+  <Color x:Key="KariOverlayChipHoverColor">#20FFFFFF</Color>
+  <Color x:Key="KariOverlayHoverColor">#22FFFFFF</Color>
+  <Color x:Key="KariOverlayControlHoverColor">#24FFFFFF</Color>
+  <Color x:Key="KariOverlayBorderColor">#2CFFFFFF</Color>
+  <Color x:Key="KariOverlayDividerColor">#30FFFFFF</Color>
+  <Color x:Key="KariSweepBrushColor">#B3FFFFFF</Color>
+
+  <Color x:Key="KariScrollThumbIdleColor">#885A6B88</Color>
+  <Color x:Key="KariScrollThumbTrackHoverColor">#C07E93B8</Color>
+  <Color x:Key="KariScrollThumbHoverColor">#E69EB5DC</Color>
+
+  <Color x:Key="KariSliderThumbBgColor">#E2E8F0</Color>
+  <Color x:Key="KariSliderThumbBgHoverColor">#FFFFFF</Color>
+
+  <!-- Surface Brushes -->
+  <SolidColorBrush x:Key="KariCanvasBg" Color="{StaticResource KariCanvasBgColor}" />
+  <SolidColorBrush x:Key="KariTitleBarBg" Color="{StaticResource KariTitleBarBgColor}" />
+  <SolidColorBrush x:Key="KariTitleBarBorder" Color="{StaticResource KariTitleBarBorderColor}" />
+  <SolidColorBrush x:Key="KariSurface0" Color="{StaticResource KariSurface0Color}" />
+  <SolidColorBrush x:Key="KariSurface1" Color="{StaticResource KariSurface1Color}" />
+  <SolidColorBrush x:Key="KariSurface2" Color="{StaticResource KariSurface2Color}" />
+  <SolidColorBrush x:Key="KariPopupBg" Color="{StaticResource KariPopupBgColor}" />
+  <SolidColorBrush x:Key="KariToastBg" Color="{StaticResource KariToastBgColor}" />
+
+  <SolidColorBrush x:Key="KariInputBg" Color="{StaticResource KariInputBgColor}" />
+  <SolidColorBrush x:Key="KariInputBgHover" Color="{StaticResource KariInputBgHoverColor}" />
+  <SolidColorBrush x:Key="KariInputBgFocus" Color="{StaticResource KariInputBgFocusColor}" />
+  <SolidColorBrush x:Key="KariStepperCapBg" Color="{StaticResource KariStepperCapBgColor}" />
+
+  <SolidColorBrush x:Key="KariButtonBg" Color="{StaticResource KariButtonBgColor}" />
+  <SolidColorBrush x:Key="KariButtonGridBg" Color="{StaticResource KariButtonGridBgColor}" />
+  <SolidColorBrush x:Key="KariButtonBgHover" Color="{StaticResource KariButtonBgHoverColor}" />
+  <SolidColorBrush x:Key="KariButtonBgPressed" Color="{StaticResource KariButtonBgPressedColor}" />
+  <SolidColorBrush x:Key="KariButtonBorder" Color="{StaticResource KariButtonBorderColor}" />
+  <SolidColorBrush x:Key="KariButtonGridBorder" Color="{StaticResource KariButtonGridBorderColor}" />
+  <SolidColorBrush x:Key="KariButtonBorderHover" Color="{StaticResource KariButtonBorderHoverColor}" />
+
+  <SolidColorBrush x:Key="KariTextBoxBg" Color="{StaticResource KariTextBoxBgColor}" />
+  <SolidColorBrush x:Key="KariTextBoxBgHover" Color="{StaticResource KariTextBoxBgHoverColor}" />
+  <SolidColorBrush x:Key="KariTextBoxBgFocus" Color="{StaticResource KariTextBoxBgFocusColor}" />
+
+  <SolidColorBrush x:Key="KariCheckBoxBg" Color="{StaticResource KariCheckBoxBgColor}" />
+  <SolidColorBrush x:Key="KariCheckBoxBgHover" Color="{StaticResource KariCheckBoxBgHoverColor}" />
+
+  <SolidColorBrush x:Key="KariSliderRailBg" Color="{StaticResource KariSliderRailBgColor}" />
+  <SolidColorBrush x:Key="KariSliderRailBgHover" Color="{StaticResource KariSliderRailBgHoverColor}" />
+
+  <SolidColorBrush x:Key="KariListZebraOdd" Color="{StaticResource KariListZebraOddColor}" />
+  <SolidColorBrush x:Key="KariListRowHover" Color="{StaticResource KariListRowHoverColor}" />
+
+  <!-- Border Brushes -->
+  <SolidColorBrush x:Key="KariBorderSubtle" Color="{StaticResource KariBorderSubtleColor}" />
+  <SolidColorBrush x:Key="KariBorderControl" Color="{StaticResource KariBorderControlColor}" />
+  <SolidColorBrush x:Key="KariBorderHover" Color="{StaticResource KariBorderHoverColor}" />
+  <SolidColorBrush x:Key="KariDivider" Color="{StaticResource KariDividerColor}" />
+  <SolidColorBrush x:Key="KariPopupBorder" Color="{StaticResource KariPopupBorderColor}" />
+  <SolidColorBrush x:Key="KariFlyoutBorder" Color="{StaticResource KariFlyoutBorderColor}" />
+  <SolidColorBrush x:Key="KariScrubBorder" Color="{StaticResource KariScrubBorderColor}" />
+  <SolidColorBrush x:Key="KariTextBoxBorder" Color="{StaticResource KariTextBoxBorderColor}" />
+  <SolidColorBrush x:Key="KariTextBoxBorderHover" Color="{StaticResource KariTextBoxBorderHoverColor}" />
+  <SolidColorBrush x:Key="KariCheckBoxBorder" Color="{StaticResource KariCheckBoxBorderColor}" />
+  <SolidColorBrush x:Key="KariCheckBoxBorderHover" Color="{StaticResource KariCheckBoxBorderHoverColor}" />
+  <SolidColorBrush x:Key="KariSliderRailBorder" Color="{StaticResource KariSliderRailBorderColor}" />
+  <SolidColorBrush x:Key="KariSliderRailBorderHover" Color="{StaticResource KariSliderRailBorderHoverColor}" />
+  <SolidColorBrush x:Key="KariMenuSeparator" Color="{StaticResource KariMenuSeparatorColor}" />
+  <SolidColorBrush x:Key="KariSplitter" Color="{StaticResource KariSplitterColor}" />
+
+  <!-- Text Brushes -->
+  <SolidColorBrush x:Key="KariTextPrimary" Color="{StaticResource KariTextPrimaryColor}" />
+  <SolidColorBrush x:Key="KariTextSecondary" Color="{StaticResource KariTextSecondaryColor}" />
+  <SolidColorBrush x:Key="KariTextMuted" Color="{StaticResource KariTextMutedColor}" />
+  <SolidColorBrush x:Key="KariTextNavMuted" Color="{StaticResource KariTextNavMutedColor}" />
+  <SolidColorBrush x:Key="KariTextIconMuted" Color="{StaticResource KariTextIconMutedColor}" />
+  <SolidColorBrush x:Key="KariTextPlaceholder" Color="{StaticResource KariTextPlaceholderColor}" />
+  <SolidColorBrush x:Key="KariTextBright" Color="{StaticResource KariTextBrightColor}" />
+  <SolidColorBrush x:Key="KariTextHover" Color="{StaticResource KariTextHoverColor}" />
+  <SolidColorBrush x:Key="KariTextOnAccent" Color="{StaticResource KariTextOnAccentColor}" />
+
+  <!-- Semantic Brushes -->
+  <SolidColorBrush x:Key="KariSemanticWarning" Color="{StaticResource KariSemanticWarningColor}" />
+  <SolidColorBrush x:Key="KariSemanticWarningBorder" Color="{StaticResource KariSemanticWarningBorderColor}" />
+  <SolidColorBrush x:Key="KariSemanticSuccess" Color="{StaticResource KariSemanticSuccessColor}" />
+  <SolidColorBrush x:Key="KariSemanticSuccessBorder" Color="{StaticResource KariSemanticSuccessBorderColor}" />
+  <SolidColorBrush x:Key="KariSemanticDanger" Color="{StaticResource KariSemanticDangerColor}" />
+  <SolidColorBrush x:Key="KariSemanticDangerBorder" Color="{StaticResource KariSemanticDangerBorderColor}" />
+  <SolidColorBrush x:Key="KariSemanticPurple" Color="{StaticResource KariSemanticPurpleColor}" />
+  <SolidColorBrush x:Key="KariDangerBgHover" Color="{StaticResource KariDangerBgHoverColor}" />
+  <SolidColorBrush x:Key="KariDangerSurfaceHover" Color="{StaticResource KariDangerSurfaceHoverColor}" />
+  <SolidColorBrush x:Key="KariDangerSurfacePressed" Color="{StaticResource KariDangerSurfacePressedColor}" />
+  <SolidColorBrush x:Key="KariDangerSurfaceBorderHover" Color="{StaticResource KariDangerSurfaceBorderHoverColor}" />
+  <SolidColorBrush x:Key="KariDangerSurfaceBorderPressed" Color="{StaticResource KariDangerSurfaceBorderPressedColor}" />
+  <SolidColorBrush x:Key="KariDangerText" Color="{StaticResource KariDangerTextColor}" />
+  <SolidColorBrush x:Key="KariDangerTextPressed" Color="{StaticResource KariDangerTextPressedColor}" />
+  <SolidColorBrush x:Key="KariDangerTextHover" Color="{StaticResource KariDangerTextHoverColor}" />
+
+  <!-- Overlay & Scrollbar Brushes -->
+  <SolidColorBrush x:Key="KariOverlaySubtle" Color="{StaticResource KariOverlaySubtleColor}" />
+  <SolidColorBrush x:Key="KariOverlayHoverSoft" Color="{StaticResource KariOverlayHoverSoftColor}" />
+  <SolidColorBrush x:Key="KariOverlayIconHover" Color="{StaticResource KariOverlayIconHoverColor}" />
+  <SolidColorBrush x:Key="KariOverlayDrag" Color="{StaticResource KariOverlayDragColor}" />
+  <SolidColorBrush x:Key="KariOverlayChipHover" Color="{StaticResource KariOverlayChipHoverColor}" />
+  <SolidColorBrush x:Key="KariOverlayHover" Color="{StaticResource KariOverlayHoverColor}" />
+  <SolidColorBrush x:Key="KariOverlayControlHover" Color="{StaticResource KariOverlayControlHoverColor}" />
+  <SolidColorBrush x:Key="KariOverlayBorder" Color="{StaticResource KariOverlayBorderColor}" />
+  <SolidColorBrush x:Key="KariOverlayDivider" Color="{StaticResource KariOverlayDividerColor}" />
+  <SolidColorBrush x:Key="KariSweepBrush" Color="{StaticResource KariSweepBrushColor}" />
+
+  <SolidColorBrush x:Key="KariScrollThumbIdle" Color="{StaticResource KariScrollThumbIdleColor}" />
+  <SolidColorBrush x:Key="KariScrollThumbTrackHover" Color="{StaticResource KariScrollThumbTrackHoverColor}" />
+  <SolidColorBrush x:Key="KariScrollThumbHover" Color="{StaticResource KariScrollThumbHoverColor}" />
+
+  <SolidColorBrush x:Key="KariSliderThumbBg" Color="{StaticResource KariSliderThumbBgColor}" />
+  <SolidColorBrush x:Key="KariSliderThumbBgHover" Color="{StaticResource KariSliderThumbBgHoverColor}" />
+
+  <!-- Shared Neutral Shadows -->
+  <BoxShadows x:Key="KariSliderThumbShadow">0 1 4 0 #90000000</BoxShadows>
+  <BoxShadows x:Key="KariToastShadow">0 8 24 0 #A0000000</BoxShadows>
+  <BoxShadows x:Key="KariToolTipShadow">0 4 14 0 #90000000</BoxShadows>
+
+</ResourceDictionary>

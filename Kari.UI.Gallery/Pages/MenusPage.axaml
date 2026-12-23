@@ -1,0 +1,85 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:kari="using:Kari.UI.Controls"
+             x:Class="Kari.UI.Gallery.Pages.MenusPage">
+  <StackPanel Spacing="12">
+
+    <kari:KariCard Header="Menu (KariMenu.Placement)">
+      <kari:KariCard.HeaderRightContent>
+        <ComboBox x:Name="Placements" Width="190" />
+      </kari:KariCard.HeaderRightContent>
+      <Menu HorizontalAlignment="Center" kari:KariMenu.Placement="{Binding #Placements.SelectedItem}">
+        <MenuItem Header="_File">
+          <MenuItem Header="_Open…" InputGesture="Ctrl+O">
+            <MenuItem.Icon><PathIcon Classes="xs" Data="{StaticResource KariIcon.OpenFile}" /></MenuItem.Icon>
+          </MenuItem>
+          <MenuItem Header="_Save" InputGesture="Ctrl+S">
+            <MenuItem.Icon><PathIcon Classes="xs" Data="{StaticResource KariIcon.Save}" /></MenuItem.Icon>
+          </MenuItem>
+          <MenuItem Header="_Recent">
+            <MenuItem Header="project-a" />
+            <MenuItem Header="project-b" />
+          </MenuItem>
+          <Separator />
+          <MenuItem Header="Disabled" IsEnabled="False" />
+          <MenuItem Classes="danger" Header="Delete (danger)" />
+        </MenuItem>
+        <MenuItem Header="_Edit">
+          <MenuItem Header="Undo" InputGesture="Ctrl+Z" />
+          <MenuItem Header="Redo" InputGesture="Ctrl+Y" />
+        </MenuItem>
+        <MenuItem Header="Disabled" IsEnabled="False" />
+      </Menu>
+    </kari:KariCard>
+
+    <kari:KariCard Header="ContextMenu">
+      <Border Classes="inspectorCard" Background="{DynamicResource KariSurface0}" Padding="24">
+        <TextBlock Text="Right-click here" HorizontalAlignment="Center" />
+        <Border.ContextMenu>
+          <ContextMenu>
+            <MenuItem Header="Copy" InputGesture="Ctrl+C">
+              <MenuItem.Icon><PathIcon Classes="xs" Data="{StaticResource KariIcon.Copy}" /></MenuItem.Icon>
+            </MenuItem>
+            <MenuItem Header="More">
+              <MenuItem Header="Move up" />
+              <MenuItem Header="Move down" />
+            </MenuItem>
+            <Separator />
+            <MenuItem Classes="danger" Header="Delete (danger)" />
+          </ContextMenu>
+        </Border.ContextMenu>
+      </Border>
+    </kari:KariCard>
+
+    <kari:KariCard Header="Flyouts">
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <Button Content="Flyout">
+          <Button.Flyout>
+            <Flyout><TextBlock Text="Default FlyoutPresenter" /></Flyout>
+          </Button.Flyout>
+        </Button>
+        <Button Content="FlyoutPresenter.studioFlyout">
+          <Button.Flyout>
+            <Flyout FlyoutPresenterClasses="studioFlyout"><TextBlock Text="studioFlyout" /></Flyout>
+          </Button.Flyout>
+        </Button>
+        <Button Content="MenuFlyout">
+          <Button.Flyout>
+            <MenuFlyout>
+              <MenuItem Header="First" />
+              <MenuItem Header="Second" />
+            </MenuFlyout>
+          </Button.Flyout>
+        </Button>
+      </StackPanel>
+    </kari:KariCard>
+
+    <kari:KariCard Header="ToolTip">
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <Button Content="Hover me" ToolTip.Tip="Short tip" />
+        <Button Content="Long tip" ToolTip.Tip="A longer tip that has to wrap onto a second line because it is wider than the 360 px maximum width." />
+      </StackPanel>
+    </kari:KariCard>
+
+  </StackPanel>
+</UserControl>

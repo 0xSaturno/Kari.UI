@@ -1,0 +1,173 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <ControlTheme x:Key="KariSearchClearButton" TargetType="Button">
+    <Setter Property="Width" Value="18" />
+    <Setter Property="Height" Value="18" />
+    <Setter Property="Margin" Value="2,0,5,0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="CornerRadius" Value="9" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextPlaceholder}" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="Button">
+        <Border Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}">
+          <PathIcon Width="8" Height="8"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Foreground="{TemplateBinding Foreground}"
+                    Data="M18.3,5.71 L12,12 L5.7,5.71 L4.29,7.12 L10.59,13.41 L4.29,19.71 L5.7,21.12 L12,14.83 L18.3,21.12 L19.71,19.71 L13.41,13.41 L19.71,7.12 Z" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource KariOverlayControlHover}" />
+      <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type TextBox}" TargetType="TextBox">
+    <Setter Property="MinHeight" Value="{DynamicResource KariControlHeight}" />
+    <Setter Property="Padding" Value="9,4" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariControlRadius}" />
+    <Setter Property="FontSize" Value="{DynamicResource KariFontSizeControl}" />
+    <Setter Property="Background" Value="{DynamicResource KariTextBoxBg}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariTextBoxBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    <Setter Property="CaretBrush" Value="{DynamicResource KariAccent}" />
+    <Setter Property="SelectionBrush" Value="{DynamicResource KariAccentTextSelection}" />
+    <Setter Property="SelectionForegroundBrush" Value="{DynamicResource KariTextOnAccent}" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="TextBox">
+        <Border x:Name="TextBoxRoot"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}">
+          <Grid ColumnDefinitions="Auto,*,Auto">
+            <ContentPresenter Grid.Column="0"
+                              Content="{TemplateBinding InnerLeftContent}"
+                              VerticalAlignment="Center" />
+            <ScrollViewer x:Name="PART_ScrollViewer"
+                          Grid.Column="1"
+                          HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}"
+                          VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}"
+                          AllowAutoHide="True">
+              <Panel Margin="{TemplateBinding Padding}" VerticalAlignment="Center">
+                <TextBlock x:Name="PART_Watermark"
+                           Text="{TemplateBinding Watermark}"
+                           Foreground="{DynamicResource KariTextPlaceholder}"
+                           TextTrimming="CharacterEllipsis"
+                           TextAlignment="{TemplateBinding TextAlignment}"
+                           HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                           VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                           IsHitTestVisible="False"
+                           IsVisible="{TemplateBinding Text, Converter={x:Static StringConverters.IsNullOrEmpty}}" />
+                <TextPresenter x:Name="PART_TextPresenter"
+                               Text="{TemplateBinding Text, Mode=TwoWay}"
+                               CaretIndex="{TemplateBinding CaretIndex}"
+                               SelectionStart="{TemplateBinding SelectionStart}"
+                               SelectionEnd="{TemplateBinding SelectionEnd}"
+                               TextAlignment="{TemplateBinding TextAlignment}"
+                               TextWrapping="{TemplateBinding TextWrapping}"
+                               LineHeight="{TemplateBinding LineHeight}"
+                               LetterSpacing="{TemplateBinding LetterSpacing}"
+                               PasswordChar="{TemplateBinding PasswordChar}"
+                               RevealPassword="{TemplateBinding RevealPassword}"
+                               SelectionBrush="{TemplateBinding SelectionBrush}"
+                               SelectionForegroundBrush="{TemplateBinding SelectionForegroundBrush}"
+                               CaretBrush="{TemplateBinding CaretBrush}"
+                               HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                               VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+              </Panel>
+            </ScrollViewer>
+            <ContentPresenter Grid.Column="2"
+                              Content="{TemplateBinding InnerRightContent}"
+                              VerticalAlignment="Center" />
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:pointerover /template/ Border#TextBoxRoot">
+      <Setter Property="Background" Value="{DynamicResource KariTextBoxBgHover}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource KariTextBoxBorderHover}" />
+    </Style>
+    <Style Selector="^:focus /template/ Border#TextBoxRoot">
+      <Setter Property="Background" Value="{DynamicResource KariTextBoxBgFocus}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource KariAccent}" />
+      <Setter Property="BoxShadow" Value="{DynamicResource KariFocusRingShadow}" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource KariDisabledOpacity}" />
+    </Style>
+
+    <!-- Search / Filter TextBox Variant (leading search icon + auto clear button) -->
+    <Style Selector="^.searchBox">
+      <Setter Property="Padding" Value="6,4,4,4" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="TextBox">
+          <Border x:Name="TextBoxRoot"
+                  Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{TemplateBinding CornerRadius}">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+              <PathIcon x:Name="SearchGlyph"
+                        Grid.Column="0"
+                        Width="12" Height="12"
+                        Margin="8,0,0,0"
+                        VerticalAlignment="Center"
+                        Foreground="{DynamicResource KariTextPlaceholder}"
+                        IsHitTestVisible="False"
+                        Data="{StaticResource KariIcon.Search}" />
+              <ScrollViewer x:Name="PART_ScrollViewer"
+                            Grid.Column="1"
+                            HorizontalScrollBarVisibility="Hidden"
+                            VerticalScrollBarVisibility="Hidden"
+                            AllowAutoHide="True">
+                <Panel Margin="{TemplateBinding Padding}" VerticalAlignment="Center">
+                  <TextBlock x:Name="PART_Watermark"
+                             Text="{TemplateBinding Watermark}"
+                             Foreground="{DynamicResource KariTextPlaceholder}"
+                             TextTrimming="CharacterEllipsis"
+                             VerticalAlignment="Center"
+                             IsHitTestVisible="False"
+                             IsVisible="{TemplateBinding Text, Converter={x:Static StringConverters.IsNullOrEmpty}}" />
+                  <TextPresenter x:Name="PART_TextPresenter"
+                                 Text="{TemplateBinding Text, Mode=TwoWay}"
+                                 CaretIndex="{TemplateBinding CaretIndex}"
+                                 SelectionStart="{TemplateBinding SelectionStart}"
+                                 SelectionEnd="{TemplateBinding SelectionEnd}"
+                                 TextAlignment="{TemplateBinding TextAlignment}"
+                                 TextWrapping="NoWrap"
+                                 SelectionBrush="{TemplateBinding SelectionBrush}"
+                                 SelectionForegroundBrush="{TemplateBinding SelectionForegroundBrush}"
+                                 CaretBrush="{TemplateBinding CaretBrush}"
+                                 HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                 VerticalAlignment="Center" />
+                </Panel>
+              </ScrollViewer>
+              <Button Grid.Column="2"
+                      Theme="{StaticResource KariSearchClearButton}"
+                      Command="{Binding $parent[TextBox].Clear}"
+                      IsVisible="{TemplateBinding Text, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                      ToolTip.Tip="Clear filter" />
+            </Grid>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="^.searchBox:focus /template/ PathIcon#SearchGlyph">
+      <Setter Property="Foreground" Value="{DynamicResource KariAccent}" />
+    </Style>
+  </ControlTheme>
+
+</ResourceDictionary>

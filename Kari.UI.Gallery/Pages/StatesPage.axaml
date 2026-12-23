@@ -1,0 +1,10 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:kari="using:Kari.UI.Controls"
+             x:Class="Kari.UI.Gallery.Pages.StatesPage">
+  <kari:KariCard Header="Interaction states, forced so they can be compared side by side">
+    <!-- Not hit-testable: a real pointer passing over would clear the forced states -->
+    <Grid x:Name="Table" IsHitTestVisible="False" KeyboardNavigation.TabNavigation="None"
+          ColumnDefinitions="150,*,*,*,*,*" />
+  </kari:KariCard>
+</UserControl>

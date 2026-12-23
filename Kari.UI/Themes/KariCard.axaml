@@ -1,0 +1,59 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:Kari.UI.Controls">
+
+  <ControlTheme x:Key="{x:Type controls:KariCard}" TargetType="controls:KariCard">
+    <Setter Property="Background" Value="{DynamicResource KariSurface1}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariBorderSubtle}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariCardRadius}" />
+    <Setter Property="Padding" Value="12,11" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    <Setter Property="IconBrush" Value="{DynamicResource KariTextMuted}" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="controls:KariCard">
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                Padding="{TemplateBinding Padding}">
+          <StackPanel Spacing="{TemplateBinding HeaderSpacing}">
+            <Grid ColumnDefinitions="Auto,*,Auto"
+                  IsVisible="{TemplateBinding Header, Converter={x:Static ObjectConverters.IsNotNull}}">
+              <PathIcon Grid.Column="0"
+                        Classes="sm"
+                        Margin="0,0,7,0"
+                        VerticalAlignment="Center"
+                        Data="{TemplateBinding Icon}"
+                        Foreground="{TemplateBinding IconBrush}"
+                        IsVisible="{TemplateBinding Icon, Converter={x:Static ObjectConverters.IsNotNull}}" />
+
+              <ContentPresenter x:Name="PART_HeaderPresenter"
+                                Grid.Column="1"
+                                Content="{TemplateBinding Header}"
+                                ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                FontSize="12"
+                                FontWeight="SemiBold"
+                                Foreground="{DynamicResource KariTextPrimary}"
+                                VerticalAlignment="Center" />
+
+              <ContentPresenter Grid.Column="2"
+                                Content="{TemplateBinding HeaderRightContent}"
+                                Margin="8,0,0,0"
+                                VerticalAlignment="Center"
+                                IsVisible="{TemplateBinding HeaderRightContent, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            </Grid>
+
+            <ContentPresenter x:Name="PART_ContentPresenter"
+                              Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+          </StackPanel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+</ResourceDictionary>

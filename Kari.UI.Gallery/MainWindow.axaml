@@ -1,0 +1,56 @@
+<kari:KariWindow xmlns="https://github.com/avaloniaui"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:kari="using:Kari.UI.Controls"
+                 xmlns:local="using:Kari.UI.Gallery"
+                 xmlns:pages="using:Kari.UI.Gallery.Pages"
+                 x:Class="Kari.UI.Gallery.MainWindow"
+                 Title="Kari.UI Gallery"
+                 Width="1180" Height="800"
+                 MinWidth="860" MinHeight="520"
+                 WindowStartupLocation="CenterScreen">
+  <Panel>
+    <Grid ColumnDefinitions="180,*">
+      <Border Background="{DynamicResource KariSurface0}"
+              BorderBrush="{DynamicResource KariBorderSubtle}"
+              BorderThickness="0,0,1,0"
+              Padding="8">
+        <DockPanel>
+          <!-- In a flyout so the accent can be changed while looking at any page -->
+          <Button DockPanel.Dock="Bottom" Classes="studioBtn" HorizontalAlignment="Stretch">
+            <StackPanel Orientation="Horizontal" Spacing="7">
+              <PathIcon Classes="sm" Data="{StaticResource KariIcon.Palette}" Foreground="{DynamicResource KariAccent}" />
+              <TextBlock Text="Accent" />
+            </StackPanel>
+            <Button.Flyout>
+              <Flyout Placement="RightEdgeAlignedBottom" FlyoutPresenterClasses="studioFlyout">
+                <kari:KariAccentPicker Width="470" />
+              </Flyout>
+            </Button.Flyout>
+          </Button>
+
+          <ListBox x:Name="Nav" SelectedIndex="0" Background="Transparent" BorderThickness="0">
+            <ListBoxItem Content="Buttons"><ListBoxItem.Tag><pages:ButtonsPage /></ListBoxItem.Tag></ListBoxItem>
+            <ListBoxItem Content="Inputs"><ListBoxItem.Tag><pages:InputsPage /></ListBoxItem.Tag></ListBoxItem>
+            <ListBoxItem Content="Containers"><ListBoxItem.Tag><pages:ContainersPage /></ListBoxItem.Tag></ListBoxItem>
+            <ListBoxItem Content="Lists"><ListBoxItem.Tag><pages:ListsPage /></ListBoxItem.Tag></ListBoxItem>
+            <ListBoxItem Content="Menus"><ListBoxItem.Tag><pages:MenusPage /></ListBoxItem.Tag></ListBoxItem>
+            <ListBoxItem Content="Feedback"><ListBoxItem.Tag><pages:FeedbackPage /></ListBoxItem.Tag></ListBoxItem>
+            <ListBoxItem Content="Inspector"><ListBoxItem.Tag><pages:InspectorPage /></ListBoxItem.Tag></ListBoxItem>
+            <ListBoxItem Content="States"><ListBoxItem.Tag><pages:StatesPage /></ListBoxItem.Tag></ListBoxItem>
+            <ListBoxItem Content="Icons"><ListBoxItem.Tag><pages:IconsPage /></ListBoxItem.Tag></ListBoxItem>
+            <ListBoxItem Content="Tokens"><ListBoxItem.Tag><pages:TokensPage /></ListBoxItem.Tag></ListBoxItem>
+          </ListBox>
+        </DockPanel>
+      </Border>
+
+      <ScrollViewer Grid.Column="1">
+        <ContentControl x:Name="PageHost"
+                        Background="{DynamicResource KariCanvasBg}"
+                        Padding="16"
+                        Content="{Binding #Nav.((ListBoxItem)SelectedItem).Tag}" />
+      </ScrollViewer>
+    </Grid>
+
+    <kari:KariToastHost Service="{x:Static local:App.Toasts}" />
+  </Panel>
+</kari:KariWindow>

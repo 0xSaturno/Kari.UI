@@ -1,0 +1,219 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:Kari.UI.Controls">
+
+  <!-- Caption Button Theme for KariWindow -->
+  <ControlTheme x:Key="KariCaptionButton" TargetType="Button">
+    <Setter Property="Width" Value="42" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="0" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextMuted}" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="Button">
+        <Border x:Name="CaptionRoot" Background="{TemplateBinding Background}">
+          <ContentPresenter Content="{TemplateBinding Content}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:pointerover /template/ Border#CaptionRoot">
+      <Setter Property="Background" Value="{DynamicResource KariOverlaySubtle}" />
+    </Style>
+    <Style Selector="^:pointerover">
+      <Setter Property="Foreground" Value="{DynamicResource KariTextBright}" />
+    </Style>
+    <Style Selector="^:pressed /template/ Border#CaptionRoot">
+      <Setter Property="Background" Value="{DynamicResource KariOverlayHover}" />
+    </Style>
+
+    <Style Selector="^.close:pointerover /template/ Border#CaptionRoot">
+      <Setter Property="Background" Value="#E81123" />
+    </Style>
+    <Style Selector="^.close:pointerover">
+      <Setter Property="Foreground" Value="#FFFFFF" />
+    </Style>
+    <Style Selector="^.close:pressed /template/ Border#CaptionRoot">
+      <Setter Property="Background" Value="#B91C1C" />
+    </Style>
+  </ControlTheme>
+
+  <!-- Standard Avalonia Window ControlTheme -->
+  <ControlTheme x:Key="{x:Type Window}" TargetType="Window">
+    <Setter Property="Background" Value="{DynamicResource KariCanvasBg}" />
+    <Setter Property="TransparencyBackgroundFallback" Value="{DynamicResource KariCanvasBg}" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    <Setter Property="FontSize" Value="{DynamicResource KariFontSizeControl}" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="Window">
+        <Panel>
+          <Border x:Name="PART_TransparencyFallback" IsHitTestVisible="False" />
+          <Border Background="{TemplateBinding Background}" IsHitTestVisible="False" />
+          <Panel Background="Transparent" Margin="{TemplateBinding WindowDecorationMargin}" />
+          <VisualLayerManager>
+            <ContentPresenter x:Name="PART_ContentPresenter"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                              Content="{TemplateBinding Content}"
+                              Margin="{TemplateBinding Padding}"
+                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+          </VisualLayerManager>
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <!-- KariWindow Chrome ControlTheme -->
+  <ControlTheme x:Key="{x:Type controls:KariWindow}" TargetType="controls:KariWindow">
+    <Setter Property="Background" Value="{DynamicResource KariCanvasBg}" />
+    <Setter Property="TransparencyBackgroundFallback" Value="{DynamicResource KariCanvasBg}" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    <Setter Property="FontSize" Value="{DynamicResource KariFontSizeControl}" />
+    <Setter Property="TitleBarBackground" Value="{DynamicResource KariTitleBarBg}" />
+    <Setter Property="TitleBarBorderBrush" Value="{DynamicResource KariTitleBarBorder}" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="controls:KariWindow">
+        <Panel>
+          <Border x:Name="PART_TransparencyFallback" IsHitTestVisible="False" />
+          <Border Background="{TemplateBinding Background}" IsHitTestVisible="False" />
+          <VisualLayerManager Padding="{TemplateBinding OffScreenMargin}">
+            <DockPanel LastChildFill="True">
+              <Border x:Name="PART_TitleBar"
+                      DockPanel.Dock="Top"
+                      Height="{TemplateBinding TitleBarHeight}"
+                      Background="{TemplateBinding TitleBarBackground}"
+                      BorderBrush="{TemplateBinding TitleBarBorderBrush}"
+                      BorderThickness="0,0,0,1"
+                      IsVisible="{TemplateBinding ShowTitleBar}">
+                <Grid ColumnDefinitions="*,Auto">
+                  <!-- Centered Title (or custom TitleBarContent) -->
+                  <Panel Grid.Column="0" Grid.ColumnSpan="2" IsHitTestVisible="False">
+                    <TextBlock Text="{TemplateBinding Title}"
+                               FontSize="12.5"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource KariTextPrimary}"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               IsVisible="{TemplateBinding TitleBarContent, Converter={x:Static ObjectConverters.IsNull}}" />
+                    <ContentPresenter Content="{TemplateBinding TitleBarContent}"
+                                      HorizontalAlignment="Stretch"
+                                      VerticalAlignment="Center"
+                                      IsVisible="{TemplateBinding TitleBarContent, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                  </Panel>
+
+                  <!-- Native-Style Studio Caption Buttons -->
+                  <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Stretch">
+                    <Button x:Name="PART_MinimizeButton"
+                            Theme="{StaticResource KariCaptionButton}"
+                            ToolTip.Tip="Minimize">
+                      <PathIcon Width="10" Height="10" Data="M4,11.5 H20 V13.5 H4 Z" />
+                    </Button>
+                    <Button x:Name="PART_MaximizeButton"
+                            Theme="{StaticResource KariCaptionButton}"
+                            ToolTip.Tip="Maximize">
+                      <Panel>
+                        <PathIcon x:Name="PART_MaxIcon" Width="10" Height="10"
+                                  Data="M4,4 H20 V20 H4 Z M6,6 V18 H18 V6 Z" />
+                        <PathIcon x:Name="PART_RestoreIcon" Width="10" Height="10"
+                                  IsVisible="False"
+                                  Data="M7,4 H20 V17 H17 V20 H4 V7 H7 Z M9,6 V7 H17 V15 H18 V6 Z M6,9 V18 H15 V9 Z" />
+                      </Panel>
+                    </Button>
+                    <Button x:Name="PART_CloseButton"
+                            Classes="close"
+                            Theme="{StaticResource KariCaptionButton}"
+                            ToolTip.Tip="Close">
+                      <PathIcon Width="10" Height="10" Data="{StaticResource KariIcon.Close}" />
+                    </Button>
+                  </StackPanel>
+                </Grid>
+              </Border>
+
+              <ContentPresenter x:Name="PART_ContentPresenter"
+                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                Content="{TemplateBinding Content}"
+                                Margin="{TemplateBinding Padding}"
+                                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+            </DockPanel>
+          </VisualLayerManager>
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:maximized /template/ PathIcon#PART_MaxIcon">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="^:maximized /template/ PathIcon#PART_RestoreIcon">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+  </ControlTheme>
+
+  <!-- Essential Popup & Host ControlThemes (required for standalone operation without FluentTheme) -->
+  <ControlTheme x:Key="{x:Type PopupRoot}" TargetType="PopupRoot">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="TransparencyLevelHint" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    <Setter Property="FontSize" Value="{DynamicResource KariFontSizeControl}" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="PopupRoot">
+        <Panel>
+          <Border x:Name="PART_TransparencyFallback" IsHitTestVisible="False" />
+          <VisualLayerManager IsPopup="True">
+            <ContentPresenter x:Name="PART_ContentPresenter"
+                              Background="{TemplateBinding Background}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                              Content="{TemplateBinding Content}"
+                              Padding="{TemplateBinding Padding}" />
+          </VisualLayerManager>
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type OverlayPopupHost}" TargetType="OverlayPopupHost">
+    <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    <Setter Property="FontSize" Value="{DynamicResource KariFontSizeControl}" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="OverlayPopupHost">
+        <VisualLayerManager IsPopup="True">
+          <ContentPresenter x:Name="PART_ContentPresenter"
+                            Background="{TemplateBinding Background}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            Content="{TemplateBinding Content}"
+                            Padding="{TemplateBinding Padding}" />
+        </VisualLayerManager>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type EmbeddableControlRoot}" TargetType="EmbeddableControlRoot">
+    <Setter Property="Background" Value="{DynamicResource KariCanvasBg}" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    <Setter Property="FontSize" Value="{DynamicResource KariFontSizeControl}" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="EmbeddableControlRoot">
+        <Panel>
+          <Border Background="{TemplateBinding Background}" IsHitTestVisible="False" />
+          <VisualLayerManager>
+            <ContentPresenter x:Name="PART_ContentPresenter"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                              Content="{TemplateBinding Content}"
+                              Margin="{TemplateBinding Padding}" />
+          </VisualLayerManager>
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+</ResourceDictionary>

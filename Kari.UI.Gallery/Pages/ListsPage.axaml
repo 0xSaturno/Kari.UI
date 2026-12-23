@@ -1,0 +1,37 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:kari="using:Kari.UI.Controls"
+             x:Class="Kari.UI.Gallery.Pages.ListsPage">
+  <Grid ColumnDefinitions="*,12,*,12,*" VerticalAlignment="Top">
+
+    <kari:KariCard Header="ListBox (multi-select)">
+      <ListBox SelectionMode="Multiple" SelectedIndex="1" Height="300">
+        <ListBoxItem Content="Item 1" />
+        <ListBoxItem Content="Item 2" />
+        <ListBoxItem Content="Item 3" />
+        <ListBoxItem Content="Item 4, disabled" IsEnabled="False" />
+        <ListBoxItem Content="Item 5" />
+      </ListBox>
+    </kari:KariCard>
+
+    <kari:KariCard Grid.Column="2" Header="ListBox.inspectorList (ZebraList, virtualized)">
+      <ListBox x:Name="ZebraItems" Classes="inspectorList" Height="300" />
+    </kari:KariCard>
+
+    <kari:KariCard Grid.Column="4" Header="TreeView">
+      <TreeView x:Name="Tree" Height="300">
+        <TreeViewItem Header="root" IsExpanded="True">
+          <TreeViewItem Header="body" IsExpanded="True">
+            <TreeViewItem x:Name="SelectedNode" Header="arm_l" />
+            <TreeViewItem Header="arm_r" />
+          </TreeViewItem>
+          <TreeViewItem Header="head">
+            <TreeViewItem Header="eyes" />
+          </TreeViewItem>
+          <TreeViewItem Header="disabled" IsEnabled="False" />
+        </TreeViewItem>
+      </TreeView>
+    </kari:KariCard>
+
+  </Grid>
+</UserControl>

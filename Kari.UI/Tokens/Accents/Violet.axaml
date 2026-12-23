@@ -1,0 +1,65 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- Kari.UI Accent Preset: Violet -->
+  <Color x:Key="KariAccentColor">#A78BFA</Color>
+  <Color x:Key="KariAccentSolidColor">#7C3AED</Color>
+  <Color x:Key="KariAccentSolidHoverColor">#8B5CF6</Color>
+  <Color x:Key="KariAccentSolidPressedColor">#6D28D9</Color>
+  <Color x:Key="KariAccentTintColor">#2CA78BFA</Color>
+  <Color x:Key="KariAccentTintHoverColor">#38A78BFA</Color>
+  <Color x:Key="KariAccentBorderColor">#88A78BFA</Color>
+  <Color x:Key="KariAccentBorderSubtleColor">#66A78BFA</Color>
+  <Color x:Key="KariAccentTextColor">#DDD6FE</Color>
+  <Color x:Key="KariAccentLightColor">#EDE9FE</Color>
+  <Color x:Key="KariAccentSelectionColor">#33A78BFA</Color>
+  <Color x:Key="KariAccentTextSelectionColor">#55A78BFA</Color>
+  <Color x:Key="KariAccentMenuHoverColor">#26A78BFA</Color>
+  <Color x:Key="KariAccentTabBgColor">#1CA78BFA</Color>
+  <Color x:Key="KariAccentRowSelectedColor">#24A78BFA</Color>
+  <Color x:Key="KariAccentRowSelectedHoverColor">#30A78BFA</Color>
+
+  <SolidColorBrush x:Key="KariAccent" Color="{StaticResource KariAccentColor}" />
+  <SolidColorBrush x:Key="KariAccentSolid" Color="{StaticResource KariAccentSolidColor}" />
+  <SolidColorBrush x:Key="KariAccentSolidHover" Color="{StaticResource KariAccentSolidHoverColor}" />
+  <SolidColorBrush x:Key="KariAccentSolidPressed" Color="{StaticResource KariAccentSolidPressedColor}" />
+  <SolidColorBrush x:Key="KariAccentTint" Color="{StaticResource KariAccentTintColor}" />
+  <SolidColorBrush x:Key="KariAccentTintHover" Color="{StaticResource KariAccentTintHoverColor}" />
+  <SolidColorBrush x:Key="KariAccentBorder" Color="{StaticResource KariAccentBorderColor}" />
+  <SolidColorBrush x:Key="KariAccentBorderSubtle" Color="{StaticResource KariAccentBorderSubtleColor}" />
+  <SolidColorBrush x:Key="KariAccentText" Color="{StaticResource KariAccentTextColor}" />
+  <SolidColorBrush x:Key="KariAccentLight" Color="{StaticResource KariAccentLightColor}" />
+  <SolidColorBrush x:Key="KariAccentSelection" Color="{StaticResource KariAccentSelectionColor}" />
+  <SolidColorBrush x:Key="KariAccentTextSelection" Color="{StaticResource KariAccentTextSelectionColor}" />
+  <SolidColorBrush x:Key="KariAccentMenuHover" Color="{StaticResource KariAccentMenuHoverColor}" />
+  <SolidColorBrush x:Key="KariAccentTabBg" Color="{StaticResource KariAccentTabBgColor}" />
+  <SolidColorBrush x:Key="KariAccentRowSelected" Color="{StaticResource KariAccentRowSelectedColor}" />
+  <SolidColorBrush x:Key="KariAccentRowSelectedHover" Color="{StaticResource KariAccentRowSelectedHoverColor}" />
+
+  <LinearGradientBrush x:Key="KariSliderActiveTrackBrush" StartPoint="0%,50%" EndPoint="100%,50%">
+    <GradientStop Offset="0" Color="#7C3AED" />
+    <GradientStop Offset="1" Color="#A78BFA" />
+  </LinearGradientBrush>
+
+  <LinearGradientBrush x:Key="KariSliderActiveTrackVerticalBrush" StartPoint="50%,100%" EndPoint="50%,0%">
+    <GradientStop Offset="0" Color="#7C3AED" />
+    <GradientStop Offset="1" Color="#A78BFA" />
+  </LinearGradientBrush>
+
+  <LinearGradientBrush x:Key="KariAccentHeroGradient" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Offset="0" Color="#8B5CF6" />
+    <GradientStop Offset="1" Color="#7C3AED" />
+  </LinearGradientBrush>
+
+  <LinearGradientBrush x:Key="KariAccentHeroHoverGradient" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Offset="0" Color="#A78BFA" />
+    <GradientStop Offset="1" Color="#8B5CF6" />
+  </LinearGradientBrush>
+
+  <BoxShadows x:Key="KariFocusRingShadow">0 0 0 2 #24A78BFA</BoxShadows>
+  <BoxShadows x:Key="KariSliderThumbHoverShadow">0 0 0 3 #38A78BFA</BoxShadows>
+  <BoxShadows x:Key="KariSliderThumbPressedShadow">0 0 0 4 #4AA78BFA</BoxShadows>
+  <BoxShadows x:Key="KariAccentHeroShadow">0 2 10 0 #487C3AED</BoxShadows>
+  <BoxShadows x:Key="KariAccentHeroHoverShadow">0 0 14 0 #66A78BFA</BoxShadows>
+
+</ResourceDictionary>

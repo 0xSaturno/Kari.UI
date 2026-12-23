@@ -1,0 +1,308 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:Kari.UI.Controls">
+
+  <!-- ======================================================================= -->
+  <!-- Kari.UI — Reusable Studio Classes (Buttons, Cards, Lists, Typography)   -->
+  <!-- ======================================================================= -->
+
+  <!-- PathIcon Sizing Helpers -->
+  <Style Selector="PathIcon.xs">
+    <Setter Property="Width" Value="12" />
+    <Setter Property="Height" Value="12" />
+  </Style>
+  <Style Selector="PathIcon.sm">
+    <Setter Property="Width" Value="14" />
+    <Setter Property="Height" Value="14" />
+  </Style>
+  <Style Selector="PathIcon.md">
+    <Setter Property="Width" Value="16" />
+    <Setter Property="Height" Value="16" />
+  </Style>
+
+  <!-- Section & Field Typography -->
+  <Style Selector="TextBlock.cardTitle">
+    <Setter Property="FontSize" Value="{DynamicResource KariFontSizeControl}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="TextBlock.fieldLabel">
+    <Setter Property="FontSize" Value="{DynamicResource KariFontSizeLabel}" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextMuted}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+
+  <!-- Inspector Card Container -->
+  <Style Selector="Border.inspectorCard, Border.kariCard">
+    <Setter Property="Background" Value="{DynamicResource KariSurface1}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariBorderSubtle}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariCardRadius}" />
+    <Setter Property="Padding" Value="10,9" />
+  </Style>
+
+  <!-- Segmented Pill Bar Container -->
+  <Style Selector="Border.segmentedGroup">
+    <Setter Property="Background" Value="{DynamicResource KariOverlaySubtle}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariOverlayControlHover}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariPopupRadius}" />
+    <Setter Property="Padding" Value="2" />
+    <Setter Property="controls:KariSlideHighlight.Enabled" Value="True" />
+  </Style>
+
+  <!-- Studio Flyout -->
+  <Style Selector="FlyoutPresenter.studioFlyout">
+    <Setter Property="Background" Value="{DynamicResource KariSurface1}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariFlyoutBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariCardRadius}" />
+    <Setter Property="Padding" Value="12,10" />
+    <Setter Property="MinWidth" Value="0" />
+  </Style>
+
+  <!-- Zebra-Striped Inspector ListBox -->
+  <Style Selector="ListBox.inspectorList">
+    <Setter Property="Background" Value="{DynamicResource KariSurface0}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariBorderSubtle}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariPopupRadius}" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="ClipToBounds" Value="True" />
+    <Setter Property="controls:ZebraList.Enabled" Value="True" />
+  </Style>
+
+  <!-- Subtle / Ghost Button -->
+  <Style Selector="Button.subtle">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+  <Style Selector="Button.subtle:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource KariOverlaySubtle}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+  <Style Selector="Button.subtle:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource KariAccentTint}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+
+  <!-- Studio Action Button with Icon + Label -->
+  <Style Selector="Button.studioBtn, ToggleButton.studioBtn">
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Padding" Value="9,4" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariControlRadius}" />
+    <Setter Property="FontSize" Value="{DynamicResource KariFontSizeControl}" />
+    <Setter Property="Background" Value="{DynamicResource KariButtonBg}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariButtonBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+  </Style>
+  <Style Selector="Button.studioBtn.danger PathIcon">
+    <Setter Property="Foreground" Value="{DynamicResource KariTextMuted}" />
+  </Style>
+  <Style Selector="Button.studioBtn.danger:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource KariDangerSurfaceHover}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariDangerSurfaceBorderHover}" />
+    <Setter Property="Foreground" Value="{DynamicResource KariDangerText}" />
+  </Style>
+  <Style Selector="Button.studioBtn.danger:pointerover PathIcon">
+    <Setter Property="Foreground" Value="{DynamicResource KariSemanticDanger}" />
+  </Style>
+  <Style Selector="Button.studioBtn.danger:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource KariDangerSurfacePressed}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariDangerSurfaceBorderPressed}" />
+    <Setter Property="Foreground" Value="{DynamicResource KariDangerTextPressed}" />
+  </Style>
+  <Style Selector="Button.studioBtn.danger:pressed PathIcon">
+    <Setter Property="Foreground" Value="{DynamicResource KariSemanticDanger}" />
+  </Style>
+
+  <!-- Uniform Full-Width Grid Action Button -->
+  <Style Selector="Button.gridActionBtn">
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Padding" Value="8,5" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariControlRadius}" />
+    <Setter Property="FontSize" Value="{DynamicResource KariFontSizeLabel}" />
+    <Setter Property="Background" Value="{DynamicResource KariButtonGridBg}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariButtonGridBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+  </Style>
+  <Style Selector="Button.gridActionBtn.danger PathIcon">
+    <Setter Property="Foreground" Value="{DynamicResource KariTextMuted}" />
+  </Style>
+  <Style Selector="Button.gridActionBtn.danger:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource KariDangerSurfaceHover}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariDangerSurfaceBorderHover}" />
+    <Setter Property="Foreground" Value="{DynamicResource KariDangerText}" />
+  </Style>
+  <Style Selector="Button.gridActionBtn.danger:pointerover PathIcon">
+    <Setter Property="Foreground" Value="{DynamicResource KariSemanticDanger}" />
+  </Style>
+  <Style Selector="Button.gridActionBtn.danger:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource KariDangerSurfacePressed}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariDangerSurfaceBorderPressed}" />
+    <Setter Property="Foreground" Value="{DynamicResource KariDangerTextPressed}" />
+  </Style>
+  <Style Selector="Button.gridActionBtn.danger:pressed PathIcon">
+    <Setter Property="Foreground" Value="{DynamicResource KariSemanticDanger}" />
+  </Style>
+
+  <!-- Primary Solid Accent CTA Button -->
+  <Style Selector="Button.primary, Button.accent, Button.exportHeroBtn">
+    <Setter Property="Background" Value="{DynamicResource KariAccentSolid}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariAccent}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextOnAccent}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariPopupRadius}" />
+    <Setter Property="Padding" Value="18,8" />
+  </Style>
+  <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.accent:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.exportHeroBtn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource KariAccentSolidHover}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariAccentText}" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextOnAccent}" />
+  </Style>
+  <Style Selector="Button.primary:pressed /template/ ContentPresenter#PART_ContentPresenter, Button.accent:pressed /template/ ContentPresenter#PART_ContentPresenter, Button.exportHeroBtn:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource KariAccentSolidPressed}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariAccent}" />
+    <Setter Property="Foreground" Value="{DynamicResource KariAccentLight}" />
+  </Style>
+
+  <!-- Square Icon-Only Tool Button (30x28) -->
+  <Style Selector="ToggleButton.iconTool, Button.iconTool">
+    <Setter Property="Width" Value="30" />
+    <Setter Property="Height" Value="28" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariControlRadius}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextIconMuted}" />
+  </Style>
+  <Style Selector="ToggleButton.iconTool:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.iconTool:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource KariOverlayIconHover}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariOverlayBorder}" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextBright}" />
+  </Style>
+  <Style Selector="ToggleButton.iconTool:pressed /template/ ContentPresenter#PART_ContentPresenter, Button.iconTool:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource KariAccentMenuHover}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariAccentBorderSubtle}" />
+    <Setter Property="Foreground" Value="{DynamicResource KariAccentText}" />
+  </Style>
+  <Style Selector="ToggleButton.iconTool:checked /template/ ContentPresenter#PART_ContentPresenter, Button.iconTool.active /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource KariAccentTint}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariAccentBorder}" />
+    <Setter Property="Foreground" Value="{DynamicResource KariAccentText}" />
+  </Style>
+
+  <!-- Overlay Chip / Segmented Nav Button -->
+  <Style Selector="ToggleButton.overlayChip, Button.overlayChip">
+    <Setter Property="MinHeight" Value="{DynamicResource KariCompactHeight}" />
+    <Setter Property="Padding" Value="8,3" />
+    <Setter Property="FontSize" Value="{DynamicResource KariFontSizeLabel}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariControlRadius}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+  <Style Selector="ToggleButton.overlayChip:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.overlayChip:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource KariOverlayChipHover}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+  <Style Selector="ToggleButton.overlayChip:checked /template/ ContentPresenter#PART_ContentPresenter, Button.overlayChip.active /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource KariAccentTint}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariAccentBorder}" />
+    <Setter Property="Foreground" Value="{DynamicResource KariAccentText}" />
+  </Style>
+
+  <!-- Inspector Navigation Underline Tab -->
+  <Style Selector="Button.inspectorNavTab">
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0,0,0,2" />
+    <Setter Property="CornerRadius" Value="6,6,0,0" />
+    <Setter Property="Padding" Value="2,6,2,5" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextNavMuted}" />
+  </Style>
+  <Style Selector="Button.inspectorNavTab:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource KariOverlaySubtle}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+  </Style>
+  <Style Selector="Button.inspectorNavTab.active /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource KariAccentTabBg}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariAccent}" />
+    <Setter Property="Foreground" Value="{DynamicResource KariAccentText}" />
+  </Style>
+
+  <!-- Sub-View Segmented Pill Button -->
+  <Style Selector="Button.subSegBtn">
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariCompactRadius}" />
+    <Setter Property="Padding" Value="6,4" />
+    <Setter Property="FontSize" Value="{DynamicResource KariFontSizeLabel}" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextMuted}" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+  </Style>
+  <Style Selector="Button.subSegBtn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource KariOverlayHoverSoft}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+  </Style>
+  <Style Selector="Button.subSegBtn.active /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource KariAccentTint}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariAccentBorderSubtle}" />
+    <Setter Property="Foreground" Value="{DynamicResource KariAccentLight}" />
+  </Style>
+  <Style Selector="Button.subSegBtn.active">
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+
+  <!-- KariAccentPicker Preset Swatch Pill -->
+  <Style Selector="Button.kariAccentSwatch">
+    <Setter Property="MinHeight" Value="{DynamicResource KariCompactHeight}" />
+    <Setter Property="Height" Value="{DynamicResource KariCompactHeight}" />
+    <Setter Property="Padding" Value="9,0" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariControlRadius}" />
+    <Setter Property="Background" Value="{DynamicResource KariSurface2}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariBorderSubtle}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextSecondary}" />
+  </Style>
+  <Style Selector="Button.kariAccentSwatch:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource KariInputBgHover}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariBorderHover}" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextBright}" />
+  </Style>
+  <Style Selector="Button.kariAccentSwatch.active /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource KariAccentTint}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariAccent}" />
+    <Setter Property="Foreground" Value="{DynamicResource KariAccentLight}" />
+  </Style>
+
+  <!-- Keyboard focus where the resting border is already accent-colored, or missing. Keep below the classes above. -->
+  <Style Selector="Button.primary:focus-visible /template/ ContentPresenter#PART_ContentPresenter, Button.accent:focus-visible /template/ ContentPresenter#PART_ContentPresenter, Button.exportHeroBtn:focus-visible /template/ ContentPresenter#PART_ContentPresenter, Button.active:focus-visible /template/ ContentPresenter#PART_ContentPresenter, ToggleButton:checked:focus-visible /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="BorderBrush" Value="{DynamicResource KariAccentLight}" />
+  </Style>
+  <Style Selector="Button.subtle:focus-visible /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource KariAccentTint}" />
+  </Style>
+
+  <!-- Uniform compact height for any button inside a segmentedGroup capsule (wins over standalone iconTool 28px) -->
+  <Style Selector="Border.segmentedGroup Button, Border.segmentedGroup ToggleButton, Border.segmentedGroup Button.iconTool, Border.segmentedGroup ToggleButton.iconTool">
+    <Setter Property="Height" Value="{DynamicResource KariCompactHeight}" />
+    <Setter Property="MinHeight" Value="{DynamicResource KariCompactHeight}" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+
+</Styles>

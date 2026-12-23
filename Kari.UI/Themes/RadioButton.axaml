@@ -1,0 +1,78 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <ControlTheme x:Key="{x:Type RadioButton}" TargetType="RadioButton">
+    <Setter Property="MinHeight" Value="{DynamicResource KariCheckBoxMinHeight}" />
+    <Setter Property="Padding" Value="6,0,0,0" />
+    <Setter Property="FontSize" Value="{DynamicResource KariFontSizeControl}" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextSecondary}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="RadioButton">
+        <Grid ColumnDefinitions="Auto,*" Background="Transparent">
+          <Border x:Name="OuterCircle"
+                  Grid.Column="0"
+                  Width="15"
+                  Height="15"
+                  CornerRadius="8"
+                  Background="{DynamicResource KariCheckBoxBg}"
+                  BorderBrush="{DynamicResource KariCheckBoxBorder}"
+                  BorderThickness="1.2"
+                  VerticalAlignment="Center"
+                  HorizontalAlignment="Center">
+            <Ellipse x:Name="CheckDot"
+                     Width="6"
+                     Height="6"
+                     Fill="{DynamicResource KariTextOnAccent}"
+                     IsVisible="False"
+                     HorizontalAlignment="Center"
+                     VerticalAlignment="Center" />
+          </Border>
+
+          <ContentPresenter x:Name="PART_ContentPresenter"
+                            Grid.Column="1"
+                            Margin="{TemplateBinding Padding}"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalAlignment="Center"
+                            RecognizesAccessKey="True"
+                            IsVisible="{TemplateBinding Content, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:pointerover /template/ Border#OuterCircle">
+      <Setter Property="Background" Value="{DynamicResource KariCheckBoxBgHover}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource KariCheckBoxBorderHover}" />
+    </Style>
+    <Style Selector="^:pointerover">
+      <Setter Property="Foreground" Value="{DynamicResource KariTextBright}" />
+    </Style>
+    <Style Selector="^:checked /template/ Border#OuterCircle">
+      <Setter Property="Background" Value="{DynamicResource KariAccentSolid}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource KariAccent}" />
+    </Style>
+    <Style Selector="^:checked /template/ Ellipse#CheckDot">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^:checked:pointerover /template/ Border#OuterCircle">
+      <Setter Property="Background" Value="{DynamicResource KariAccentSolidHover}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource KariAccentText}" />
+    </Style>
+    <Style Selector="^:focus-visible /template/ Border#OuterCircle">
+      <Setter Property="BorderBrush" Value="{DynamicResource KariAccent}" />
+      <Setter Property="BoxShadow" Value="{DynamicResource KariFocusRingShadow}" />
+    </Style>
+    <Style Selector="^:checked:focus-visible /template/ Border#OuterCircle">
+      <Setter Property="BorderBrush" Value="{DynamicResource KariAccentLight}" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource KariDisabledOpacity}" />
+    </Style>
+  </ControlTheme>
+
+</ResourceDictionary>

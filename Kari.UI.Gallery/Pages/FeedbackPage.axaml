@@ -1,0 +1,46 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:kari="using:Kari.UI.Controls"
+             x:Class="Kari.UI.Gallery.Pages.FeedbackPage">
+  <StackPanel Spacing="12">
+
+    <kari:KariCard Header="KariToastHost">
+      <StackPanel Orientation="Horizontal" Spacing="8" Button.Click="OnToastClick">
+        <Button Content="Info" Tag="{x:Static kari:KariToastKind.Info}" />
+        <Button Content="Undo" Tag="{x:Static kari:KariToastKind.Undo}" />
+        <Button Content="Redo" Tag="{x:Static kari:KariToastKind.Redo}" />
+        <Button Content="Success" Tag="{x:Static kari:KariToastKind.Success}" />
+        <Button Content="Warning" Tag="{x:Static kari:KariToastKind.Warning}" />
+      </StackPanel>
+    </kari:KariCard>
+
+    <kari:KariCard Header="KariDialog (the result is shown as a toast)">
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <Button Content="Confirm" Click="OnConfirmClick" />
+        <Button Content="With destructive action" Click="OnDestructiveClick" />
+        <Button Content="With body content" Click="OnBodyClick" />
+      </StackPanel>
+    </kari:KariCard>
+
+    <kari:KariCard Header="KariSpinner">
+      <StackPanel Orientation="Horizontal" Spacing="16">
+        <kari:KariSpinner Width="14" Height="14" />
+        <kari:KariSpinner />
+        <kari:KariSpinner Width="32" Height="32" StrokeThickness="1.75" />
+        <kari:KariSpinner Width="48" Height="48" StrokeThickness="2" />
+        <kari:KariSpinner Width="32" Height="32" IsActive="False" />
+        <TextBlock Classes="code" Text="last one: IsActive=False" />
+      </StackPanel>
+    </kari:KariCard>
+
+    <kari:KariCard Header="ProgressBar">
+      <StackPanel Spacing="12">
+        <Slider x:Name="Progress" Minimum="0" Maximum="100" Value="60" />
+        <ProgressBar Value="{Binding #Progress.Value}" />
+        <ProgressBar IsIndeterminate="True" />
+        <ProgressBar Orientation="Vertical" Height="64" HorizontalAlignment="Left" Value="{Binding #Progress.Value}" />
+      </StackPanel>
+    </kari:KariCard>
+
+  </StackPanel>
+</UserControl>

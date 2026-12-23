@@ -1,0 +1,128 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:Kari.UI.Controls">
+
+  <ControlTheme x:Key="{x:Type controls:KariDialog}" TargetType="controls:KariDialog">
+    <Setter Property="Background" Value="{DynamicResource KariCanvasBg}" />
+    <Setter Property="TransparencyBackgroundFallback" Value="{DynamicResource KariCanvasBg}" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    <Setter Property="FontSize" Value="{DynamicResource KariFontSizeControl}" />
+    <Setter Property="TitleBarBackground" Value="{DynamicResource KariTitleBarBg}" />
+    <Setter Property="TitleBarBorderBrush" Value="{DynamicResource KariTitleBarBorder}" />
+    <Setter Property="IconBrush" Value="{DynamicResource KariAccent}" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="controls:KariDialog">
+        <Panel>
+          <Border x:Name="PART_TransparencyFallback" IsHitTestVisible="False" />
+          <Border Background="{TemplateBinding Background}" IsHitTestVisible="False" />
+          <VisualLayerManager Padding="{TemplateBinding OffScreenMargin}">
+            <DockPanel LastChildFill="True">
+              <!-- Title Bar -->
+              <Border x:Name="PART_TitleBar"
+                      DockPanel.Dock="Top"
+                      Height="{TemplateBinding TitleBarHeight}"
+                      Background="{TemplateBinding TitleBarBackground}"
+                      BorderBrush="{TemplateBinding TitleBarBorderBrush}"
+                      BorderThickness="0,0,0,1"
+                      IsVisible="{TemplateBinding ShowTitleBar}">
+                <Grid ColumnDefinitions="*,Auto">
+                  <TextBlock Grid.Column="0" Grid.ColumnSpan="2"
+                             Text="{TemplateBinding Title}"
+                             FontSize="12.5"
+                             FontWeight="SemiBold"
+                             Foreground="{DynamicResource KariTextPrimary}"
+                             HorizontalAlignment="Center"
+                             VerticalAlignment="Center"
+                             IsHitTestVisible="False" />
+                  <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Stretch">
+                    <Button x:Name="PART_MinimizeButton" Theme="{StaticResource KariCaptionButton}" IsVisible="False" />
+                    <Button x:Name="PART_MaximizeButton" Theme="{StaticResource KariCaptionButton}" IsVisible="False" />
+                    <Button x:Name="PART_CloseButton"
+                            Classes="close"
+                            Theme="{StaticResource KariCaptionButton}"
+                            ToolTip.Tip="Close">
+                      <PathIcon Width="10" Height="10" Data="{StaticResource KariIcon.Close}" />
+                    </Button>
+                  </StackPanel>
+                </Grid>
+              </Border>
+
+              <!-- Action Footer -->
+              <Border DockPanel.Dock="Bottom"
+                      Background="{DynamicResource KariSurface1}"
+                      BorderBrush="{DynamicResource KariBorderSubtle}"
+                      BorderThickness="0,1,0,0"
+                      Padding="20,12">
+                <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+                  <Button x:Name="PART_DestructiveButton"
+                          Grid.Column="0"
+                          Classes="studioBtn danger"
+                          Padding="14,7"
+                          CornerRadius="{DynamicResource KariPopupRadius}"
+                          IsVisible="{TemplateBinding DestructiveText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                      <PathIcon Classes="xs" Data="{StaticResource KariIcon.Delete}" />
+                      <TextBlock Text="{TemplateBinding DestructiveText}" FontSize="{DynamicResource KariFontSizeMenu}" VerticalAlignment="Center" />
+                    </StackPanel>
+                  </Button>
+
+                  <Button x:Name="PART_CancelButton"
+                          Grid.Column="2"
+                          Classes="studioBtn"
+                          IsCancel="True"
+                          Padding="16,7"
+                          CornerRadius="{DynamicResource KariPopupRadius}"
+                          Margin="0,0,10,0"
+                          IsVisible="{TemplateBinding CancelText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                    <TextBlock Text="{TemplateBinding CancelText}" FontSize="{DynamicResource KariFontSizeMenu}" VerticalAlignment="Center" />
+                  </Button>
+
+                  <Button x:Name="PART_PrimaryButton"
+                          Grid.Column="3"
+                          Classes="primary"
+                          IsDefault="True"
+                          Padding="18,7">
+                    <TextBlock Text="{TemplateBinding PrimaryText}"
+                               FontSize="{DynamicResource KariFontSizeMenu}"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource KariTextOnAccent}"
+                               VerticalAlignment="Center" />
+                  </Button>
+                </Grid>
+              </Border>
+
+              <!-- Body Card -->
+              <Border Classes="inspectorCard" Padding="14,13" Margin="20,14">
+                <Grid ColumnDefinitions="Auto,*">
+                  <PathIcon Grid.Column="0"
+                            Classes="md"
+                            Data="{TemplateBinding DialogIcon}"
+                            Foreground="{TemplateBinding IconBrush}"
+                            VerticalAlignment="Top"
+                            Margin="0,1,12,0"
+                            IsVisible="{TemplateBinding DialogIcon, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                  <StackPanel Grid.Column="1" Spacing="5">
+                    <TextBlock Text="{TemplateBinding Heading}"
+                               Classes="cardTitle"
+                               FontSize="12.5"
+                               TextTrimming="CharacterEllipsis"
+                               IsVisible="{TemplateBinding Heading, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                    <TextBlock Text="{TemplateBinding Message}"
+                               FontSize="{DynamicResource KariFontSizeControl}"
+                               Foreground="{DynamicResource KariTextMuted}"
+                               TextWrapping="Wrap"
+                               IsVisible="{TemplateBinding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                    <ContentPresenter Content="{TemplateBinding BodyContent}"
+                                      Margin="0,4,0,0"
+                                      IsVisible="{TemplateBinding BodyContent, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                  </StackPanel>
+                </Grid>
+              </Border>
+            </DockPanel>
+          </VisualLayerManager>
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+</ResourceDictionary>

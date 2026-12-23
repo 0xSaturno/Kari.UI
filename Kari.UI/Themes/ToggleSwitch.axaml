@@ -1,0 +1,94 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <ControlTheme x:Key="{x:Type ToggleSwitch}" TargetType="ToggleSwitch">
+    <Setter Property="MinHeight" Value="22" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextSecondary}" />
+    <Setter Property="FontSize" Value="{DynamicResource KariFontSizeControl}" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="OnContent" Value="" />
+    <Setter Property="OffContent" Value="" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="KnobTransitions">
+      <Transitions>
+        <DoubleTransition Property="Canvas.Left" Duration="0:0:0.12" Easing="CubicEaseOut" />
+      </Transitions>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate TargetType="ToggleSwitch">
+        <Grid ColumnDefinitions="Auto,*" Background="Transparent">
+          <Grid Grid.Column="0" Width="34" Height="18" VerticalAlignment="Center">
+            <Border x:Name="SwitchTrack"
+                    Width="34"
+                    Height="18"
+                    CornerRadius="9"
+                    Background="{DynamicResource KariCheckBoxBg}"
+                    BorderBrush="{DynamicResource KariCheckBoxBorder}"
+                    BorderThickness="1.2" />
+
+            <Canvas x:Name="PART_SwitchKnob"
+                    Width="16"
+                    Height="18"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    Margin="2,0">
+              <Grid x:Name="PART_MovingKnobs"
+                    Width="14"
+                    Height="14"
+                    Canvas.Top="2">
+                <Ellipse x:Name="SwitchKnob"
+                         Width="12"
+                         Height="12"
+                         Fill="{DynamicResource KariTextMuted}"
+                         HorizontalAlignment="Center"
+                         VerticalAlignment="Center" />
+              </Grid>
+            </Canvas>
+          </Grid>
+
+          <ContentPresenter x:Name="PART_ContentPresenter"
+                            Grid.Column="1"
+                            Margin="8,0,0,0"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            VerticalAlignment="Center"
+                            RecognizesAccessKey="True"
+                            IsVisible="{TemplateBinding Content, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:pointerover /template/ Border#SwitchTrack">
+      <Setter Property="Background" Value="{DynamicResource KariCheckBoxBgHover}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource KariCheckBoxBorderHover}" />
+    </Style>
+    <Style Selector="^:pointerover /template/ Ellipse#SwitchKnob">
+      <Setter Property="Fill" Value="{DynamicResource KariTextBright}" />
+    </Style>
+
+    <Style Selector="^:checked /template/ Border#SwitchTrack">
+      <Setter Property="Background" Value="{DynamicResource KariAccentSolid}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource KariAccent}" />
+    </Style>
+    <Style Selector="^:checked /template/ Ellipse#SwitchKnob">
+      <Setter Property="Fill" Value="{DynamicResource KariTextOnAccent}" />
+    </Style>
+    <Style Selector="^:checked:pointerover /template/ Border#SwitchTrack">
+      <Setter Property="Background" Value="{DynamicResource KariAccentSolidHover}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource KariAccentText}" />
+    </Style>
+
+    <Style Selector="^:focus-visible /template/ Border#SwitchTrack">
+      <Setter Property="BorderBrush" Value="{DynamicResource KariAccent}" />
+      <Setter Property="BoxShadow" Value="{DynamicResource KariFocusRingShadow}" />
+    </Style>
+    <Style Selector="^:checked:focus-visible /template/ Border#SwitchTrack">
+      <Setter Property="BorderBrush" Value="{DynamicResource KariAccentLight}" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource KariDisabledOpacity}" />
+    </Style>
+  </ControlTheme>
+
+</ResourceDictionary>

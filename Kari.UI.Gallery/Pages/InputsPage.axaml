@@ -1,0 +1,106 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:kari="using:Kari.UI.Controls"
+             x:Class="Kari.UI.Gallery.Pages.InputsPage">
+  <Grid ColumnDefinitions="*,12,*">
+
+    <StackPanel Spacing="12">
+      <kari:KariCard Header="TextBox">
+        <StackPanel Spacing="8">
+          <TextBox Text="Editable text" />
+          <TextBox Watermark="Watermark" />
+          <TextBox Classes="searchBox" Watermark="searchBox" />
+          <TextBox Classes="searchBox" Text="searchBox with clear button" />
+          <TextBox PasswordChar="●" Text="password" />
+          <TextBox Text="Read only" IsReadOnly="True" />
+          <TextBox Text="Disabled" IsEnabled="False" />
+          <TextBox AcceptsReturn="True" TextWrapping="Wrap" Height="64" Text="Multi-line&#10;second line&#10;third line&#10;fourth line" />
+        </StackPanel>
+      </kari:KariCard>
+
+      <kari:KariCard Header="ComboBox">
+        <StackPanel Spacing="8">
+          <ComboBox SelectedIndex="0" HorizontalAlignment="Stretch">
+            <ComboBoxItem Content="Normal" />
+            <ComboBoxItem Content="Additive" />
+            <ComboBoxItem Content="Multiply" />
+            <ComboBoxItem Content="Screen (disabled)" IsEnabled="False" />
+          </ComboBox>
+          <ComboBox PlaceholderText="PlaceholderText" HorizontalAlignment="Stretch">
+            <ComboBoxItem Content="Only item" />
+          </ComboBox>
+          <ComboBox SelectedIndex="0" IsEnabled="False" HorizontalAlignment="Stretch">
+            <ComboBoxItem Content="Disabled" />
+          </ComboBox>
+        </StackPanel>
+      </kari:KariCard>
+
+      <kari:KariCard Header="CheckBox / RadioButton / ToggleSwitch">
+        <Grid ColumnDefinitions="*,*,*">
+          <StackPanel Spacing="4">
+            <CheckBox Content="Unchecked" />
+            <CheckBox Content="Checked" IsChecked="True" />
+            <CheckBox Content="Three-state" IsThreeState="True" IsChecked="{x:Null}" />
+            <CheckBox Content="Disabled" IsChecked="True" IsEnabled="False" />
+          </StackPanel>
+          <StackPanel Grid.Column="1" Spacing="4">
+            <RadioButton GroupName="Radio" Content="Option A" IsChecked="True" />
+            <RadioButton GroupName="Radio" Content="Option B" />
+            <RadioButton GroupName="Radio" Content="Disabled" IsEnabled="False" />
+          </StackPanel>
+          <StackPanel Grid.Column="2" Spacing="4">
+            <ToggleSwitch Content="Off" />
+            <ToggleSwitch Content="On" IsChecked="True" />
+            <ToggleSwitch Content="Disabled" IsEnabled="False" />
+          </StackPanel>
+        </Grid>
+      </kari:KariCard>
+    </StackPanel>
+
+    <StackPanel Grid.Column="2" Spacing="12">
+      <kari:KariCard Header="ScrubNumberBox (drag, or click to type)">
+        <StackPanel Spacing="8">
+          <Grid ColumnDefinitions="*,8,*">
+            <kari:ScrubNumberBox Label="X" LabelAccent="{DynamicResource KariSemanticDanger}" Value="128.5" Step="0.5" />
+            <kari:ScrubNumberBox Grid.Column="2" Label="Y" LabelAccent="{DynamicResource KariSemanticSuccess}" Value="-42" />
+          </Grid>
+          <kari:ScrubNumberBox Label="Rotation" Value="45" Suffix="°" Minimum="-180" Maximum="180" />
+          <kari:ScrubNumberBox Label="Scale" Value="1" Step="0.01" FormatString="0.00" Suffix="×" Minimum="0" />
+          <kari:ScrubNumberBox Label="Disabled" Value="10" IsEnabled="False" />
+        </StackPanel>
+      </kari:KariCard>
+
+      <kari:KariCard Header="NumericUpDown">
+        <StackPanel Spacing="8">
+          <NumericUpDown Value="24" Minimum="0" Maximum="60" />
+          <NumericUpDown Value="0.25" Increment="0.05" FormatString="0.00" />
+          <NumericUpDown Value="3" IsEnabled="False" />
+        </StackPanel>
+      </kari:KariCard>
+
+      <kari:KariCard Header="Slider (double-click resets: SliderReset)">
+        <StackPanel Spacing="8">
+          <Grid ColumnDefinitions="*,44">
+            <Slider x:Name="ResetSlider" Minimum="0" Maximum="100" Value="70" kari:SliderReset.DefaultValue="50" />
+            <TextBlock Grid.Column="1" Classes="code" HorizontalAlignment="Right" Text="{Binding #ResetSlider.Value, StringFormat=0.0}" />
+          </Grid>
+          <Slider Minimum="0" Maximum="10" Value="4" TickFrequency="1" IsSnapToTickEnabled="True" kari:SliderReset.Enabled="True" />
+          <Slider Minimum="0" Maximum="100" Value="30" IsEnabled="False" />
+          <StackPanel Orientation="Horizontal" Spacing="16" Height="96">
+            <Slider Orientation="Vertical" Minimum="0" Maximum="100" Value="60" />
+            <Slider Orientation="Vertical" Minimum="0" Maximum="100" Value="25" />
+          </StackPanel>
+        </StackPanel>
+      </kari:KariCard>
+
+      <kari:KariCard Header="Label / TextBlock classes">
+        <StackPanel Spacing="6">
+          <Label Content="Label" />
+          <TextBlock Classes="cardTitle" Text="TextBlock.cardTitle" />
+          <TextBlock Classes="fieldLabel" Text="TextBlock.fieldLabel" />
+        </StackPanel>
+      </kari:KariCard>
+    </StackPanel>
+
+  </Grid>
+</UserControl>

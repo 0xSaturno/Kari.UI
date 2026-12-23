@@ -1,0 +1,19 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:kari="using:Kari.UI"
+             x:Class="Kari.UI.Gallery.App"
+             RequestedThemeVariant="Dark">
+
+  <Application.Styles>
+    <kari:KariTheme Accent="Sky" />
+
+    <!-- Gallery-only: class names and token keys -->
+    <Style Selector="TextBlock.code">
+      <Setter Property="FontFamily" Value="{DynamicResource KariFontMono}" />
+      <Setter Property="FontSize" Value="{DynamicResource KariFontSizeBadge}" />
+      <Setter Property="Foreground" Value="{DynamicResource KariTextMuted}" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+  </Application.Styles>
+
+</Application>

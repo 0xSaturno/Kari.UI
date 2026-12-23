@@ -1,0 +1,78 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:Kari.UI.Controls"
+        x:Class="Kari.UI.KariTheme">
+
+  <Styles.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://Kari.UI/Tokens/KariColors.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Tokens/TypographyAndSizing.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Icons/KariIcons.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/Primitives.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/Window.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/Button.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/ScrollBar.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/ScrubNumberBox.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/ComboBox.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/CheckBox.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/RadioButton.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/NumericUpDown.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/Slider.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/ProgressBar.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/TextBox.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/ListBox.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/Menu.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/ContextMenu.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/Expander.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/TabControl.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/ToggleSwitch.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/ToolTip.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/GridSplitter.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/TreeView.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/KariToastHost.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/KariAccentPicker.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/KariDialog.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/KariCard.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/KariSpinner.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </Styles.Resources>
+
+  <StyleInclude Source="avares://Kari.UI/Themes/Cards.axaml" />
+
+  <!-- Always-visible studio scrollbars -->
+  <Style Selector="ScrollViewer">
+    <Setter Property="AllowAutoHide" Value="False" />
+  </Style>
+
+  <!-- Compact circular icon-only close/clear button class -->
+  <Style Selector="Button.searchClearBtn">
+    <Setter Property="Theme" Value="{StaticResource KariSearchClearButton}" />
+  </Style>
+
+  <!-- ContextMenu separator tuning -->
+  <Style Selector="ContextMenu Separator">
+    <Setter Property="Height" Value="1" />
+    <Setter Property="Background" Value="{DynamicResource KariMenuSeparator}" />
+    <Setter Property="Margin" Value="6,4" />
+  </Style>
+
+  <!-- Top-level menu items open where their Menu says, and need no submenu arrow -->
+  <Style Selector="Menu > MenuItem">
+    <Setter Property="controls:KariMenu.Placement" Value="{Binding $parent[Menu].(controls:KariMenu.Placement)}" />
+  </Style>
+  <Style Selector="Menu > MenuItem:not(:empty) /template/ PathIcon#PART_ChevronPath">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="Menu > MenuItem:not(:empty) /template/ Popup#PART_Popup">
+    <Setter Property="HorizontalOffset" Value="0" />
+  </Style>
+
+  <!-- Instant hover-in, faded hover-out. Must stay last: Avalonia updates later styles first, and
+       Transitions has to come back before the hover brushes are removed. -->
+  <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Transitions" Value="{x:Null}" />
+  </Style>
+
+</Styles>

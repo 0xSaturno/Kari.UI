@@ -1,0 +1,108 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:Kari.UI.Controls">
+
+  <ControlTheme x:Key="{x:Type controls:ScrubNumberBox}" TargetType="controls:ScrubNumberBox">
+    <Setter Property="Height" Value="{DynamicResource KariCompactHeight}" />
+    <Setter Property="MinWidth" Value="64" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariCompactRadius}" />
+    <Setter Property="Background" Value="{DynamicResource KariSurface2}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariScrubBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Padding" Value="6,0" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    <Setter Property="LabelAccent" Value="{DynamicResource KariAccent}" />
+    <Setter Property="FontFamily" Value="{DynamicResource KariFontMono}" />
+    <Setter Property="FontSize" Value="{DynamicResource KariFontSizeLabel}" />
+    <Setter Property="Cursor" Value="SizeWestEast" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="controls:ScrubNumberBox">
+        <Border x:Name="PART_Root"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                Padding="{TemplateBinding Padding}">
+          <Grid ColumnDefinitions="Auto,*">
+            <TextBlock x:Name="PART_LabelText"
+                       Grid.Column="0"
+                       FontSize="{DynamicResource KariFontSizeBadge}"
+                       FontWeight="Bold"
+                       Foreground="{TemplateBinding LabelAccent}"
+                       VerticalAlignment="Center"
+                       Margin="0,0,5,0"
+                       Text="{TemplateBinding Label}"
+                       IsHitTestVisible="False" />
+
+            <TextBlock x:Name="PART_ValueText"
+                       Grid.Column="1"
+                       FontSize="{TemplateBinding FontSize}"
+                       FontFamily="{TemplateBinding FontFamily}"
+                       Foreground="{TemplateBinding Foreground}"
+                       VerticalAlignment="Center"
+                       HorizontalAlignment="Right"
+                       Text="{TemplateBinding FormattedValue}"
+                       IsHitTestVisible="False" />
+
+            <TextBox x:Name="PART_EditBox"
+                     Grid.Column="1"
+                     IsVisible="False"
+                     FontSize="{TemplateBinding FontSize}"
+                     FontFamily="{TemplateBinding FontFamily}"
+                     Foreground="{TemplateBinding Foreground}"
+                     Padding="2,0"
+                     MinWidth="0"
+                     MinHeight="20"
+                     Height="20"
+                     BorderThickness="0"
+                     Background="Transparent"
+                     CaretBrush="{DynamicResource KariAccent}"
+                     SelectionBrush="{DynamicResource KariAccentTextSelection}"
+                     SelectionForegroundBrush="{DynamicResource KariTextOnAccent}"
+                     VerticalContentAlignment="Center"
+                     HorizontalContentAlignment="Right"
+                     AcceptsReturn="False"
+                     TextWrapping="NoWrap">
+              <TextBox.Template>
+                <ControlTemplate TargetType="TextBox">
+                  <ScrollViewer x:Name="PART_ScrollViewer"
+                                HorizontalScrollBarVisibility="Hidden"
+                                VerticalScrollBarVisibility="Hidden"
+                                AllowAutoHide="True">
+                    <Panel Margin="{TemplateBinding Padding}" VerticalAlignment="Center">
+                      <TextPresenter x:Name="PART_TextPresenter"
+                                     Text="{TemplateBinding Text, Mode=TwoWay}"
+                                     CaretIndex="{TemplateBinding CaretIndex}"
+                                     SelectionStart="{TemplateBinding SelectionStart}"
+                                     SelectionEnd="{TemplateBinding SelectionEnd}"
+                                     TextAlignment="{TemplateBinding TextAlignment}"
+                                     TextWrapping="NoWrap"
+                                     SelectionBrush="{TemplateBinding SelectionBrush}"
+                                     SelectionForegroundBrush="{TemplateBinding SelectionForegroundBrush}"
+                                     CaretBrush="{TemplateBinding CaretBrush}"
+                                     HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                     VerticalAlignment="Center" />
+                    </Panel>
+                  </ScrollViewer>
+                </ControlTemplate>
+              </TextBox.Template>
+            </TextBox>
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:pointerover /template/ Border#PART_Root">
+      <Setter Property="Background" Value="{DynamicResource KariInputBgHover}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource KariBorderHover}" />
+    </Style>
+    <Style Selector="^:dragging /template/ Border#PART_Root, ^:editing /template/ Border#PART_Root">
+      <Setter Property="Background" Value="{DynamicResource KariInputBgFocus}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource KariAccent}" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource KariDisabledOpacity}" />
+    </Style>
+  </ControlTheme>
+
+</ResourceDictionary>

@@ -1,0 +1,170 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:converters="using:Avalonia.Controls.Converters">
+
+  <converters:MarginMultiplierConverter x:Key="KariTreeIndentConverter" Indent="14" Left="True" />
+
+  <ControlTheme x:Key="KariTreeExpanderToggle" TargetType="ToggleButton">
+    <Setter Property="Width" Value="18" />
+    <Setter Property="Height" Value="18" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariItemRadius}" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextMuted}" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="ToggleButton">
+        <Border x:Name="ChevronRoot"
+                Background="{TemplateBinding Background}"
+                CornerRadius="{TemplateBinding CornerRadius}">
+          <Panel>
+            <PathIcon x:Name="ChevronCollapsed"
+                      Width="9" Height="9"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Center"
+                      Foreground="{TemplateBinding Foreground}"
+                      Data="{StaticResource KariIcon.ChevronRight}" />
+            <PathIcon x:Name="ChevronExpanded"
+                      Width="9" Height="9"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Center"
+                      Foreground="{DynamicResource KariAccent}"
+                      IsVisible="False"
+                      Data="{StaticResource KariIcon.ChevronDown}" />
+          </Panel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:pointerover /template/ Border#ChevronRoot">
+      <Setter Property="Background" Value="{DynamicResource KariOverlayHover}" />
+    </Style>
+    <Style Selector="^:pointerover">
+      <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    </Style>
+    <Style Selector="^:checked /template/ PathIcon#ChevronCollapsed">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="^:checked /template/ PathIcon#ChevronExpanded">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type TreeView}" TargetType="TreeView">
+    <Setter Property="Background" Value="{DynamicResource KariSurface0}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariBorderSubtle}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariPopupRadius}" />
+    <Setter Property="Padding" Value="2" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto" />
+    <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+    <Setter Property="ItemsPanel">
+      <ItemsPanelTemplate>
+        <VirtualizingStackPanel />
+      </ItemsPanelTemplate>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate TargetType="TreeView">
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                ClipToBounds="True">
+          <ScrollViewer AllowAutoHide="False"
+                        HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}"
+                        VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}">
+            <ItemsPresenter x:Name="PART_ItemsPresenter"
+                            Margin="{TemplateBinding Padding}"
+                            ItemsPanel="{TemplateBinding ItemsPanel}" />
+          </ScrollViewer>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type TreeViewItem}" TargetType="TreeViewItem">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    <Setter Property="FontSize" Value="{DynamicResource KariFontSizeControl}" />
+    <Setter Property="MinHeight" Value="{DynamicResource KariCompactHeight}" />
+    <Setter Property="Padding" Value="4,3,8,3" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="TreeViewItem">
+        <StackPanel>
+          <Border x:Name="PART_LayoutRoot"
+                  Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{DynamicResource KariItemRadius}"
+                  MinHeight="{TemplateBinding MinHeight}">
+            <Grid ColumnDefinitions="3,*">
+              <Border x:Name="SelectionBar"
+                      Grid.Column="0"
+                      Background="Transparent"
+                      CornerRadius="2,0,0,2"
+                      VerticalAlignment="Stretch" />
+
+              <Grid Grid.Column="1"
+                    ColumnDefinitions="Auto,*"
+                    Margin="{TemplateBinding Level, Mode=OneWay, Converter={StaticResource KariTreeIndentConverter}}">
+                <ToggleButton x:Name="PART_ExpandCollapseChevron"
+                              Grid.Column="0"
+                              Theme="{StaticResource KariTreeExpanderToggle}"
+                              Margin="2,0,2,0"
+                              VerticalAlignment="Center"
+                              IsChecked="{TemplateBinding IsExpanded, Mode=TwoWay}" />
+
+                <ContentPresenter x:Name="PART_HeaderPresenter"
+                                  Grid.Column="1"
+                                  Margin="{TemplateBinding Padding}"
+                                  Content="{TemplateBinding Header}"
+                                  ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                  HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
+                                  VerticalAlignment="Center" />
+              </Grid>
+              <Border x:Name="FocusRing"
+                      Grid.ColumnSpan="2"
+                      BorderBrush="{DynamicResource KariAccent}"
+                      BorderThickness="1"
+                      CornerRadius="{DynamicResource KariItemRadius}"
+                      IsVisible="False"
+                      IsHitTestVisible="False" />
+            </Grid>
+          </Border>
+
+          <ItemsPresenter x:Name="PART_ItemsPresenter"
+                          IsVisible="{TemplateBinding IsExpanded}"
+                          ItemsPanel="{TemplateBinding ItemsPanel}" />
+        </StackPanel>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:empty /template/ ToggleButton#PART_ExpandCollapseChevron">
+      <!-- Not IsVisible: leaves keep the chevron's width so they line up with their siblings -->
+      <Setter Property="Opacity" Value="0" />
+      <Setter Property="IsHitTestVisible" Value="False" />
+    </Style>
+    <Style Selector="^ /template/ Border#PART_LayoutRoot:pointerover">
+      <Setter Property="Background" Value="{DynamicResource KariListRowHover}" />
+    </Style>
+    <Style Selector="^:selected /template/ Border#PART_LayoutRoot">
+      <Setter Property="Background" Value="{DynamicResource KariAccentRowSelected}" />
+    </Style>
+    <Style Selector="^:selected /template/ Border#SelectionBar">
+      <Setter Property="Background" Value="{DynamicResource KariAccent}" />
+    </Style>
+    <Style Selector="^:selected /template/ Border#PART_LayoutRoot:pointerover">
+      <Setter Property="Background" Value="{DynamicResource KariAccentRowSelectedHover}" />
+    </Style>
+    <Style Selector="^:focus-visible /template/ Border#FocusRing">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource KariDisabledOpacity}" />
+    </Style>
+  </ControlTheme>
+
+</ResourceDictionary>

@@ -1,0 +1,10 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:kari="using:Kari.UI.Controls"
+             x:Class="Kari.UI.Gallery.Pages.TokensPage">
+  <StackPanel Spacing="12">
+    <kari:KariCard Header="Accent brushes (follow the accent picker)"><WrapPanel x:Name="Accents" ItemWidth="225" /></kari:KariCard>
+    <kari:KariCard Header="Base brushes"><WrapPanel x:Name="Colors" ItemWidth="225" /></kari:KariCard>
+    <kari:KariCard Header="Typography and sizing"><WrapPanel x:Name="Sizes" ItemWidth="225" /></kari:KariCard>
+  </StackPanel>
+</UserControl>
