@@ -10,6 +10,8 @@
     <!-- Only for the package, so apps that reference this project do not ship the file. -->
     <GenerateDocumentationFile Condition="'$(_IsPacking)' == 'true'">true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <!-- Debug information puts the full path of this folder into the DLL. -->
+    <DebugType Condition="'$(_IsPacking)' == 'true'">none</DebugType>
   </PropertyGroup>
 
   <PropertyGroup>
