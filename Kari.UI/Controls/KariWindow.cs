@@ -2,12 +2,14 @@ using System;
 using System.Runtime.InteropServices;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Chrome;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Platform;
+using Avalonia.Styling;
 
 namespace Kari.UI.Controls;
 
@@ -53,10 +55,21 @@ public class KariWindow : Window
     private Button? _maximizeButton;
     private Button? _closeButton;
 
+#if AVALONIA12
+    // Avalonia 12 draws a title bar over an extended window; an empty theme leaves this one as the only one.
+    private static readonly ControlTheme NoDecorations = new(typeof(WindowDrawnDecorations));
+#endif
+
     public KariWindow()
     {
+#if AVALONIA12
+        // First: Avalonia keeps the buttons it has already made when a theme without any comes later.
+        WindowDecorationsTheme = NoDecorations;
+#endif
         ExtendClientAreaToDecorationsHint = true;
+#if !AVALONIA12
         ExtendClientAreaChromeHints = ExtendClientAreaChromeHints.NoChrome;
+#endif
         ExtendClientAreaTitleBarHeightHint = TitleBarHeight;
     }
 

@@ -211,7 +211,7 @@ public class ScrubNumberBox : TemplatedControl
             _tabbedTo = e.NavigationMethod != NavigationMethod.Pointer;
     }
 
-    protected override void OnLostFocus(RoutedEventArgs e)
+    protected override void OnLostFocus(LostFocusEventArgs e)
     {
         base.OnLostFocus(e);
         EndKeyScrub();

@@ -10,9 +10,14 @@
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
   </PropertyGroup>
 
+  <PropertyGroup>
+    <AvaloniaVersion>11.2.3</AvaloniaVersion>
+    <AvaloniaVersion Condition="'$(KariAvalonia)' == '12'">12.1.0</AvaloniaVersion>
+  </PropertyGroup>
+
   <ItemGroup>
-    <PackageReference Include="Avalonia.Desktop" Version="11.2.3" />
-    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.2.3" />
+    <PackageReference Include="Avalonia.Desktop" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="$(AvaloniaVersion)" />
   </ItemGroup>
 
   <ItemGroup>

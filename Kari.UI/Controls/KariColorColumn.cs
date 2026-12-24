@@ -48,7 +48,12 @@ public class KariColorColumn : DataGridTextColumn
         get => base.Binding;
         set
         {
+#if AVALONIA12
+            if (value is CompiledBinding { Converter: null } compiled) compiled.Converter = new ChannelText(this);
+            else if (value is ReflectionBinding { Converter: null } reflection) reflection.Converter = new ChannelText(this);
+#else
             if (value is BindingBase { Converter: null } binding) binding.Converter = new ChannelText(this);
+#endif
             base.Binding = value;
         }
     }

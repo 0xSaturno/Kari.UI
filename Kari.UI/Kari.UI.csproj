@@ -14,8 +14,11 @@
     <DebugType Condition="'$(_IsPacking)' == 'true'">none</DebugType>
   </PropertyGroup>
 
+  <!-- Avalonia 11 and 12 need separate builds: 0.1.x is for 11, and 0.2.x, built with -p:KariAvalonia=12, is for 12. -->
   <PropertyGroup>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
+    <Version Condition="'$(KariAvalonia)' == '12'">0.2.0</Version>
+    <DefineConstants Condition="'$(KariAvalonia)' == '12'">$(DefineConstants);AVALONIA12</DefineConstants>
     <Authors>Saturno</Authors>
     <Copyright>Copyright (c) 2026 Saturno</Copyright>
     <Description>Compact dark theme and control library for Avalonia desktop apps, with switchable accent colors and blue, black and gray tones.</Description>
@@ -27,10 +30,20 @@
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
 
-  <ItemGroup>
-    <!-- Avalonia 12 changed its bindings, so apps on it crash with this build. -->
+  <ItemGroup Condition="'$(KariAvalonia)' != '12'">
+    <AvaloniaXaml Remove="Themes/WindowDecorations.axaml" />
     <PackageReference Include="Avalonia" Version="[11.2.3,12.0)" />
     <PackageReference Include="Avalonia.Controls.DataGrid" Version="[11.2.3,12.0)" />
+    <Using Include="Avalonia.Interactivity.RoutedEventArgs" Alias="LostFocusEventArgs" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(KariAvalonia)' == '12'">
+    <PackageReference Include="Avalonia" Version="[12.1.0,13.0)" />
+    <PackageReference Include="Avalonia.Controls.DataGrid" Version="[12.1.0,13.0)" />
+    <Using Include="Avalonia.Data.BindingBase" Alias="IBinding" />
+    <Using Include="Avalonia.Input.FocusChangedEventArgs" Alias="GotFocusEventArgs" />
+    <Using Include="Avalonia.Input.FocusChangedEventArgs" Alias="LostFocusEventArgs" />
+    <Using Include="Avalonia.Input.InputElement" Alias="Gestures" />
   </ItemGroup>
 
   <ItemGroup>

@@ -12,12 +12,22 @@ cd Kari.UI
 dotnet run --project Kari.UI.Gallery
 ```
 
+This builds it for Avalonia 11. Add `-p:KariAvalonia=12` to the last command for Avalonia 12.
+
 ## Use it in your app
 
-Kari.UI needs .NET 8 or later and Avalonia 11 (11.2.3 or later). It does not work with Avalonia 12 yet. Add the package:
+Kari.UI needs .NET 8 or later. The package version depends on your Avalonia version, and the wrong one makes the app crash at start.
+
+For Avalonia 12 (12.1 or later):
 
 ```
 dotnet add package Kari.UI
+```
+
+For Avalonia 11 (11.2.3 or later):
+
+```
+dotnet add package Kari.UI --version "0.1.*"
 ```
 
 Then use the theme in `App.axaml`. It replaces `FluentTheme`:

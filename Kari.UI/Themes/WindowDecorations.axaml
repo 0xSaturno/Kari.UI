@@ -1,0 +1,98 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- Avalonia 12 only: the title bar of a plain Window when the system does not draw one. KariWindow draws its own. -->
+  <ControlTheme x:Key="{x:Type WindowDrawnDecorations}" TargetType="WindowDrawnDecorations">
+    <Setter Property="DefaultTitleBarHeight" Value="32" />
+    <Setter Property="DefaultFrameThickness" Value="1" />
+    <Setter Property="DefaultShadowThickness" Value="8" />
+    <Setter Property="Template">
+      <WindowDrawnDecorationsTemplate>
+        <WindowDrawnDecorationsContent>
+
+          <WindowDrawnDecorationsContent.Underlay>
+            <Panel x:Name="PART_UnderlayWrapper">
+              <Border x:Name="PART_WindowBorder"
+                      BorderThickness="{TemplateBinding FrameThickness}"
+                      BorderBrush="{DynamicResource KariTitleBarBorder}"
+                      IsHitTestVisible="False" />
+              <Border x:Name="PART_TitleBar"
+                      VerticalAlignment="Top"
+                      Height="{TemplateBinding TitleBarHeight}"
+                      Background="{DynamicResource KariTitleBarBg}"
+                      BorderBrush="{DynamicResource KariTitleBarBorder}"
+                      BorderThickness="0,0,0,1"
+                      IsVisible="{TemplateBinding HasTitleBar}"
+                      WindowDecorationProperties.ElementRole="TitleBar" />
+            </Panel>
+          </WindowDrawnDecorationsContent.Underlay>
+
+          <WindowDrawnDecorationsContent.Overlay>
+            <Panel x:Name="PART_OverlayWrapper">
+              <Panel x:Name="PART_TitleBarOverlay"
+                     VerticalAlignment="Top"
+                     Height="{TemplateBinding TitleBarHeight}"
+                     IsVisible="{TemplateBinding HasTitleBar}">
+                <TextBlock Text="{TemplateBinding Title}"
+                           FontSize="12.5"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource KariTextPrimary}"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           IsHitTestVisible="False" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                  <Button x:Name="PART_MinimizeButton"
+                          Theme="{DynamicResource KariCaptionButton}"
+                          WindowDecorationProperties.ElementRole="MinimizeButton"
+                          AutomationProperties.Name="Minimize">
+                    <PathIcon Width="10" Height="10" Data="M4,11.5 H20 V13.5 H4 Z" />
+                  </Button>
+                  <Button x:Name="PART_MaximizeButton"
+                          Theme="{DynamicResource KariCaptionButton}"
+                          WindowDecorationProperties.ElementRole="MaximizeButton"
+                          AutomationProperties.Name="Maximize">
+                    <PathIcon x:Name="PART_MaxIcon" Width="10" Height="10" Data="M4,4 H20 V20 H4 Z M6,6 V18 H18 V6 Z" />
+                  </Button>
+                  <Button x:Name="PART_CloseButton"
+                          Classes="close"
+                          Theme="{DynamicResource KariCaptionButton}"
+                          WindowDecorationProperties.ElementRole="CloseButton"
+                          AutomationProperties.Name="Close">
+                    <PathIcon Width="10" Height="10" Data="{DynamicResource KariIcon.Close}" />
+                  </Button>
+                </StackPanel>
+              </Panel>
+            </Panel>
+          </WindowDrawnDecorationsContent.Overlay>
+
+        </WindowDrawnDecorationsContent>
+      </WindowDrawnDecorationsTemplate>
+    </Setter>
+
+    <Style Selector="^:has-shadow /template/ Panel#PART_UnderlayWrapper">
+      <Setter Property="Margin" Value="{TemplateBinding ShadowThickness}" />
+    </Style>
+    <Style Selector="^:has-shadow /template/ Border#PART_WindowBorder">
+      <Setter Property="BoxShadow" Value="0 2 10 2 #80000000" />
+    </Style>
+    <Style Selector="^:has-shadow /template/ Panel#PART_OverlayWrapper">
+      <Setter Property="Margin" Value="{TemplateBinding ShadowThickness}" />
+    </Style>
+    <Style Selector="^:has-border /template/ Border#PART_TitleBar">
+      <Setter Property="Margin" Value="1,1,1,0" />
+    </Style>
+    <Style Selector="^:has-border /template/ Panel#PART_TitleBarOverlay">
+      <Setter Property="Margin" Value="1,1,1,0" />
+    </Style>
+    <Style Selector="^:maximized /template/ PathIcon#PART_MaxIcon">
+      <Setter Property="Data" Value="M7,4 H20 V17 H17 V20 H4 V7 H7 Z M9,6 V7 H17 V15 H18 V6 Z M6,9 V18 H15 V9 Z" />
+    </Style>
+    <Style Selector="^:not(:has-minimize) /template/ Button#PART_MinimizeButton">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="^:not(:has-maximize) /template/ Button#PART_MaximizeButton">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+  </ControlTheme>
+
+</ResourceDictionary>

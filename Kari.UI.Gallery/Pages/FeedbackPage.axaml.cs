@@ -9,8 +9,16 @@ public partial class FeedbackPage : UserControl
 {
     private WindowNotificationManager? _notifications;
 
-    private WindowNotificationManager Notifications =>
-        _notifications ??= new WindowNotificationManager(Owner) { Position = (NotificationPosition)Positions.SelectedItem! };
+    private WindowNotificationManager Notifications
+    {
+        get
+        {
+            if (_notifications != null) return _notifications;
+            _notifications = new WindowNotificationManager(Owner) { Position = (NotificationPosition)Positions.SelectedItem! };
+            _notifications.ApplyTemplate(); // Avalonia 12 loses a notification that is shown before this
+            return _notifications;
+        }
+    }
 
     public FeedbackPage()
     {

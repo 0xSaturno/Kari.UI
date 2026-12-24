@@ -60,7 +60,7 @@
           <Border x:Name="PART_TransparencyFallback" IsHitTestVisible="False" />
           <Border Background="{TemplateBinding Background}" IsHitTestVisible="False" />
           <Panel Background="Transparent" Margin="{TemplateBinding WindowDecorationMargin}" />
-          <VisualLayerManager>
+          <VisualLayerManager x:Name="PART_VisualLayerManager">
             <ContentPresenter x:Name="PART_ContentPresenter"
                               ContentTemplate="{TemplateBinding ContentTemplate}"
                               Content="{TemplateBinding Content}"
@@ -86,7 +86,7 @@
         <Panel>
           <Border x:Name="PART_TransparencyFallback" IsHitTestVisible="False" />
           <Border Background="{TemplateBinding Background}" IsHitTestVisible="False" />
-          <VisualLayerManager Padding="{TemplateBinding OffScreenMargin}">
+          <VisualLayerManager x:Name="PART_VisualLayerManager" Padding="{TemplateBinding OffScreenMargin}">
             <DockPanel LastChildFill="True">
               <Border x:Name="PART_TitleBar"
                       DockPanel.Dock="Top"
@@ -151,10 +151,10 @@
       </ControlTemplate>
     </Setter>
 
-    <Style Selector="^:maximized /template/ PathIcon#PART_MaxIcon">
+    <Style Selector="^[WindowState=Maximized] /template/ PathIcon#PART_MaxIcon">
       <Setter Property="IsVisible" Value="False" />
     </Style>
-    <Style Selector="^:maximized /template/ PathIcon#PART_RestoreIcon">
+    <Style Selector="^[WindowState=Maximized] /template/ PathIcon#PART_RestoreIcon">
       <Setter Property="IsVisible" Value="True" />
     </Style>
   </ControlTheme>
@@ -169,7 +169,7 @@
       <ControlTemplate TargetType="PopupRoot">
         <Panel>
           <Border x:Name="PART_TransparencyFallback" IsHitTestVisible="False" />
-          <VisualLayerManager IsPopup="True">
+          <VisualLayerManager x:Name="PART_VisualLayerManager">
             <ContentPresenter x:Name="PART_ContentPresenter"
                               Background="{TemplateBinding Background}"
                               ContentTemplate="{TemplateBinding ContentTemplate}"
@@ -186,7 +186,7 @@
     <Setter Property="FontSize" Value="{DynamicResource KariFontSizeControl}" />
     <Setter Property="Template">
       <ControlTemplate TargetType="OverlayPopupHost">
-        <VisualLayerManager IsPopup="True">
+        <VisualLayerManager x:Name="PART_VisualLayerManager">
           <ContentPresenter x:Name="PART_ContentPresenter"
                             Background="{TemplateBinding Background}"
                             ContentTemplate="{TemplateBinding ContentTemplate}"
@@ -205,7 +205,7 @@
       <ControlTemplate TargetType="EmbeddableControlRoot">
         <Panel>
           <Border Background="{TemplateBinding Background}" IsHitTestVisible="False" />
-          <VisualLayerManager>
+          <VisualLayerManager x:Name="PART_VisualLayerManager">
             <ContentPresenter x:Name="PART_ContentPresenter"
                               ContentTemplate="{TemplateBinding ContentTemplate}"
                               Content="{TemplateBinding Content}"

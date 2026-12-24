@@ -2,10 +2,12 @@ using System;
 using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Markup.Xaml;
 using Avalonia.Markup.Xaml.Styling;
 using Avalonia.Media;
 using Avalonia.Styling;
+using Kari.UI.Controls;
 
 namespace Kari.UI;
 
@@ -26,8 +28,36 @@ public class KariTheme : Styles
     public KariTheme(IServiceProvider? sp = null)
     {
         AvaloniaXamlLoader.Load(sp, this);
+#if AVALONIA12
+        ((ResourceDictionary)Resources).MergedDictionaries.Add(
+            new ResourceInclude((Uri?)null) { Source = new Uri("avares://Kari.UI/Themes/WindowDecorations.axaml") });
+#endif
         ApplyAccent();
     }
+
+#if AVALONIA12
+    // Avalonia 12 ends the animations of a theme when their control leaves the window, and does not start them when it comes back.
+    static KariTheme() => Control.LoadedEvent.AddClassHandler<Control>((control, _) =>
+    {
+        string? running = control switch
+        {
+            KariSpinner { IsActive: true } => ":active",
+            KariEasingPreview { IsPlaying: true } => ":playing",
+            ProgressBar { IsIndeterminate: true } => ":indeterminate",
+            _ => null
+        };
+        if (running == null) return;
+        ((IPseudoClasses)control.Classes).Set(running, false);
+        ((IPseudoClasses)control.Classes).Set(running, true);
+    });
+#else
+    // Avalonia 11 must be told which layers belong to a popup. Avalonia 12 dropped the property, so the templates cannot set it.
+    static KariTheme() => TemplatedControl.TemplateAppliedEvent.AddClassHandler<TemplatedControl>((control, e) =>
+    {
+        if (control is PopupRoot or OverlayPopupHost && e.NameScope.Find<VisualLayerManager>("PART_VisualLayerManager") is { } layers)
+            layers.IsPopup = true;
+    });
+#endif
 
     /// <summary>
     /// Selects one of the built-in accent palettes (<see cref="KariAccent.Sky"/> by default).
