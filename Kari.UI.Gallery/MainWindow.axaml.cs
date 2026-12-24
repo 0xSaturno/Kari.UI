@@ -1,5 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Kari.UI.Controls;
 
@@ -7,9 +9,31 @@ namespace Kari.UI.Gallery;
 
 public partial class MainWindow : KariWindow
 {
-    public MainWindow() => InitializeComponent();
+    public MainWindow()
+    {
+        InitializeComponent();
+        Palette.Commands =
+        [
+            .. Nav.Items.Cast<ListBoxItem>().Select(page => new KariCommand($"Go to {page.Content}", () => Nav.SelectedItem = page)
+                { Icon = GetIcon("Grid"), CanRun = () => Nav.SelectedItem != page }),
+            .. KariAccentCatalog.Presets.Select(preset => new KariCommand($"{preset.Name} accent", () => KariTheme.TryGetCurrent()!.Accent = preset.Accent)
+                { Icon = GetIcon("Palette") }),
+            new KariCommand("Show a toast", () => App.Toasts.Show("TOAST", "From the command palette")) { Icon = GetIcon("Info") },
+            new KariCommand("Close the gallery", Close) { Icon = GetIcon("Close"), Shortcut = "Alt+F4" }
+        ];
+    }
 
-    /// <summary>"--shots folder": saves every page at full height as a PNG, then exits. Diff two runs to spot visual regressions (Feedback always differs: its spinners move).</summary>
+    public static Geometry GetIcon(string name) => (Geometry)Application.Current!.FindResource($"KariIcon.{name}")!;
+
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        base.OnKeyDown(e);
+        if (e.Handled || e is not ({ Key: Key.F3 } or { Key: Key.K, KeyModifiers: KeyModifiers.Control })) return;
+        Palette.IsOpen = true;
+        e.Handled = true;
+    }
+
+    /// <summary>"--shots folder": saves every page at full height as a PNG, then exits. Diff two runs to spot visual regressions (Feedback and Creative always differ: they move).</summary>
     public async Task SaveShotsAsync(string folder)
     {
         Directory.CreateDirectory(folder);

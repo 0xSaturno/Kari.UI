@@ -5,12 +5,28 @@
   <StackPanel Spacing="12">
 
     <kari:KariCard Header="KariToastHost">
-      <StackPanel Orientation="Horizontal" Spacing="8" Button.Click="OnToastClick">
-        <Button Content="Info" Tag="{x:Static kari:KariToastKind.Info}" />
-        <Button Content="Undo" Tag="{x:Static kari:KariToastKind.Undo}" />
-        <Button Content="Redo" Tag="{x:Static kari:KariToastKind.Redo}" />
-        <Button Content="Success" Tag="{x:Static kari:KariToastKind.Success}" />
-        <Button Content="Warning" Tag="{x:Static kari:KariToastKind.Warning}" />
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <ComboBox x:Name="ToastPositions" Width="130" SelectionChanged="OnToastPositionChanged" AutomationProperties.Name="Toast position" />
+        <StackPanel Orientation="Horizontal" Spacing="8" Button.Click="OnToastClick">
+          <Button Content="Info" Tag="{x:Static kari:KariToastKind.Info}" />
+          <Button Content="Undo" Tag="{x:Static kari:KariToastKind.Undo}" />
+          <Button Content="Redo" Tag="{x:Static kari:KariToastKind.Redo}" />
+          <Button Content="Success" Tag="{x:Static kari:KariToastKind.Success}" />
+          <Button Content="Warning" Tag="{x:Static kari:KariToastKind.Warning}" />
+        </StackPanel>
+      </StackPanel>
+    </kari:KariCard>
+
+    <kari:KariCard Header="WindowNotificationManager">
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <ComboBox x:Name="Positions" Width="130" SelectionChanged="OnPositionChanged" AutomationProperties.Name="Notification position" />
+        <StackPanel Orientation="Horizontal" Spacing="8" Button.Click="OnNotificationClick">
+          <Button Content="Information" Tag="{x:Static NotificationType.Information}" />
+          <Button Content="Success" Tag="{x:Static NotificationType.Success}" />
+          <Button Content="Warning" Tag="{x:Static NotificationType.Warning}" />
+          <Button Content="Error" Tag="{x:Static NotificationType.Error}" />
+        </StackPanel>
+        <Button Content="KariNotification (action)" Click="OnActionNotificationClick" />
       </StackPanel>
     </kari:KariCard>
 
@@ -28,8 +44,20 @@
         <kari:KariSpinner />
         <kari:KariSpinner Width="32" Height="32" StrokeThickness="1.75" />
         <kari:KariSpinner Width="48" Height="48" StrokeThickness="2" />
+        <kari:KariSpinner Width="48" Height="48" StrokeThickness="2" Clockwise="True" />
         <kari:KariSpinner Width="32" Height="32" IsActive="False" />
         <TextBlock Classes="code" Text="last one: IsActive=False" />
+      </StackPanel>
+    </kari:KariCard>
+
+    <kari:KariCard Header="RefreshContainer (pull down with touch or a pen, Avalonia ignores the mouse here)">
+      <StackPanel Spacing="8">
+        <RefreshContainer x:Name="Refresher" Height="150" RefreshRequested="OnRefreshRequested">
+          <ScrollViewer Background="{DynamicResource KariSurface0}">
+            <ItemsControl x:Name="RefreshItems" Margin="12,8" />
+          </ScrollViewer>
+        </RefreshContainer>
+        <Button Content="RequestRefresh()" HorizontalAlignment="Left" Click="OnRefreshClick" />
       </StackPanel>
     </kari:KariCard>
 

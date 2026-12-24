@@ -62,6 +62,14 @@
     <Setter Property="MinWidth" Value="0" />
   </Style>
 
+  <!-- ListBox variants, see Themes/ListBox.axaml -->
+  <Style Selector="ListBox.orbitList">
+    <Setter Property="Theme" Value="{StaticResource KariOrbitListBox}" />
+  </Style>
+  <Style Selector="ListBox.chips">
+    <Setter Property="Theme" Value="{StaticResource KariChipListBox}" />
+  </Style>
+
   <!-- Zebra-Striped Inspector ListBox -->
   <Style Selector="ListBox.inspectorList">
     <Setter Property="Background" Value="{DynamicResource KariSurface0}" />

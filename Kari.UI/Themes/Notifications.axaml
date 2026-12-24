@@ -1,0 +1,247 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:Kari.UI.Controls">
+
+  <DataTemplate x:Key="KariNotificationText" DataType="INotification">
+    <StackPanel Spacing="2">
+      <TextBlock Text="{Binding Title}" FontWeight="Medium" TextWrapping="Wrap"
+                 IsVisible="{Binding Title, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+      <TextBlock Text="{Binding Message}" TextWrapping="Wrap" MaxLines="5" TextTrimming="CharacterEllipsis"
+                 FontSize="{DynamicResource KariFontSizeLabel}"
+                 Foreground="{DynamicResource KariTextMuted}"
+                 IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+    </StackPanel>
+  </DataTemplate>
+
+  <!-- Foreground is the color of the type: the planet, its orbit and its moon. The text keeps the normal text colors. -->
+  <ControlTheme x:Key="{x:Type NotificationCard}" TargetType="NotificationCard">
+    <Setter Property="Width" Value="340" />
+    <Setter Property="Background" Value="{DynamicResource KariPopupBg}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariPopupBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariPopupRadius}" />
+    <Setter Property="Padding" Value="11,9,8,9" />
+    <Setter Property="Foreground" Value="{DynamicResource KariAccent}" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="NotificationCard">
+        <!-- Shrinks the closing card's space, so the others move up -->
+        <LayoutTransformControl x:Name="Space" UseRenderTransform="True">
+          <Border Margin="0,4"
+                  Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{TemplateBinding CornerRadius}"
+                  BoxShadow="{DynamicResource KariToastShadow}"
+                  Padding="{TemplateBinding Padding}">
+            <Grid ColumnDefinitions="32,*,Auto">
+              <Panel Width="32" Height="32" VerticalAlignment="Center">
+                <Ellipse Width="27" Height="27" Stroke="{TemplateBinding Foreground}" StrokeThickness="1" Opacity="0.35" />
+                <Panel x:Name="Orbit">
+                  <Panel.RenderTransform>
+                    <RotateTransform Angle="45" />
+                  </Panel.RenderTransform>
+                  <Arc x:Name="Wake"
+                       Width="27" Height="27"
+                       StartAngle="-90" SweepAngle="95"
+                       Stroke="{TemplateBinding Foreground}"
+                       StrokeThickness="2"
+                       Opacity="0">
+                    <Arc.OpacityMask>
+                      <ConicGradientBrush>
+                        <GradientStop Offset="0" Color="#A0000000" />
+                        <GradientStop Offset="0.264" Color="#00000000" />
+                        <GradientStop Offset="1" Color="#00000000" />
+                      </ConicGradientBrush>
+                    </Arc.OpacityMask>
+                  </Arc>
+                  <Ellipse Width="4.6" Height="4.6" Margin="0,0.7,0,0" VerticalAlignment="Top" Fill="{TemplateBinding Foreground}" />
+                </Panel>
+                <Panel Width="16" Height="16">
+                  <Ellipse Fill="{TemplateBinding Foreground}" />
+                  <Path x:Name="Symbol"
+                        Stroke="{DynamicResource KariSurface0}"
+                        StrokeThickness="1.9"
+                        StrokeLineCap="Round"
+                        StrokeJoin="Round"
+                        Data="M8,7.2 L8,11.8 M8,4.2 L8,4.3" />
+                </Panel>
+              </Panel>
+              <ContentPresenter x:Name="PART_ContentPresenter"
+                                Grid.Column="1"
+                                Margin="11,0,8,0"
+                                VerticalAlignment="Center"
+                                Foreground="{DynamicResource KariTextPrimary}"
+                                FontSize="{DynamicResource KariFontSizeMenu}"
+                                Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}">
+                <ContentPresenter.DataTemplates>
+                  <DataTemplate DataType="controls:KariNotification">
+                    <Grid ColumnDefinitions="*,Auto">
+                      <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource KariNotificationText}" VerticalAlignment="Center" />
+                      <Button Grid.Column="1"
+                              Margin="10,0,0,0"
+                              VerticalAlignment="Center"
+                              Content="{Binding ActionText}"
+                              Command="{Binding RunAction}"
+                              NotificationCard.CloseOnClick="True" />
+                    </Grid>
+                  </DataTemplate>
+                  <StaticResource ResourceKey="KariNotificationText" />
+                  <DataTemplate DataType="x:String">
+                    <TextBlock Text="{Binding}" TextWrapping="Wrap" />
+                  </DataTemplate>
+                </ContentPresenter.DataTemplates>
+              </ContentPresenter>
+              <Button Grid.Column="2"
+                      Classes="subtle"
+                      Width="22" Height="22" MinHeight="0" Padding="0"
+                      VerticalAlignment="Top"
+                      Foreground="{DynamicResource KariTextMuted}"
+                      NotificationCard.CloseOnClick="True"
+                      AutomationProperties.Name="Close notification">
+                <PathIcon Width="10" Height="10" Data="{StaticResource KariIcon.Close}" />
+              </Button>
+            </Grid>
+          </Border>
+        </LayoutTransformControl>
+      </ControlTemplate>
+    </Setter>
+
+    <!-- Avalonia leaves :information on every card, so it has no style of its own: it is the default above -->
+    <Style Selector="^:success">
+      <Setter Property="Foreground" Value="{DynamicResource KariSemanticSuccess}" />
+    </Style>
+    <Style Selector="^:success /template/ Path#Symbol">
+      <Setter Property="Data" Value="M4.5,8.3 L6.9,10.7 L11.6,5.6" />
+    </Style>
+    <Style Selector="^:warning">
+      <Setter Property="Foreground" Value="{DynamicResource KariSemanticWarning}" />
+    </Style>
+    <Style Selector="^:warning /template/ Path#Symbol">
+      <Setter Property="Data" Value="M8,4.2 L8,8.8 M8,11.7 L8,11.8" />
+    </Style>
+    <Style Selector="^:error">
+      <Setter Property="Foreground" Value="{DynamicResource KariSemanticDanger}" />
+    </Style>
+    <Style Selector="^:error /template/ Path#Symbol">
+      <Setter Property="Data" Value="M5.3,5.3 L10.7,10.7 M10.7,5.3 L5.3,10.7" />
+    </Style>
+
+    <!-- Appearing: the card fades in while the moon makes one lap, then nothing moves -->
+    <ControlTheme.Animations>
+      <Animation Duration="0:0:0.24" Easing="CubicEaseOut">
+        <KeyFrame Cue="0%"><Setter Property="Opacity" Value="0" /></KeyFrame>
+        <KeyFrame Cue="100%"><Setter Property="Opacity" Value="1" /></KeyFrame>
+      </Animation>
+    </ControlTheme.Animations>
+    <Style Selector="^ /template/ Panel#Orbit">
+      <Style.Animations>
+        <Animation Duration="0:0:0.95" Easing="CubicEaseOut">
+          <KeyFrame Cue="0%"><Setter Property="RotateTransform.Angle" Value="405" /></KeyFrame>
+          <KeyFrame Cue="100%"><Setter Property="RotateTransform.Angle" Value="45" /></KeyFrame>
+        </Animation>
+      </Style.Animations>
+    </Style>
+    <Style Selector="^ /template/ Arc#Wake">
+      <Style.Animations>
+        <Animation Duration="0:0:0.95">
+          <KeyFrame Cue="0%"><Setter Property="Opacity" Value="1" /></KeyFrame>
+          <KeyFrame Cue="55%"><Setter Property="Opacity" Value="1" /></KeyFrame>
+          <KeyFrame Cue="100%"><Setter Property="Opacity" Value="0" /></KeyFrame>
+        </Animation>
+      </Style.Animations>
+    </Style>
+
+    <!-- Closing: fade out, give the space back, then tell the manager to remove the card -->
+    <Style Selector="^[IsClosing=true]">
+      <Setter Property="IsHitTestVisible" Value="False" />
+      <!-- No second click from the keyboard either -->
+      <Setter Property="IsEnabled" Value="False" />
+      <Style.Animations>
+        <Animation Duration="0:0:0.16" Easing="CubicEaseIn" FillMode="Forward">
+          <KeyFrame Cue="0%"><Setter Property="Opacity" Value="1" /></KeyFrame>
+          <KeyFrame Cue="100%"><Setter Property="Opacity" Value="0" /></KeyFrame>
+        </Animation>
+        <Animation Duration="0:0:0.32" FillMode="Forward">
+          <KeyFrame Cue="100%"><Setter Property="IsClosed" Value="True" /></KeyFrame>
+        </Animation>
+      </Style.Animations>
+    </Style>
+    <Style Selector="^[IsClosing=true] /template/ LayoutTransformControl#Space">
+      <Style.Animations>
+        <Animation Delay="0:0:0.16" Duration="0:0:0.14" Easing="CubicEaseOut" FillMode="Forward">
+          <KeyFrame Cue="0%"><Setter Property="ScaleTransform.ScaleY" Value="1" /></KeyFrame>
+          <KeyFrame Cue="100%"><Setter Property="ScaleTransform.ScaleY" Value="0" /></KeyFrame>
+        </Animation>
+      </Style.Animations>
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type WindowNotificationManager}" TargetType="WindowNotificationManager">
+    <Setter Property="Margin" Value="12,8" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="WindowNotificationManager">
+        <DockPanel>
+          <!-- In a KariWindow this layer also covers the title bar: keep its buttons free -->
+          <Border DockPanel.Dock="Top"
+                  Height="{Binding $parent[controls:KariWindow].TitleBarHeight, FallbackValue=0}"
+                  IsVisible="{Binding $parent[controls:KariWindow].ShowTitleBar, FallbackValue=False}" />
+          <ReversibleStackPanel x:Name="PART_Items">
+            <ReversibleStackPanel.Styles>
+              <!-- Cards slide in from the window edge they sit at, and leave the same way.
+                   These styles sit here because the theme's own do not reach cards added from code. -->
+              <Style Selector="WindowNotificationManager:topright /template/ ReversibleStackPanel#PART_Items > NotificationCard, WindowNotificationManager:bottomright /template/ ReversibleStackPanel#PART_Items > NotificationCard">
+                <Style.Animations>
+                  <Animation Duration="0:0:0.24" Easing="CubicEaseOut">
+                    <KeyFrame Cue="0%"><Setter Property="TranslateTransform.X" Value="24" /></KeyFrame>
+                    <KeyFrame Cue="100%"><Setter Property="TranslateTransform.X" Value="0" /></KeyFrame>
+                  </Animation>
+                </Style.Animations>
+              </Style>
+              <Style Selector="WindowNotificationManager:topright /template/ ReversibleStackPanel#PART_Items > NotificationCard[IsClosing=true], WindowNotificationManager:bottomright /template/ ReversibleStackPanel#PART_Items > NotificationCard[IsClosing=true]">
+                <Style.Animations>
+                  <Animation Duration="0:0:0.16" Easing="CubicEaseIn" FillMode="Forward">
+                    <KeyFrame Cue="0%"><Setter Property="TranslateTransform.X" Value="0" /></KeyFrame>
+                    <KeyFrame Cue="100%"><Setter Property="TranslateTransform.X" Value="24" /></KeyFrame>
+                  </Animation>
+                </Style.Animations>
+              </Style>
+              <Style Selector="WindowNotificationManager:topleft /template/ ReversibleStackPanel#PART_Items > NotificationCard, WindowNotificationManager:bottomleft /template/ ReversibleStackPanel#PART_Items > NotificationCard">
+                <Style.Animations>
+                  <Animation Duration="0:0:0.24" Easing="CubicEaseOut">
+                    <KeyFrame Cue="0%"><Setter Property="TranslateTransform.X" Value="-24" /></KeyFrame>
+                    <KeyFrame Cue="100%"><Setter Property="TranslateTransform.X" Value="0" /></KeyFrame>
+                  </Animation>
+                </Style.Animations>
+              </Style>
+              <Style Selector="WindowNotificationManager:topleft /template/ ReversibleStackPanel#PART_Items > NotificationCard[IsClosing=true], WindowNotificationManager:bottomleft /template/ ReversibleStackPanel#PART_Items > NotificationCard[IsClosing=true]">
+                <Style.Animations>
+                  <Animation Duration="0:0:0.16" Easing="CubicEaseIn" FillMode="Forward">
+                    <KeyFrame Cue="0%"><Setter Property="TranslateTransform.X" Value="0" /></KeyFrame>
+                    <KeyFrame Cue="100%"><Setter Property="TranslateTransform.X" Value="-24" /></KeyFrame>
+                  </Animation>
+                </Style.Animations>
+              </Style>
+            </ReversibleStackPanel.Styles>
+          </ReversibleStackPanel>
+        </DockPanel>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^ /template/ ReversibleStackPanel#PART_Items">
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Top" />
+    </Style>
+    <Style Selector="^:bottomleft /template/ ReversibleStackPanel#PART_Items, ^:bottomright /template/ ReversibleStackPanel#PART_Items, ^:bottomcenter /template/ ReversibleStackPanel#PART_Items">
+      <Setter Property="VerticalAlignment" Value="Bottom" />
+      <Setter Property="ReverseOrder" Value="True" />
+    </Style>
+    <Style Selector="^:topleft /template/ ReversibleStackPanel#PART_Items, ^:bottomleft /template/ ReversibleStackPanel#PART_Items">
+      <Setter Property="HorizontalAlignment" Value="Left" />
+    </Style>
+    <Style Selector="^:topright /template/ ReversibleStackPanel#PART_Items, ^:bottomright /template/ ReversibleStackPanel#PART_Items">
+      <Setter Property="HorizontalAlignment" Value="Right" />
+    </Style>
+  </ControlTheme>
+
+</ResourceDictionary>

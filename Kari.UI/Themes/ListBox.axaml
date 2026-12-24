@@ -1,5 +1,6 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:Kari.UI.Controls">
 
   <ControlTheme x:Key="{x:Type ListBox}" TargetType="ListBox">
     <Setter Property="Background" Value="{DynamicResource KariSurface0}" />
@@ -99,6 +100,97 @@
     <Style Selector="^:disabled">
       <Setter Property="Opacity" Value="{DynamicResource KariDisabledOpacity}" />
     </Style>
+  </ControlTheme>
+
+  <!-- ListBox.orbitList: every row is a planet and the moon flies to the selected one. All rows must have the same height. -->
+  <ControlTheme x:Key="KariOrbitListBoxItem" TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+    <Setter Property="Padding" Value="29,5,8,5" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariItemRadius}" />
+  </ControlTheme>
+
+  <ControlTheme x:Key="KariOrbitListBox" TargetType="ListBox" BasedOn="{StaticResource {x:Type ListBox}}">
+    <Setter Property="ItemContainerTheme" Value="{StaticResource KariOrbitListBoxItem}" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="ListBox">
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                ClipToBounds="True">
+          <ScrollViewer x:Name="PART_ScrollViewer"
+                        AllowAutoHide="False"
+                        HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}"
+                        VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}"
+                        IsScrollChainingEnabled="{TemplateBinding (ScrollViewer.IsScrollChainingEnabled)}">
+            <Panel Margin="{TemplateBinding Padding}">
+              <ItemsPresenter x:Name="PART_ItemsPresenter"
+                              ItemsPanel="{TemplateBinding ItemsPanel}" />
+              <controls:KariOrbitPager Orientation="Vertical"
+                                       HorizontalAlignment="Left"
+                                       Margin="5,0,0,0"
+                                       IsHitTestVisible="False"
+                                       Focusable="False"
+                                       AutomationProperties.AccessibilityView="Raw"
+                                       SlideCount="{TemplateBinding ItemCount}"
+                                       SelectedIndex="{TemplateBinding SelectedIndex}" />
+            </Panel>
+          </ScrollViewer>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <!-- ListBox.chips: a short set of choices that wraps -->
+  <ControlTheme x:Key="KariChipListBoxItem" TargetType="ListBoxItem">
+    <Setter Property="Background" Value="{DynamicResource KariButtonBg}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariButtonBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariCompactRadius}" />
+    <Setter Property="Padding" Value="6,4" />
+    <Setter Property="Margin" Value="0,0,4,4" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="FontSize" Value="{DynamicResource KariFontSizeBadge}" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextSecondary}" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="ListBoxItem">
+        <ContentPresenter x:Name="PART_ContentPresenter"
+                          Background="{TemplateBinding Background}"
+                          BorderBrush="{TemplateBinding BorderBrush}"
+                          BorderThickness="{TemplateBinding BorderThickness}"
+                          CornerRadius="{TemplateBinding CornerRadius}"
+                          Padding="{TemplateBinding Padding}"
+                          Content="{TemplateBinding Content}"
+                          ContentTemplate="{TemplateBinding ContentTemplate}" />
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource KariButtonBgHover}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource KariButtonBorderHover}" />
+    </Style>
+    <Style Selector="^:selected">
+      <Setter Property="Background" Value="{DynamicResource KariAccentTint}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource KariAccentBorder}" />
+      <Setter Property="Foreground" Value="{DynamicResource KariAccentText}" />
+    </Style>
+    <Style Selector="^:focus-visible">
+      <Setter Property="BorderBrush" Value="{DynamicResource KariAccentText}" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource KariDisabledOpacity}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="KariChipListBox" TargetType="ListBox" BasedOn="{StaticResource {x:Type ListBox}}">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="0" />
+    <Setter Property="Margin" Value="0,0,-4,-4" />
+    <Setter Property="ItemContainerTheme" Value="{StaticResource KariChipListBoxItem}" />
+    <Setter Property="ItemsPanel">
+      <ItemsPanelTemplate>
+        <WrapPanel />
+      </ItemsPanelTemplate>
+    </Setter>
   </ControlTheme>
 
 </ResourceDictionary>

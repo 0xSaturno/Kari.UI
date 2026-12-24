@@ -83,6 +83,17 @@
       </ControlTemplate>
     </Setter>
 
+    <Style Selector="^[Position=TopLeft], ^[Position=TopCenter], ^[Position=TopRight]">
+      <Setter Property="VerticalAlignment" Value="Top" />
+      <Setter Property="Margin" Value="16,16,16,0" />
+    </Style>
+    <Style Selector="^[Position=TopLeft], ^[Position=BottomLeft]">
+      <Setter Property="HorizontalAlignment" Value="Left" />
+    </Style>
+    <Style Selector="^[Position=TopRight], ^[Position=BottomRight]">
+      <Setter Property="HorizontalAlignment" Value="Right" />
+    </Style>
+
     <Style Selector="^:undo">
       <Setter Property="BorderBrush" Value="{DynamicResource KariSemanticWarningBorder}" />
     </Style>

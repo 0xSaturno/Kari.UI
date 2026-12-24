@@ -35,6 +35,7 @@
             <ListBoxItem Content="Lists"><ListBoxItem.Tag><pages:ListsPage /></ListBoxItem.Tag></ListBoxItem>
             <ListBoxItem Content="Menus"><ListBoxItem.Tag><pages:MenusPage /></ListBoxItem.Tag></ListBoxItem>
             <ListBoxItem Content="Feedback"><ListBoxItem.Tag><pages:FeedbackPage /></ListBoxItem.Tag></ListBoxItem>
+            <ListBoxItem Content="Creative"><ListBoxItem.Tag><pages:CreativePage /></ListBoxItem.Tag></ListBoxItem>
             <ListBoxItem Content="Inspector"><ListBoxItem.Tag><pages:InspectorPage /></ListBoxItem.Tag></ListBoxItem>
             <ListBoxItem Content="States"><ListBoxItem.Tag><pages:StatesPage /></ListBoxItem.Tag></ListBoxItem>
             <ListBoxItem Content="Icons"><ListBoxItem.Tag><pages:IconsPage /></ListBoxItem.Tag></ListBoxItem>
@@ -51,6 +52,8 @@
       </ScrollViewer>
     </Grid>
 
-    <kari:KariToastHost Service="{x:Static local:App.Toasts}" />
+    <kari:KariToastHost x:Name="ToastHost" Service="{x:Static local:App.Toasts}" />
+    <kari:KariOrbitMenu x:Name="OrbitMenu" />
+    <kari:KariCommandPalette x:Name="Palette" />
   </Panel>
 </kari:KariWindow>

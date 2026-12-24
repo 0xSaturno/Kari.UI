@@ -1,0 +1,59 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:kari="using:Kari.UI.Controls"
+             x:Class="Kari.UI.Gallery.Pages.CreativePage"
+             x:Name="Root">
+  <Grid ColumnDefinitions="302,14,*" MaxWidth="820" HorizontalAlignment="Left">
+    <StackPanel Spacing="14">
+      <kari:KariCard Header="KariColorPicker">
+        <kari:KariColorPicker x:Name="Picker" Color="#D939BBF7" Harmony="Triad" />
+      </kari:KariCard>
+      <kari:KariCard Header="In a flyout">
+        <Button Classes="studioBtn" HorizontalAlignment="Left">
+          <StackPanel Orientation="Horizontal" Spacing="7">
+            <Ellipse Width="14" Height="14">
+              <Ellipse.Fill>
+                <SolidColorBrush Color="{Binding #Picker.Color}" />
+              </Ellipse.Fill>
+            </Ellipse>
+            <TextBlock Text="Bone color" />
+          </StackPanel>
+          <Button.Flyout>
+            <Flyout Placement="Right" FlyoutPresenterClasses="studioFlyout">
+              <kari:KariColorPicker Color="{Binding #Picker.Color}" SavedColors="{Binding #Picker.SavedColors}" />
+            </Flyout>
+          </Button.Flyout>
+        </Button>
+      </kari:KariCard>
+    </StackPanel>
+
+    <StackPanel Grid.Column="2" Spacing="14">
+      <kari:KariCard Header="KariCommandPalette">
+        <StackPanel Orientation="Horizontal" Spacing="10">
+          <Button Classes="studioBtn" Content="Open the palette" Click="OnPaletteClick" />
+          <TextBlock Classes="code" Text="or press F3 or Ctrl+K on any page" />
+        </StackPanel>
+      </kari:KariCard>
+
+      <kari:KariCard Header="KariPropertyRow">
+        <StackPanel Spacing="6" Grid.IsSharedSizeScope="True">
+          <kari:KariPropertyRow Label="Position X" Value="124" DefaultValue="0" Suffix=" px" HasKey="True" IsAnimated="True" KeyCommand="{Binding #Root.ToggleKey}" KeyCommandParameter="{Binding $self}" />
+          <kari:KariPropertyRow Label="Position Y" Value="-36" DefaultValue="0" Suffix=" px" IsAnimated="True" KeyCommand="{Binding #Root.ToggleKey}" KeyCommandParameter="{Binding $self}" />
+          <kari:KariPropertyRow Label="Rotation" Value="12.5" DefaultValue="0" Step="0.5" Suffix="°" KeyCommand="{Binding #Root.ToggleKey}" KeyCommandParameter="{Binding $self}" />
+          <kari:KariPropertyRow Label="Scale" Value="1" DefaultValue="1" Step="0.01" FormatString="0.00" Minimum="0" KeyCommand="{Binding #Root.ToggleKey}" KeyCommandParameter="{Binding $self}" />
+          <kari:KariPropertyRow Label="Opacity" Value="85" DefaultValue="100" Minimum="0" Maximum="100" Suffix="%" />
+        </StackPanel>
+      </kari:KariCard>
+
+      <kari:KariCard Header="KariEasingEditor">
+        <kari:KariEasingEditor FirstHandle="0.34,1.56" SecondHandle="0.64,1" />
+      </kari:KariCard>
+
+      <kari:KariCard Header="KariOrbitMenu">
+        <Border Height="150" Background="{DynamicResource KariSurface0}" CornerRadius="{DynamicResource KariControlRadius}" PointerPressed="OnCanvasPressed">
+          <TextBlock x:Name="ToolText" Classes="code" HorizontalAlignment="Center" Text="Press and hold here, move toward a tool, let go" />
+        </Border>
+      </kari:KariCard>
+    </StackPanel>
+  </Grid>
+</UserControl>

@@ -1,0 +1,91 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:Kari.UI.Controls">
+
+  <ControlTheme x:Key="{x:Type controls:KariOrbitPager}" TargetType="controls:KariOrbitPager">
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Foreground" Value="{DynamicResource KariAccent}" />
+    <Setter Property="TrackBrush" Value="{DynamicResource KariBorderControl}" />
+    <Setter Property="PlanetBrush" Value="{DynamicResource KariAccentText}" />
+    <Setter Property="DotBrush" Value="{DynamicResource KariTextPlaceholder}" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <DoubleTransition Property="Position" Duration="0:0:0.42" Easing="CubicEaseOut" />
+        <DoubleTransition Property="Turn" Delay="0:0:0.24" Duration="0:0:0.7" Easing="CubicEaseInOut" />
+      </Transitions>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate TargetType="controls:KariOrbitPager">
+        <Panel Background="Transparent" />
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource KariDisabledOpacity}" />
+    </Style>
+  </ControlTheme>
+
+  <!-- Add Classes="moons" to show the slides as moons around one planet -->
+  <ControlTheme x:Key="{x:Type Carousel}" TargetType="Carousel">
+    <Setter Property="Background" Value="{DynamicResource KariSurface0}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariBorderSubtle}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariPopupRadius}" />
+    <Setter Property="PageTransition">
+      <PageSlide Duration="0:0:0.42" SlideInEasing="CubicEaseOut" SlideOutEasing="CubicEaseOut" />
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate TargetType="Carousel">
+        <Grid RowDefinitions="*,Auto">
+          <Border Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{TemplateBinding CornerRadius}"
+                  ClipToBounds="True">
+            <Panel>
+              <ScrollViewer x:Name="PART_ScrollViewer"
+                            BringIntoViewOnFocusChange="False"
+                            HorizontalScrollBarVisibility="Hidden"
+                            VerticalScrollBarVisibility="Hidden">
+                <ItemsPresenter x:Name="PART_ItemsPresenter"
+                                ItemsPanel="{TemplateBinding ItemsPanel}"
+                                Margin="{TemplateBinding Padding}" />
+              </ScrollViewer>
+              <Button x:Name="PreviousButton"
+                      HorizontalAlignment="Left"
+                      Command="{Binding $parent[Carousel].Previous}"
+                      IsVisible="{Binding #Pager.HasPrevious}"
+                      AutomationProperties.Name="Previous slide">
+                <PathIcon Width="10" Height="10" Data="{StaticResource KariIcon.ChevronRight}" RenderTransform="scaleX(-1)" />
+              </Button>
+              <Button x:Name="NextButton"
+                      HorizontalAlignment="Right"
+                      Command="{Binding $parent[Carousel].Next}"
+                      IsVisible="{Binding #Pager.HasNext}"
+                      AutomationProperties.Name="Next slide">
+                <PathIcon Width="10" Height="10" Data="{StaticResource KariIcon.ChevronRight}" />
+              </Button>
+            </Panel>
+          </Border>
+          <controls:KariOrbitPager x:Name="Pager"
+                                   Grid.Row="1"
+                                   Margin="0,6,0,0"
+                                   SlideCount="{TemplateBinding ItemCount}"
+                                   SelectedIndex="{TemplateBinding SelectedIndex, Mode=TwoWay}" />
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^ /template/ Button">
+      <Setter Property="Width" Value="28" />
+      <Setter Property="Height" Value="28" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Margin" Value="8" />
+      <Setter Property="Focusable" Value="False" />
+    </Style>
+    <Style Selector="^.moons /template/ controls|KariOrbitPager">
+      <Setter Property="Moons" Value="True" />
+    </Style>
+  </ControlTheme>
+
+</ResourceDictionary>

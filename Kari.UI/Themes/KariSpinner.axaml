@@ -19,7 +19,7 @@
     </Setter>
 
     <!-- Retrograde orbit (counter-clockwise, matching Saturn's moon Kari) -->
-    <Style Selector="^:active">
+    <Style Selector="^:active[Clockwise=False]">
       <Style.Animations>
         <Animation Duration="0:0:1.15" IterationCount="Infinite">
           <KeyFrame Cue="0%">
@@ -27,6 +27,18 @@
           </KeyFrame>
           <KeyFrame Cue="100%">
             <Setter Property="Angle" Value="-360" />
+          </KeyFrame>
+        </Animation>
+      </Style.Animations>
+    </Style>
+    <Style Selector="^:active[Clockwise=True]">
+      <Style.Animations>
+        <Animation Duration="0:0:1.15" IterationCount="Infinite">
+          <KeyFrame Cue="0%">
+            <Setter Property="Angle" Value="0" />
+          </KeyFrame>
+          <KeyFrame Cue="100%">
+            <Setter Property="Angle" Value="360" />
           </KeyFrame>
         </Animation>
       </Style.Animations>

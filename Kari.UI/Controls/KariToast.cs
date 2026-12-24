@@ -5,6 +5,7 @@ using Avalonia;
 using Avalonia.Automation.Peers;
 using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
+using Avalonia.Controls.Notifications;
 using Avalonia.Controls.Primitives;
 using Avalonia.Threading;
 
@@ -52,6 +53,9 @@ public class KariToastHost : TemplatedControl
     public static readonly StyledProperty<IKariToastService?> ServiceProperty =
         AvaloniaProperty.Register<KariToastHost, IKariToastService?>(nameof(Service));
 
+    public static readonly StyledProperty<NotificationPosition> PositionProperty =
+        AvaloniaProperty.Register<KariToastHost, NotificationPosition>(nameof(Position), NotificationPosition.BottomCenter);
+
     public static readonly DirectProperty<KariToastHost, string> BadgeTextProperty =
         AvaloniaProperty.RegisterDirect<KariToastHost, string>(nameof(BadgeText), o => o.BadgeText);
 
@@ -78,6 +82,13 @@ public class KariToastHost : TemplatedControl
     {
         get => GetValue(ServiceProperty);
         set => SetValue(ServiceProperty, value);
+    }
+
+    /// <summary>Where the toast appears in its parent: one of the six places notifications can use, bottom center by default.</summary>
+    public NotificationPosition Position
+    {
+        get => GetValue(PositionProperty);
+        set => SetValue(PositionProperty, value);
     }
 
     public string BadgeText

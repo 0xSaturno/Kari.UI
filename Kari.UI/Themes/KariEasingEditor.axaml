@@ -1,0 +1,79 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:Kari.UI.Controls">
+
+  <ControlTheme x:Key="{x:Type controls:KariEasingGraph}" TargetType="controls:KariEasingGraph">
+    <Setter Property="Foreground" Value="{DynamicResource KariAccent}" />
+    <Setter Property="TrackBrush" Value="{DynamicResource KariBorderControl}" />
+    <Setter Property="PlanetBrush" Value="{DynamicResource KariAccentText}" />
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type controls:KariEasingPreview}" TargetType="controls:KariEasingPreview">
+    <Setter Property="Height" Value="26" />
+    <Setter Property="Foreground" Value="{DynamicResource KariAccent}" />
+    <Setter Property="TrackBrush" Value="{DynamicResource KariBorderControl}" />
+    <Setter Property="PlanetBrush" Value="{DynamicResource KariAccentText}" />
+    <Style Selector="^:playing">
+      <Style.Animations>
+        <Animation Duration="0:0:1.7" IterationCount="Infinite">
+          <KeyFrame Cue="0%"><Setter Property="Progress" Value="0" /></KeyFrame>
+          <KeyFrame Cue="100%"><Setter Property="Progress" Value="1.55" /></KeyFrame>
+        </Animation>
+      </Style.Animations>
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type controls:KariEasingEditor}" TargetType="controls:KariEasingEditor">
+    <Setter Property="Background" Value="{DynamicResource KariSurface0}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariBorderSubtle}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariControlRadius}" />
+    <Setter Property="MinWidth" Value="220" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="controls:KariEasingEditor">
+        <StackPanel Spacing="8">
+          <Border Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{TemplateBinding CornerRadius}">
+            <controls:KariEasingGraph Height="220"
+                                      FirstHandle="{TemplateBinding FirstHandle, Mode=TwoWay}"
+                                      SecondHandle="{TemplateBinding SecondHandle, Mode=TwoWay}" />
+          </Border>
+          <ListBox Classes="chips"
+                   ItemsSource="{x:Static controls:KariEasingEditor.Presets}"
+                   SelectedItem="{TemplateBinding Preset, Mode=TwoWay}"
+                   DisplayMemberBinding="{Binding Name, DataType=controls:KariEasingPreset}"
+                   AutomationProperties.Name="Presets" />
+          <DockPanel>
+            <ToggleButton x:Name="Play"
+                          Classes="iconTool"
+                          Width="26" Height="24"
+                          IsChecked="{TemplateBinding IsPlaying, Mode=TwoWay}"
+                          ToolTip.Tip="Repeat the preview"
+                          AutomationProperties.Name="Repeat the preview">
+              <PathIcon Classes="xs" Data="{StaticResource KariIcon.Play}" />
+            </ToggleButton>
+            <TextBlock DockPanel.Dock="Right"
+                       Margin="8,0,0,0"
+                       Text="{TemplateBinding ValueText}"
+                       FontFamily="{DynamicResource KariFontMono}"
+                       FontSize="{DynamicResource KariFontSizeBadge}"
+                       Foreground="{DynamicResource KariTextMuted}"
+                       VerticalAlignment="Center" />
+            <controls:KariEasingPreview IsPlaying="{TemplateBinding IsPlaying}"
+                                        FirstHandle="{TemplateBinding FirstHandle}"
+                                        SecondHandle="{TemplateBinding SecondHandle}" />
+          </DockPanel>
+        </StackPanel>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^[IsPlaying=True] /template/ ToggleButton#Play > PathIcon">
+      <Setter Property="Data" Value="{StaticResource KariIcon.Pause}" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource KariDisabledOpacity}" />
+    </Style>
+  </ControlTheme>
+
+</ResourceDictionary>

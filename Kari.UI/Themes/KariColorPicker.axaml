@@ -1,0 +1,125 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:Kari.UI.Controls">
+
+  <ControlTheme x:Key="KariSwatchButton" TargetType="Button">
+    <Setter Property="Width" Value="22" />
+    <Setter Property="Height" Value="22" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariOverlayBorder}" />
+    <Setter Property="ToolTip.Tip" Value="{Binding $self.(AutomationProperties.Name)}" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="Button">
+        <Panel>
+          <Ellipse Fill="{TemplateBinding Background}" Stroke="{TemplateBinding BorderBrush}" StrokeThickness="1" />
+          <ContentPresenter Content="{TemplateBinding Content}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover">
+      <Setter Property="BorderBrush" Value="{DynamicResource KariTextPrimary}" />
+    </Style>
+    <Style Selector="^:focus-visible /template/ Ellipse">
+      <Setter Property="Stroke" Value="{DynamicResource KariAccent}" />
+      <Setter Property="StrokeThickness" Value="2" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type controls:KariColorPicker}" TargetType="controls:KariColorPicker">
+    <Setter Property="Width" Value="276" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="controls:KariColorPicker">
+        <StackPanel Spacing="10">
+          <StackPanel.Styles>
+            <Style Selector="TextBlock.fieldLabel">
+              <Setter Property="Margin" Value="0,0,0,5" />
+            </Style>
+          </StackPanel.Styles>
+
+          <controls:KariColorWheel Hsv="{TemplateBinding Hsv, Mode=TwoWay}"
+                                   PreviousColor="{TemplateBinding PreviousColor}"
+                                   Harmony="{TemplateBinding Harmony}" />
+
+          <Grid ColumnDefinitions="*,6,*,6,Auto">
+            <TextBox x:Name="PART_HexBox"
+                     MinWidth="0"
+                     FontFamily="{DynamicResource KariFontMono}"
+                     HorizontalContentAlignment="Center"
+                     AutomationProperties.Name="Hex color" />
+            <controls:ScrubNumberBox Grid.Column="2"
+                                     Height="{DynamicResource KariControlHeight}"
+                                     Label="Opacity"
+                                     Value="{TemplateBinding AlphaPercent, Mode=TwoWay}"
+                                     Minimum="0" Maximum="100"
+                                     FormatString="0" Suffix="%" />
+            <Button x:Name="PART_PickButton"
+                    Grid.Column="4"
+                    Classes="studioBtn"
+                    Height="{DynamicResource KariControlHeight}"
+                    Padding="8,0"
+                    ToolTip.Tip="Pick a color from the window"
+                    AutomationProperties.Name="Pick a color from the window">
+              <PathIcon Classes="sm" Data="{StaticResource KariIcon.Eyedropper}" />
+            </Button>
+          </Grid>
+
+          <StackPanel>
+            <TextBlock Classes="fieldLabel" Text="Phases" />
+            <UniformGrid x:Name="PART_Phases" Rows="1">
+              <UniformGrid.Styles>
+                <Style Selector="Button">
+                  <Setter Property="Theme" Value="{StaticResource KariSwatchButton}" />
+                </Style>
+              </UniformGrid.Styles>
+            </UniformGrid>
+          </StackPanel>
+
+          <StackPanel>
+            <TextBlock Classes="fieldLabel" Text="Harmony" />
+            <ListBox Classes="chips"
+                     SelectionMode="AlwaysSelected"
+                     ItemsSource="{x:Static controls:KariColorPicker.Harmonies}"
+                     SelectedItem="{TemplateBinding Harmony, Mode=TwoWay}"
+                     AutomationProperties.Name="Harmony" />
+          </StackPanel>
+
+          <StackPanel>
+            <TextBlock Classes="fieldLabel" Text="Saved" />
+            <DockPanel>
+              <Button x:Name="PART_SaveButton"
+                      DockPanel.Dock="Right"
+                      VerticalAlignment="Top"
+                      Theme="{StaticResource KariSwatchButton}"
+                      Background="{DynamicResource KariButtonBg}"
+                      AutomationProperties.Name="Save this color">
+                <PathIcon Width="9" Height="9" Data="{StaticResource KariIcon.Plus}" />
+              </Button>
+              <ItemsControl ItemsSource="{TemplateBinding SavedColors}">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <WrapPanel />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="Color">
+                    <Button Theme="{StaticResource KariSwatchButton}"
+                            Margin="0,0,6,6"
+                            Tag="{Binding}"
+                            AutomationProperties.Name="{Binding Converter={x:Static controls:KariColorPicker.ToHex}}"
+                            AutomationProperties.HelpText="Right-click or Delete removes it"
+                            ToolTip.Tip="{Binding Converter={x:Static controls:KariColorPicker.ToHex}, StringFormat='{}{0}, right-click removes it'}">
+                      <Button.Background>
+                        <SolidColorBrush Color="{Binding}" />
+                      </Button.Background>
+                    </Button>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </DockPanel>
+          </StackPanel>
+        </StackPanel>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+</ResourceDictionary>

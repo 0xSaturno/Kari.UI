@@ -1,0 +1,135 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:Kari.UI.Controls">
+
+  <ControlTheme x:Key="KariKeyCap" TargetType="ContentControl">
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="FontSize" Value="{DynamicResource KariFontSizeBadge}" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextMuted}" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="ContentControl">
+        <Border Background="{DynamicResource KariSurface0}"
+                BorderBrush="{DynamicResource KariBorderControl}"
+                BorderThickness="1"
+                CornerRadius="{DynamicResource KariItemRadius}"
+                MinWidth="18"
+                Padding="5,1">
+          <ContentPresenter Content="{TemplateBinding Content}" HorizontalAlignment="Center" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="KariPaletteItem" TargetType="ListBoxItem" BasedOn="{StaticResource KariOrbitListBoxItem}" x:DataType="controls:KariCommandMatch">
+    <Setter Property="Height" Value="32" />
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="AutomationProperties.Name" Value="{Binding Command.Title}" />
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type controls:KariCommandPalette}" TargetType="controls:KariCommandPalette">
+    <Setter Property="Template">
+      <ControlTemplate TargetType="controls:KariCommandPalette">
+        <Panel x:Name="PART_Backdrop" IsVisible="False" Background="#66080A10">
+          <Border x:Name="Card"
+                  Width="460"
+                  Margin="16,72,16,16"
+                  VerticalAlignment="Top"
+                  Background="{DynamicResource KariPopupBg}"
+                  BorderBrush="{DynamicResource KariPopupBorder}"
+                  BorderThickness="1"
+                  CornerRadius="{DynamicResource KariCardRadius}"
+                  BoxShadow="{DynamicResource KariToastShadow}"
+                  Padding="8">
+            <StackPanel Spacing="8">
+              <TextBox x:Name="PART_SearchBox"
+                       Height="32"
+                       Watermark="Type an action"
+                       AutomationProperties.Name="Search actions">
+                <TextBox.InnerLeftContent>
+                  <PathIcon Classes="sm" Margin="9,0,2,0" Data="{StaticResource KariIcon.Search}" Foreground="{DynamicResource KariTextMuted}" />
+                </TextBox.InnerLeftContent>
+              </TextBox>
+
+              <ListBox x:Name="PART_List"
+                       Classes="orbitList"
+                       MaxHeight="288"
+                       Background="Transparent"
+                       BorderThickness="0"
+                       Focusable="False"
+                       ItemContainerTheme="{StaticResource KariPaletteItem}"
+                       AutomationProperties.Name="Actions">
+                <ListBox.Styles>
+                  <Style Selector="Run.hit">
+                    <Setter Property="Foreground" Value="{DynamicResource KariAccentText}" />
+                    <Setter Property="FontWeight" Value="Bold" />
+                  </Style>
+                </ListBox.Styles>
+                <ListBox.ItemTemplate>
+                  <DataTemplate x:DataType="controls:KariCommandMatch">
+                    <Grid ColumnDefinitions="24,*,Auto">
+                      <PathIcon Classes="sm" HorizontalAlignment="Left" Data="{Binding Command.Icon}" Foreground="{DynamicResource KariTextMuted}" />
+                      <TextBlock Grid.Column="1" Inlines="{Binding Title}" FontSize="{DynamicResource KariFontSizeMenu}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                      <ItemsControl Grid.Column="2" ItemsSource="{Binding Keys}">
+                        <ItemsControl.ItemsPanel>
+                          <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" Spacing="4" />
+                          </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                          <DataTemplate x:DataType="x:String">
+                            <ContentControl Theme="{StaticResource KariKeyCap}" Content="{Binding}" />
+                          </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                      </ItemsControl>
+                    </Grid>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+              <TextBlock x:Name="Empty" IsVisible="False" Text="No action matches" Margin="8,4" Foreground="{DynamicResource KariTextMuted}" FontSize="{DynamicResource KariFontSizeMenu}" />
+
+              <Border BorderBrush="{DynamicResource KariBorderSubtle}" BorderThickness="0,1,0,0" Padding="2,8,2,0">
+                <StackPanel Orientation="Horizontal" Spacing="5">
+                  <StackPanel.Styles>
+                    <Style Selector="TextBlock">
+                      <Setter Property="FontSize" Value="{DynamicResource KariFontSizeLabel}" />
+                      <Setter Property="Foreground" Value="{DynamicResource KariTextMuted}" />
+                      <Setter Property="VerticalAlignment" Value="Center" />
+                      <Setter Property="Margin" Value="0,0,8,0" />
+                    </Style>
+                    <Style Selector="ContentControl TextBlock">
+                      <Setter Property="Margin" Value="0" />
+                    </Style>
+                  </StackPanel.Styles>
+                  <ContentControl Theme="{StaticResource KariKeyCap}" Content="↑" />
+                  <ContentControl Theme="{StaticResource KariKeyCap}" Content="↓" />
+                  <TextBlock Text="choose" />
+                  <ContentControl Theme="{StaticResource KariKeyCap}" Content="Enter" />
+                  <TextBlock Text="run" />
+                  <ContentControl Theme="{StaticResource KariKeyCap}" Content="Esc" />
+                  <TextBlock Text="close" />
+                </StackPanel>
+              </Border>
+            </StackPanel>
+          </Border>
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:empty /template/ TextBlock#Empty">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^:empty /template/ ListBox#PART_List">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="^:open /template/ Border#Card">
+      <Style.Animations>
+        <Animation Duration="0:0:0.14" Easing="CubicEaseOut">
+          <KeyFrame Cue="0%"><Setter Property="Opacity" Value="0" /><Setter Property="TranslateTransform.Y" Value="-8" /></KeyFrame>
+          <KeyFrame Cue="100%"><Setter Property="Opacity" Value="1" /><Setter Property="TranslateTransform.Y" Value="0" /></KeyFrame>
+        </Animation>
+      </Style.Animations>
+    </Style>
+  </ControlTheme>
+
+</ResourceDictionary>

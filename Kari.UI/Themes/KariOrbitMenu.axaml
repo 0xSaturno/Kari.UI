@@ -1,0 +1,109 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:Kari.UI.Controls">
+
+  <ControlTheme x:Key="KariOrbitMoon" TargetType="Button">
+    <Setter Property="Background" Value="{DynamicResource KariPopupBg}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariBorderHover}" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="IsHitTestVisible" Value="False" />
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="ClipToBounds" Value="False" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="Button">
+        <Border x:Name="Moon"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="1"
+                CornerRadius="19"
+                RenderTransform="scale(1)">
+          <Border.Transitions>
+            <Transitions>
+              <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.14" Easing="CubicEaseOut" />
+            </Transitions>
+          </Border.Transitions>
+          <ContentPresenter Content="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^.current">
+      <Setter Property="BorderBrush" Value="{DynamicResource KariAccent}" />
+      <Setter Property="Foreground" Value="{DynamicResource KariAccentText}" />
+    </Style>
+    <Style Selector="^.aimed">
+      <Setter Property="Background" Value="{DynamicResource KariAccent}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource KariAccent}" />
+      <Setter Property="Foreground" Value="{DynamicResource KariSurface0}" />
+    </Style>
+    <Style Selector="^.aimed /template/ Border#Moon">
+      <Setter Property="RenderTransform" Value="scale(1.2)" />
+    </Style>
+    <Style Selector="^:disabled /template/ Border#Moon">
+      <Setter Property="Opacity" Value="{DynamicResource KariDisabledOpacity}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type controls:KariOrbitMenu}" TargetType="controls:KariOrbitMenu">
+    <Setter Property="Template">
+      <ControlTemplate TargetType="controls:KariOrbitMenu">
+        <Canvas x:Name="PART_Space" IsVisible="False" Background="Transparent">
+          <Panel x:Name="PART_System">
+            <Panel.Styles>
+              <Style Selector="Button">
+                <Setter Property="Theme" Value="{StaticResource KariOrbitMoon}" />
+              </Style>
+            </Panel.Styles>
+            <Ellipse x:Name="Orbit" Stroke="{DynamicResource KariBorderHover}" StrokeThickness="1" Opacity="0">
+              <Ellipse.Transitions>
+                <Transitions>
+                  <DoubleTransition Property="Opacity" Duration="0:0:0.18" />
+                </Transitions>
+              </Ellipse.Transitions>
+            </Ellipse>
+            <Border x:Name="Planet"
+                    Width="46" Height="46"
+                    CornerRadius="23"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Background="{DynamicResource KariAccentText}"
+                    Opacity="0"
+                    RenderTransform="scale(0.3)">
+              <Border.Transitions>
+                <Transitions>
+                  <DoubleTransition Property="Opacity" Duration="0:0:0.18" />
+                  <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.24" Easing="CubicEaseOut" />
+                </Transitions>
+              </Border.Transitions>
+              <PathIcon x:Name="PART_Icon" Width="20" Height="20" Foreground="{DynamicResource KariSurface0}" />
+            </Border>
+            <Border x:Name="Label"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Bottom"
+                    RenderTransform="translateY(50px)"
+                    Padding="9,3"
+                    CornerRadius="{DynamicResource KariControlRadius}"
+                    Background="{DynamicResource KariPopupBg}"
+                    BorderBrush="{DynamicResource KariPopupBorder}"
+                    BorderThickness="1"
+                    IsVisible="False">
+              <TextBlock x:Name="PART_Title" TextTrimming="CharacterEllipsis" FontSize="{DynamicResource KariFontSizeControl}" Foreground="{DynamicResource KariTextPrimary}" />
+            </Border>
+          </Panel>
+        </Canvas>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:open /template/ Ellipse#Orbit">
+      <Setter Property="Opacity" Value="1" />
+    </Style>
+    <Style Selector="^:open /template/ Border#Planet">
+      <Setter Property="Opacity" Value="1" />
+      <Setter Property="RenderTransform" Value="scale(1)" />
+    </Style>
+    <Style Selector="^:open:choosing /template/ Border#Label">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+  </ControlTheme>
+
+</ResourceDictionary>

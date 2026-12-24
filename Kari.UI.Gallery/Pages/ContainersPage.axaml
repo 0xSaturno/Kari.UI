@@ -57,6 +57,49 @@
       </kari:KariCard>
     </Grid>
 
+    <Grid ColumnDefinitions="*,12,*">
+      <kari:KariCard Header="Carousel">
+        <Carousel Height="190">
+          <StackPanel Spacing="6" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <PathIcon Width="24" Height="24" Foreground="{DynamicResource KariAccent}" Data="{StaticResource KariIcon.Layers}" />
+            <TextBlock Text="Layers" FontWeight="SemiBold" />
+          </StackPanel>
+          <StackPanel Spacing="6" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <PathIcon Width="24" Height="24" Foreground="{DynamicResource KariAccent}" Data="{StaticResource KariIcon.Palette}" />
+            <TextBlock Text="Accent colors" FontWeight="SemiBold" />
+          </StackPanel>
+          <StackPanel Spacing="6" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <PathIcon Width="24" Height="24" Foreground="{DynamicResource KariAccent}" Data="{StaticResource KariIcon.Clock}" />
+            <TextBlock Text="Timeline" FontWeight="SemiBold" />
+          </StackPanel>
+          <StackPanel Spacing="6" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <PathIcon Width="24" Height="24" Foreground="{DynamicResource KariAccent}" Data="{StaticResource KariIcon.Export}" />
+            <TextBlock Text="Export" FontWeight="SemiBold" />
+          </StackPanel>
+        </Carousel>
+      </kari:KariCard>
+      <kari:KariCard Grid.Column="2" Header="Carousel.moons">
+        <Carousel Classes="moons" Height="190">
+          <StackPanel Spacing="6" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <PathIcon Width="24" Height="24" Foreground="{DynamicResource KariAccent}" Data="{StaticResource KariIcon.Layers}" />
+            <TextBlock Text="Layers" FontWeight="SemiBold" />
+          </StackPanel>
+          <StackPanel Spacing="6" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <PathIcon Width="24" Height="24" Foreground="{DynamicResource KariAccent}" Data="{StaticResource KariIcon.Palette}" />
+            <TextBlock Text="Accent colors" FontWeight="SemiBold" />
+          </StackPanel>
+          <StackPanel Spacing="6" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <PathIcon Width="24" Height="24" Foreground="{DynamicResource KariAccent}" Data="{StaticResource KariIcon.Clock}" />
+            <TextBlock Text="Timeline" FontWeight="SemiBold" />
+          </StackPanel>
+          <StackPanel Spacing="6" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <PathIcon Width="24" Height="24" Foreground="{DynamicResource KariAccent}" Data="{StaticResource KariIcon.Export}" />
+            <TextBlock Text="Export" FontWeight="SemiBold" />
+          </StackPanel>
+        </Carousel>
+      </kari:KariCard>
+    </Grid>
+
     <kari:KariCard Header="SplitView (CompactInline)">
       <SplitView DisplayMode="CompactInline" IsPaneOpen="{Binding #PaneToggle.IsChecked}" OpenPaneLength="160" Height="90">
         <SplitView.Pane>

@@ -38,9 +38,17 @@
         <ResourceInclude Source="avares://Kari.UI/Themes/TreeView.axaml" />
         <ResourceInclude Source="avares://Kari.UI/Themes/KariToastHost.axaml" />
         <ResourceInclude Source="avares://Kari.UI/Themes/KariAccentPicker.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/KariColorPicker.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/KariCommandPalette.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/KariPropertyRow.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/KariEasingEditor.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/KariOrbitMenu.axaml" />
         <ResourceInclude Source="avares://Kari.UI/Themes/KariDialog.axaml" />
         <ResourceInclude Source="avares://Kari.UI/Themes/KariCard.axaml" />
         <ResourceInclude Source="avares://Kari.UI/Themes/KariSpinner.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/RefreshContainer.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/Carousel.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/Notifications.axaml" />
       </ResourceDictionary.MergedDictionaries>
     </ResourceDictionary>
   </Styles.Resources>

@@ -1,0 +1,85 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:Kari.UI.Controls">
+
+  <!-- Set Grid.IsSharedSizeScope on the panel around the rows when labels are longer than 76 px, or when only some rows have a diamond. -->
+  <ControlTheme x:Key="{x:Type controls:KariPropertyRow}" TargetType="controls:KariPropertyRow">
+    <Setter Property="Template">
+      <ControlTemplate TargetType="controls:KariPropertyRow">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" SharedSizeGroup="KariPropertyLabel" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="28" />
+            <ColumnDefinition Width="Auto" SharedSizeGroup="KariPropertyKey" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Classes="fieldLabel" MinWidth="76" Margin="0,0,8,0" VerticalAlignment="Center" Text="{TemplateBinding Label}" />
+          <controls:ScrubNumberBox x:Name="PART_Box"
+                                   Grid.Column="1"
+                                   Label=""
+                                   Value="{TemplateBinding Value, Mode=TwoWay}"
+                                   Step="{TemplateBinding Step}"
+                                   FormatString="{TemplateBinding FormatString}"
+                                   Suffix="{TemplateBinding Suffix}"
+                                   Minimum="{TemplateBinding Minimum}"
+                                   Maximum="{TemplateBinding Maximum}"
+                                   AutomationProperties.Name="{TemplateBinding Label}" />
+          <Button x:Name="PART_ResetButton"
+                  Grid.Column="2"
+                  Classes="iconTool"
+                  Width="24" Height="24"
+                  HorizontalAlignment="Right"
+                  IsVisible="False"
+                  ToolTip.Tip="Reset"
+                  AutomationProperties.Name="{Binding Label, RelativeSource={RelativeSource TemplatedParent}, StringFormat='Reset {0}'}">
+            <PathIcon Classes="xs" Data="{StaticResource KariIcon.Undo}" />
+          </Button>
+          <Button x:Name="KeyButton"
+                  Grid.Column="3"
+                  Classes="iconTool"
+                  Width="24" Height="24"
+                  Margin="4,0,0,0"
+                  IsVisible="{TemplateBinding KeyCommand, Converter={x:Static ObjectConverters.IsNotNull}}"
+                  Command="{TemplateBinding KeyCommand}"
+                  CommandParameter="{TemplateBinding KeyCommandParameter}"
+                  ToolTip.Tip="Set key"
+                  AutomationProperties.Name="{Binding Label, RelativeSource={RelativeSource TemplatedParent}, StringFormat='Set key for {0}'}">
+            <Panel Width="20" Height="20">
+              <Ellipse x:Name="Orbit" Stroke="{DynamicResource KariAccentBorder}" StrokeThickness="1" Opacity="0">
+                <Ellipse.Transitions>
+                  <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.15" />
+                  </Transitions>
+                </Ellipse.Transitions>
+              </Ellipse>
+              <Path x:Name="Diamond"
+                    Width="10" Height="10"
+                    Data="M5,0.7 L9.3,5 L5,9.3 L0.7,5 Z"
+                    Stroke="{DynamicResource KariTextIconMuted}"
+                    StrokeThickness="1.2"
+                    Fill="Transparent" />
+            </Panel>
+          </Button>
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:modified /template/ Button#PART_ResetButton">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^[IsAnimated=True] /template/ Ellipse#Orbit, ^[HasKey=True] /template/ Ellipse#Orbit">
+      <Setter Property="Opacity" Value="1" />
+    </Style>
+    <Style Selector="^[IsAnimated=True] /template/ Path#Diamond, ^[HasKey=True] /template/ Path#Diamond">
+      <Setter Property="Stroke" Value="{DynamicResource KariAccent}" />
+    </Style>
+    <Style Selector="^[HasKey=True] /template/ Path#Diamond">
+      <Setter Property="Fill" Value="{DynamicResource KariAccent}" />
+    </Style>
+    <Style Selector="^[HasKey=True] /template/ Button#KeyButton">
+      <Setter Property="ToolTip.Tip" Value="Remove key" />
+      <Setter Property="AutomationProperties.Name" Value="{Binding $parent[controls:KariPropertyRow].Label, StringFormat='Remove key for {0}'}" />
+    </Style>
+  </ControlTheme>
+
+</ResourceDictionary>
