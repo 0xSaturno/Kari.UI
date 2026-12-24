@@ -7,12 +7,32 @@
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <RootNamespace>Kari.UI</RootNamespace>
     <AssemblyName>Kari.UI</AssemblyName>
-    <Description>Compact, high-density, dark creative-studio UI kit for Avalonia.</Description>
+    <!-- Only for the package, so apps that reference this project do not ship the file. -->
+    <GenerateDocumentationFile Condition="'$(_IsPacking)' == 'true'">true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>0.1.0</Version>
+    <Authors>Saturno</Authors>
+    <Copyright>Copyright (c) 2026 Saturno</Copyright>
+    <Description>Compact dark theme and control library for Avalonia desktop apps, with switchable accent colors and blue, black and gray tones.</Description>
+    <PackageTags>avalonia;theme;controls;dark;ui;color-picker;command-palette</PackageTags>
+    <PackageProjectUrl>https://github.com/0xSaturno/Kari.UI</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/0xSaturno/Kari.UI</RepositoryUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Avalonia" Version="11.2.3" />
-    <PackageReference Include="Avalonia.Controls.DataGrid" Version="11.2.3" />
+    <!-- Avalonia 12 changed its bindings, so apps on it crash with this build. -->
+    <PackageReference Include="Avalonia" Version="[11.2.3,12.0)" />
+    <PackageReference Include="Avalonia.Controls.DataGrid" Version="[11.2.3,12.0)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../README.md;../.github/icon.png" Pack="true" PackagePath="/" />
   </ItemGroup>
 
 </Project>
