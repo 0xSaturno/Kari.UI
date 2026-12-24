@@ -1,0 +1,152 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:converters="using:Avalonia.Controls.Converters">
+
+  <!-- DropDownButton is a Button with a chevron, so every button state comes from the Button theme -->
+  <ControlTheme x:Key="{x:Type DropDownButton}" TargetType="DropDownButton" BasedOn="{StaticResource {x:Type Button}}">
+    <Setter Property="Padding" Value="10,4,26,4" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="DropDownButton">
+        <Panel>
+          <ContentPresenter x:Name="PART_ContentPresenter"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            Padding="{TemplateBinding Padding}"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                            RecognizesAccessKey="True" />
+          <PathIcon x:Name="DropDownGlyph"
+                    Width="10" Height="10"
+                    Margin="0,0,9,0"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    IsHitTestVisible="False"
+                    Foreground="{DynamicResource KariTextMuted}"
+                    Data="{StaticResource KariIcon.ChevronDown}" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:pointerover /template/ PathIcon#DropDownGlyph">
+      <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    </Style>
+    <Style Selector="^:flyout-open /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="BorderBrush" Value="{DynamicResource KariAccent}" />
+    </Style>
+    <Style Selector="^:flyout-open /template/ PathIcon#DropDownGlyph">
+      <Setter Property="Foreground" Value="{DynamicResource KariAccent}" />
+    </Style>
+  </ControlTheme>
+
+  <!-- Also used by ToggleSplitButton (:checked). The two halves are plain Kari buttons sharing one border. -->
+  <ControlTheme x:Key="{x:Type SplitButton}" TargetType="SplitButton">
+    <Setter Property="MinHeight" Value="{DynamicResource KariControlHeight}" />
+    <Setter Property="Padding" Value="10,4" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariControlRadius}" />
+    <Setter Property="FontSize" Value="{DynamicResource KariFontSizeControl}" />
+    <Setter Property="Background" Value="{DynamicResource KariButtonBg}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariButtonBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Focusable" Value="True" />
+    <!-- Avalonia tells screen readers nothing about the part that takes the keyboard focus -->
+    <Setter Property="AutomationProperties.ControlTypeOverride" Value="SplitButton" />
+    <Setter Property="AutomationProperties.AccessibilityView" Value="Content" />
+    <Setter Property="AutomationProperties.Name" Value="{Binding $self.Content}" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="SplitButton">
+        <Grid ColumnDefinitions="*,Auto">
+          <Grid.Resources>
+            <converters:CornerRadiusFilterConverter x:Key="LeftCorners" Filter="TopLeft, BottomLeft" />
+            <converters:CornerRadiusFilterConverter x:Key="RightCorners" Filter="TopRight, BottomRight" />
+          </Grid.Resources>
+          <Button x:Name="PART_PrimaryButton"
+                  Focusable="False"
+                  Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{TemplateBinding CornerRadius, Converter={StaticResource LeftCorners}}"
+                  Foreground="{TemplateBinding Foreground}"
+                  FontSize="{TemplateBinding FontSize}"
+                  Padding="{TemplateBinding Padding}"
+                  Content="{TemplateBinding Content}"
+                  ContentTemplate="{TemplateBinding ContentTemplate}"
+                  HorizontalAlignment="Stretch"
+                  VerticalAlignment="Stretch"
+                  HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                  VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+          <Button x:Name="PART_SecondaryButton"
+                  Grid.Column="1"
+                  Margin="-1,0,0,0"
+                  Padding="7,0"
+                  Focusable="False"
+                  AutomationProperties.Name="More options"
+                  Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{TemplateBinding CornerRadius, Converter={StaticResource RightCorners}}"
+                  Foreground="{DynamicResource KariTextMuted}"
+                  VerticalAlignment="Stretch">
+            <PathIcon Width="10" Height="10" Data="{StaticResource KariIcon.ChevronDown}" />
+          </Button>
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+
+    <!-- The halves overlap by one pixel; the hovered one shows its whole border -->
+    <Style Selector="^ /template/ Button:pointerover">
+      <Setter Property="ZIndex" Value="1" />
+    </Style>
+    <Style Selector="^:focus-visible /template/ Button">
+      <Setter Property="BorderBrush" Value="{DynamicResource KariAccent}" />
+    </Style>
+    <Style Selector="^:checked /template/ Button">
+      <Setter Property="Background" Value="{DynamicResource KariAccentTint}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource KariAccentBorder}" />
+      <Setter Property="Foreground" Value="{DynamicResource KariAccentText}" />
+    </Style>
+    <Style Selector="^:checked:focus-visible /template/ Button">
+      <Setter Property="BorderBrush" Value="{DynamicResource KariAccentLight}" />
+    </Style>
+    <Style Selector="^:flyout-open /template/ Button#PART_SecondaryButton">
+      <Setter Property="BorderBrush" Value="{DynamicResource KariAccent}" />
+      <Setter Property="Foreground" Value="{DynamicResource KariAccent}" />
+      <Setter Property="ZIndex" Value="1" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource KariDisabledOpacity}" />
+    </Style>
+    <!-- Dimmed once as a whole; the disabled halves must not dim themselves again -->
+    <Style Selector="^:disabled /template/ Button">
+      <Setter Property="Opacity" Value="1" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type HyperlinkButton}" TargetType="HyperlinkButton" BasedOn="{StaticResource {x:Type Button}}">
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Padding" Value="3,1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariItemRadius}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource KariAccent}" />
+
+    <Style Selector="^:visited">
+      <Setter Property="Foreground" Value="{DynamicResource KariSemanticPurple}" />
+    </Style>
+    <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter, ^:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource KariOverlaySubtle}" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource KariAccentLight}" />
+    </Style>
+    <Style Selector="^:focus-visible /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="BorderBrush" Value="{DynamicResource KariAccent}" />
+    </Style>
+  </ControlTheme>
+
+</ResourceDictionary>

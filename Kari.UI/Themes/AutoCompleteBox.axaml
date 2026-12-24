@@ -1,0 +1,67 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <ControlTheme x:Key="{x:Type AutoCompleteBox}" TargetType="AutoCompleteBox">
+    <Setter Property="MinHeight" Value="{DynamicResource KariControlHeight}" />
+    <Setter Property="Padding" Value="9,4" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariControlRadius}" />
+    <Setter Property="FontSize" Value="{DynamicResource KariFontSizeControl}" />
+    <Setter Property="Background" Value="{DynamicResource KariTextBoxBg}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariTextBoxBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    <Setter Property="MaxDropDownHeight" Value="340" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="AutoCompleteBox">
+        <Panel>
+          <TextBox x:Name="PART_TextBox"
+                   MinHeight="{TemplateBinding MinHeight}"
+                   Padding="{TemplateBinding Padding}"
+                   CornerRadius="{TemplateBinding CornerRadius}"
+                   FontSize="{TemplateBinding FontSize}"
+                   Background="{TemplateBinding Background}"
+                   BorderBrush="{TemplateBinding BorderBrush}"
+                   BorderThickness="{TemplateBinding BorderThickness}"
+                   Foreground="{TemplateBinding Foreground}"
+                   Watermark="{TemplateBinding Watermark}"
+                   MaxLength="{TemplateBinding MaxLength}"
+                   CaretIndex="{TemplateBinding CaretIndex, Mode=TwoWay}"
+                   InnerLeftContent="{TemplateBinding InnerLeftContent}"
+                   InnerRightContent="{TemplateBinding InnerRightContent}"
+                   AutomationProperties.Name="{TemplateBinding (AutomationProperties.Name)}"
+                   DataValidationErrors.Errors="{TemplateBinding (DataValidationErrors.Errors)}" />
+
+          <Popup x:Name="PART_Popup"
+                 Placement="BottomEdgeAlignedLeft"
+                 PlacementTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                 VerticalOffset="3"
+                 MinWidth="{Binding Bounds.Width, RelativeSource={RelativeSource TemplatedParent}}"
+                 MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                 IsLightDismissEnabled="True"
+                 WindowManagerAddShadowHint="False">
+            <Border Background="{DynamicResource KariPopupBg}"
+                    BorderBrush="{DynamicResource KariPopupBorder}"
+                    BorderThickness="1"
+                    CornerRadius="{DynamicResource KariPopupRadius}"
+                    Padding="3">
+              <ListBox x:Name="PART_SelectingItemsControl"
+                       Background="Transparent"
+                       BorderThickness="0"
+                       FontSize="{TemplateBinding FontSize}"
+                       ItemTemplate="{TemplateBinding ItemTemplate}" />
+            </Border>
+          </Popup>
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource KariDisabledOpacity}" />
+    </Style>
+    <!-- Dimmed once as a whole; the disabled text box must not dim itself again -->
+    <Style Selector="^:disabled /template/ TextBox">
+      <Setter Property="Opacity" Value="1" />
+    </Style>
+  </ControlTheme>
+
+</ResourceDictionary>

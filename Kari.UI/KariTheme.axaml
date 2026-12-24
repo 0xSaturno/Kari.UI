@@ -12,6 +12,7 @@
         <ResourceInclude Source="avares://Kari.UI/Themes/Primitives.axaml" />
         <ResourceInclude Source="avares://Kari.UI/Themes/Window.axaml" />
         <ResourceInclude Source="avares://Kari.UI/Themes/Button.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/SplitButton.axaml" />
         <ResourceInclude Source="avares://Kari.UI/Themes/ScrollBar.axaml" />
         <ResourceInclude Source="avares://Kari.UI/Themes/ScrubNumberBox.axaml" />
         <ResourceInclude Source="avares://Kari.UI/Themes/ComboBox.axaml" />
@@ -21,11 +22,16 @@
         <ResourceInclude Source="avares://Kari.UI/Themes/Slider.axaml" />
         <ResourceInclude Source="avares://Kari.UI/Themes/ProgressBar.axaml" />
         <ResourceInclude Source="avares://Kari.UI/Themes/TextBox.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/AutoCompleteBox.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/Calendar.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/DateTimePickers.axaml" />
         <ResourceInclude Source="avares://Kari.UI/Themes/ListBox.axaml" />
         <ResourceInclude Source="avares://Kari.UI/Themes/Menu.axaml" />
         <ResourceInclude Source="avares://Kari.UI/Themes/ContextMenu.axaml" />
         <ResourceInclude Source="avares://Kari.UI/Themes/Expander.axaml" />
         <ResourceInclude Source="avares://Kari.UI/Themes/TabControl.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/TabStrip.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/SplitView.axaml" />
         <ResourceInclude Source="avares://Kari.UI/Themes/ToggleSwitch.axaml" />
         <ResourceInclude Source="avares://Kari.UI/Themes/ToolTip.axaml" />
         <ResourceInclude Source="avares://Kari.UI/Themes/GridSplitter.axaml" />
@@ -71,7 +77,7 @@
 
   <!-- Instant hover-in, faded hover-out. Must stay last: Avalonia updates later styles first, and
        Transitions has to come back before the hover brushes are removed. -->
-  <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+  <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter, DropDownButton:pointerover /template/ ContentPresenter#PART_ContentPresenter, HyperlinkButton:pointerover /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="Transitions" Value="{x:Null}" />
   </Style>
 

@@ -1,5 +1,6 @@
 using System;
 using Avalonia;
+using Avalonia.Automation.Peers;
 using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Input;
@@ -37,7 +38,7 @@ public class KariHueStrip : Control, ICustomHitTest
     public double Lightness { get => GetValue(LightnessProperty); set => SetValue(LightnessProperty, value); }
 
     /// <summary>
-    /// Raised while the user actively interacts with the strip (click or drag).
+    /// Raised while the user actively interacts with the strip (click, drag or keys).
     /// </summary>
     public event EventHandler<double>? HuePicked;
 
@@ -65,7 +66,8 @@ public class KariHueStrip : Control, ICustomHitTest
 
     static KariHueStrip()
     {
-        AffectsRender<KariHueStrip>(HueProperty, SaturationProperty, LightnessProperty);
+        AffectsRender<KariHueStrip>(HueProperty, SaturationProperty, LightnessProperty, IsFocusedProperty);
+        FocusableProperty.OverrideDefaultValue<KariHueStrip>(true);
     }
 
     public KariHueStrip()
@@ -80,9 +82,42 @@ public class KariHueStrip : Control, ICustomHitTest
     {
         double usable = Math.Max(1.0, Bounds.Width - ThumbRadius * 2.0);
         double norm = Math.Clamp((pt.X - ThumbRadius) / usable, 0.0, 1.0);
-        double hue = Math.Round(norm * 360.0, 1);
+        Pick(Math.Round(norm * 360.0, 1));
+    }
+
+    private void Pick(double hue)
+    {
         SetCurrentValue(HueProperty, hue);
-        HuePicked?.Invoke(this, hue);
+        HuePicked?.Invoke(this, Hue);
+    }
+
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        base.OnKeyDown(e);
+        if (e.Handled || e.KeyModifiers != KeyModifiers.None) return;
+        double? hue = e.Key switch
+        {
+            Key.Right or Key.Up => Hue + 2,
+            Key.Left or Key.Down => Hue - 2,
+            Key.PageUp => Hue + 20,
+            Key.PageDown => Hue - 20,
+            Key.Home => 0,
+            Key.End => 360,
+            _ => null
+        };
+        if (hue is not { } picked) return;
+        Pick(picked);
+        e.Handled = true;
+    }
+
+    protected override AutomationPeer OnCreateAutomationPeer() => new KariRangeAutomationPeer(
+        this, AutomationControlType.Slider, () => "Hue", () => (Hue, 0, 360, 2), Pick);
+
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        base.OnPropertyChanged(change);
+        if (change.Property == HueProperty)
+            (ControlAutomationPeer.FromElement(this) as KariRangeAutomationPeer)?.RaiseValueChanged(change.GetOldValue<double>(), Hue);
     }
 
     protected override void OnPointerPressed(PointerPressedEventArgs e)
@@ -141,6 +176,8 @@ public class KariHueStrip : Control, ICustomHitTest
         var thumbColor = KariTheme.HslToRgb(Hue, Saturation, Lightness);
         var thumbFill = new SolidColorBrush(thumbColor);
 
+        if (Classes.Contains(":focus-visible"))
+            context.DrawEllipse(null, ThumbInnerPen, new Point(cx, cy), ThumbRadius + 2.6, ThumbRadius + 2.6);
         context.DrawEllipse(null, ThumbOuterPen, new Point(cx, cy), ThumbRadius + 0.8, ThumbRadius + 0.8);
         context.DrawEllipse(thumbFill, ThumbInnerPen, new Point(cx, cy), ThumbRadius - 0.5, ThumbRadius - 0.5);
     }

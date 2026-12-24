@@ -35,10 +35,10 @@
 
     <kari:KariCard Header="iconTool / searchClearBtn">
       <StackPanel Orientation="Horizontal" Spacing="4">
-        <Button Classes="iconTool" ToolTip.Tip="Button.iconTool"><PathIcon Classes="sm" Data="{StaticResource KariIcon.Undo}" /></Button>
-        <Button Classes="iconTool active" ToolTip.Tip="Button.iconTool.active"><PathIcon Classes="sm" Data="{StaticResource KariIcon.Move}" /></Button>
-        <ToggleButton Classes="iconTool" ToolTip.Tip="ToggleButton.iconTool"><PathIcon Classes="sm" Data="{StaticResource KariIcon.Loop}" /></ToggleButton>
-        <ToggleButton Classes="iconTool" IsChecked="True" ToolTip.Tip="ToggleButton.iconTool checked"><PathIcon Classes="sm" Data="{StaticResource KariIcon.Eye}" /></ToggleButton>
+        <Button Classes="iconTool" ToolTip.Tip="Button.iconTool" AutomationProperties.Name="Undo"><PathIcon Classes="sm" Data="{StaticResource KariIcon.Undo}" /></Button>
+        <Button Classes="iconTool active" ToolTip.Tip="Button.iconTool.active" AutomationProperties.Name="Move"><PathIcon Classes="sm" Data="{StaticResource KariIcon.Move}" /></Button>
+        <ToggleButton Classes="iconTool" ToolTip.Tip="ToggleButton.iconTool" AutomationProperties.Name="Loop"><PathIcon Classes="sm" Data="{StaticResource KariIcon.Loop}" /></ToggleButton>
+        <ToggleButton Classes="iconTool" IsChecked="True" ToolTip.Tip="ToggleButton.iconTool checked" AutomationProperties.Name="Eye"><PathIcon Classes="sm" Data="{StaticResource KariIcon.Eye}" /></ToggleButton>
         <Button Classes="searchClearBtn" ToolTip.Tip="Button.searchClearBtn" />
       </StackPanel>
     </kari:KariCard>
@@ -50,6 +50,22 @@
         <ToggleButton Classes="studioBtn" Content="studioBtn" />
         <ToggleButton Classes="overlayChip" Content="overlayChip" IsChecked="True" />
         <RepeatButton Content="RepeatButton" />
+      </StackPanel>
+    </kari:KariCard>
+
+    <kari:KariCard Header="DropDownButton / SplitButton / ToggleSplitButton / HyperlinkButton">
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <StackPanel.Resources>
+          <MenuFlyout x:Key="SampleMenu">
+            <MenuItem Header="Duplicate" />
+            <MenuItem Header="Mirror" />
+          </MenuFlyout>
+        </StackPanel.Resources>
+        <DropDownButton Content="DropDownButton" Flyout="{StaticResource SampleMenu}" />
+        <SplitButton Content="SplitButton" Flyout="{StaticResource SampleMenu}" />
+        <ToggleSplitButton Content="ToggleSplitButton" IsChecked="True" Flyout="{StaticResource SampleMenu}" />
+        <SplitButton Content="Disabled" IsEnabled="False" />
+        <HyperlinkButton Content="HyperlinkButton" NavigateUri="https://github.com/0xSaturno/Kari.UI" VerticalAlignment="Center" />
       </StackPanel>
     </kari:KariCard>
 

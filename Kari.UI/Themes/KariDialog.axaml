@@ -40,7 +40,7 @@
                     <Button x:Name="PART_CloseButton"
                             Classes="close"
                             Theme="{StaticResource KariCaptionButton}"
-                            ToolTip.Tip="Close">
+                            ToolTip.Tip="Close" AutomationProperties.Name="Close">
                       <PathIcon Width="10" Height="10" Data="{StaticResource KariIcon.Close}" />
                     </Button>
                   </StackPanel>
@@ -57,6 +57,7 @@
                   <Button x:Name="PART_DestructiveButton"
                           Grid.Column="0"
                           Classes="studioBtn danger"
+                          AutomationProperties.Name="{TemplateBinding DestructiveText}"
                           Padding="14,7"
                           CornerRadius="{DynamicResource KariPopupRadius}"
                           IsVisible="{TemplateBinding DestructiveText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">

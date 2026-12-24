@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Automation.Peers;
 using Avalonia.Controls.Primitives;
 using Avalonia.Media;
 
@@ -26,4 +27,6 @@ public class KariCard : HeaderedContentControl
     public IBrush? IconBrush { get => GetValue(IconBrushProperty); set => SetValue(IconBrushProperty, value); }
     public object? HeaderRightContent { get => GetValue(HeaderRightContentProperty); set => SetValue(HeaderRightContentProperty, value); }
     public double HeaderSpacing { get => GetValue(HeaderSpacingProperty); set => SetValue(HeaderSpacingProperty, value); }
+
+    protected override AutomationPeer OnCreateAutomationPeer() => new KariAutomationPeer(this, AutomationControlType.Group, () => Header as string);
 }

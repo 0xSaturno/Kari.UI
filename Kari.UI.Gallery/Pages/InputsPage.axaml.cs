@@ -4,5 +4,9 @@ namespace Kari.UI.Gallery.Pages;
 
 public partial class InputsPage : UserControl
 {
-    public InputsPage() => InitializeComponent();
+    public InputsPage()
+    {
+        InitializeComponent();
+        AccentBox.ItemsSource = Enum.GetNames<KariAccent>();
+    }
 }

@@ -159,7 +159,7 @@
                       Theme="{StaticResource KariSearchClearButton}"
                       Command="{Binding $parent[TextBox].Clear}"
                       IsVisible="{TemplateBinding Text, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
-                      ToolTip.Tip="Clear filter" />
+                      ToolTip.Tip="Clear filter" AutomationProperties.Name="Clear filter" />
             </Grid>
           </Border>
         </ControlTemplate>

@@ -1,0 +1,71 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- The pane lies on top; PaneSpace keeps room for it beside the content in the inline and compact modes -->
+  <ControlTheme x:Key="{x:Type SplitView}" TargetType="SplitView">
+    <Setter Property="OpenPaneLength" Value="240" />
+    <Setter Property="CompactPaneLength" Value="40" />
+    <Setter Property="PaneBackground" Value="{DynamicResource KariSurface0}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariBorderSubtle}" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="SplitView">
+        <Panel Background="{TemplateBinding Background}">
+          <DockPanel>
+            <Border x:Name="PaneSpace" DockPanel.Dock="Left" Width="0" />
+            <ContentPresenter x:Name="PART_ContentPresenter"
+                              Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}" />
+          </DockPanel>
+          <Border x:Name="LightDismissLayer" Background="Transparent" IsVisible="False" />
+          <Panel x:Name="PART_PaneRoot"
+                 Width="0"
+                 HorizontalAlignment="Left"
+                 ClipToBounds="True"
+                 Background="{TemplateBinding PaneBackground}">
+            <ContentPresenter x:Name="PART_PanePresenter"
+                              Content="{TemplateBinding Pane}"
+                              ContentTemplate="{TemplateBinding PaneTemplate}" />
+            <Border x:Name="PaneEdge"
+                    Width="1"
+                    HorizontalAlignment="Right"
+                    Background="{TemplateBinding BorderBrush}"
+                    IsHitTestVisible="False" />
+          </Panel>
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^ /template/ Panel#PART_PaneRoot, ^ /template/ Border#PaneSpace">
+      <Setter Property="Transitions">
+        <Transitions>
+          <DoubleTransition Property="Width" Duration="0:0:0.15" Easing="CubicEaseOut" />
+        </Transitions>
+      </Setter>
+    </Style>
+
+    <Style Selector="^:compactinline /template/ Panel#PART_PaneRoot, ^:compactoverlay /template/ Panel#PART_PaneRoot, ^:compactinline /template/ Border#PaneSpace, ^:compactoverlay /template/ Border#PaneSpace">
+      <Setter Property="Width" Value="{Binding $parent[SplitView].CompactPaneLength}" />
+    </Style>
+    <Style Selector="^:open /template/ Panel#PART_PaneRoot, ^:inline:open /template/ Border#PaneSpace, ^:compactinline:open /template/ Border#PaneSpace">
+      <Setter Property="Width" Value="{Binding $parent[SplitView].OpenPaneLength}" />
+    </Style>
+
+    <Style Selector="^:right /template/ Panel#PART_PaneRoot">
+      <Setter Property="HorizontalAlignment" Value="Right" />
+    </Style>
+    <Style Selector="^:right /template/ Border#PaneSpace">
+      <Setter Property="DockPanel.Dock" Value="Right" />
+    </Style>
+    <Style Selector="^:right /template/ Border#PaneEdge">
+      <Setter Property="HorizontalAlignment" Value="Left" />
+    </Style>
+
+    <Style Selector="^:overlay:open /template/ Border#LightDismissLayer, ^:compactoverlay:open /template/ Border#LightDismissLayer">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^:lightDismiss /template/ Border#LightDismissLayer">
+      <Setter Property="Background" Value="#66000000" />
+    </Style>
+  </ControlTheme>
+
+</ResourceDictionary>

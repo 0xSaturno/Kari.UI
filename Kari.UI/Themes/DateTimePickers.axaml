@@ -1,0 +1,383 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- The pickers set their column widths and order in code, from the culture and the visible parts -->
+
+  <x:Double x:Key="KariDatePickerWidth">220</x:Double>
+  <x:Double x:Key="KariTimePickerWidth">190</x:Double>
+  <x:Double x:Key="KariPickerItemHeight">26</x:Double>
+
+  <ControlTheme x:Key="KariPickerItem" TargetType="ListBoxItem">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariItemRadius}" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="ListBoxItem">
+        <Border Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}">
+          <ContentPresenter x:Name="PART_ContentPresenter"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource KariOverlayHover}" />
+    </Style>
+    <Style Selector="^:selected">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource KariAccentText}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+  </ControlTheme>
+
+  <!-- Up and down over a column, shown while the mouse is on it -->
+  <ControlTheme x:Key="KariPickerStepButton" TargetType="RepeatButton">
+    <Setter Property="Height" Value="18" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="Background" Value="{DynamicResource KariPopupBg}" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextMuted}" />
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="IsVisible" Value="False" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="RepeatButton">
+        <ContentPresenter Background="{TemplateBinding Background}"
+                          Content="{TemplateBinding Content}"
+                          HorizontalContentAlignment="Center"
+                          VerticalContentAlignment="Center" />
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover">
+      <Setter Property="Foreground" Value="{DynamicResource KariAccent}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type DatePicker}" TargetType="DatePicker">
+    <Setter Property="AutomationProperties.Name" Value="Date" />
+    <Setter Property="MinHeight" Value="{DynamicResource KariControlHeight}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariControlRadius}" />
+    <Setter Property="FontSize" Value="{DynamicResource KariFontSizeControl}" />
+    <Setter Property="Background" Value="{DynamicResource KariInputBg}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariBorderControl}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="DatePicker">
+        <DataValidationErrors>
+          <Panel Margin="{TemplateBinding Padding}">
+            <Button x:Name="PART_FlyoutButton"
+                    MinWidth="{StaticResource KariDatePickerWidth}"
+                    Padding="0"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    HorizontalContentAlignment="Stretch"
+                    VerticalContentAlignment="Stretch"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    FontSize="{TemplateBinding FontSize}"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    Foreground="{TemplateBinding Foreground}"
+                    IsEnabled="{TemplateBinding IsEnabled}"
+                    TemplatedControl.IsTemplateFocusTarget="True">
+              <AutomationProperties.Name>
+                <MultiBinding StringFormat="{}{0}: {1:d}">
+                  <Binding Path="(AutomationProperties.Name)" RelativeSource="{RelativeSource TemplatedParent}" />
+                  <Binding Path="SelectedDate" RelativeSource="{RelativeSource TemplatedParent}" />
+                </MultiBinding>
+              </AutomationProperties.Name>
+              <Grid x:Name="PART_ButtonContentGrid">
+                <TextBlock x:Name="PART_DayTextBlock" Text="day" />
+                <TextBlock x:Name="PART_MonthTextBlock" Text="month" />
+                <TextBlock x:Name="PART_YearTextBlock" Text="year" />
+                <Rectangle x:Name="PART_FirstSpacer" Grid.Column="1" Width="1" Fill="{DynamicResource KariDivider}" />
+                <Rectangle x:Name="PART_SecondSpacer" Grid.Column="3" Width="1" Fill="{DynamicResource KariDivider}" />
+              </Grid>
+            </Button>
+            <Popup x:Name="PART_Popup"
+                   PlacementTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                   IsLightDismissEnabled="True"
+                   WindowManagerAddShadowHint="False">
+              <DatePickerPresenter x:Name="PART_PickerPresenter" />
+            </Popup>
+          </Panel>
+        </DataValidationErrors>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^ /template/ Button#PART_FlyoutButton TextBlock">
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="Margin" Value="6,0" />
+    </Style>
+    <Style Selector="^:hasnodate /template/ Button#PART_FlyoutButton TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource KariTextPlaceholder}" />
+    </Style>
+    <Style Selector="^:error /template/ Button#PART_FlyoutButton">
+      <Setter Property="BorderBrush" Value="{DynamicResource KariSemanticDanger}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type DatePickerPresenter}" TargetType="DatePickerPresenter">
+    <Setter Property="Width" Value="{StaticResource KariDatePickerWidth}" />
+    <!-- The picker centers this popup on itself from MaxHeight, and the columns need a finite height -->
+    <Setter Property="MaxHeight" Value="214" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariPopupRadius}" />
+    <Setter Property="FontSize" Value="{DynamicResource KariFontSizeControl}" />
+    <Setter Property="Background" Value="{DynamicResource KariPopupBg}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariPopupBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextSecondary}" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="DatePickerPresenter">
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                Padding="3">
+          <Grid RowDefinitions="*,Auto">
+            <Grid x:Name="PART_PickerContainer">
+              <Grid.Styles>
+                <Style Selector="DateTimePickerPanel > ListBoxItem">
+                  <Setter Property="Theme" Value="{StaticResource KariPickerItem}" />
+                </Style>
+                <Style Selector="DateTimePickerPanel:focus">
+                  <Setter Property="Background" Value="{DynamicResource KariOverlaySubtle}" />
+                </Style>
+              </Grid.Styles>
+              <Border Grid.ColumnSpan="5"
+                      Height="{StaticResource KariPickerItemHeight}"
+                      VerticalAlignment="Center"
+                      Background="{DynamicResource KariAccentTint}"
+                      CornerRadius="{DynamicResource KariItemRadius}" />
+              <Panel x:Name="PART_MonthHost">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Hidden">
+                  <DateTimePickerPanel x:Name="PART_MonthSelector" PanelType="Month" ItemHeight="{StaticResource KariPickerItemHeight}" ShouldLoop="True" />
+                </ScrollViewer>
+                <RepeatButton x:Name="PART_MonthUpButton" Theme="{StaticResource KariPickerStepButton}" VerticalAlignment="Top" AutomationProperties.Name="Previous month">
+                  <PathIcon Width="9" Height="9" Data="{StaticResource KariIcon.ChevronDown}" RenderTransform="scaleY(-1)" />
+                </RepeatButton>
+                <RepeatButton x:Name="PART_MonthDownButton" Theme="{StaticResource KariPickerStepButton}" VerticalAlignment="Bottom" AutomationProperties.Name="Next month">
+                  <PathIcon Width="9" Height="9" Data="{StaticResource KariIcon.ChevronDown}" />
+                </RepeatButton>
+              </Panel>
+              <Panel x:Name="PART_DayHost">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Hidden">
+                  <DateTimePickerPanel x:Name="PART_DaySelector" PanelType="Day" ItemHeight="{StaticResource KariPickerItemHeight}" ShouldLoop="True" />
+                </ScrollViewer>
+                <RepeatButton x:Name="PART_DayUpButton" Theme="{StaticResource KariPickerStepButton}" VerticalAlignment="Top" AutomationProperties.Name="Previous day">
+                  <PathIcon Width="9" Height="9" Data="{StaticResource KariIcon.ChevronDown}" RenderTransform="scaleY(-1)" />
+                </RepeatButton>
+                <RepeatButton x:Name="PART_DayDownButton" Theme="{StaticResource KariPickerStepButton}" VerticalAlignment="Bottom" AutomationProperties.Name="Next day">
+                  <PathIcon Width="9" Height="9" Data="{StaticResource KariIcon.ChevronDown}" />
+                </RepeatButton>
+              </Panel>
+              <Panel x:Name="PART_YearHost">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Hidden">
+                  <DateTimePickerPanel x:Name="PART_YearSelector" PanelType="Year" ItemHeight="{StaticResource KariPickerItemHeight}" ShouldLoop="False" />
+                </ScrollViewer>
+                <RepeatButton x:Name="PART_YearUpButton" Theme="{StaticResource KariPickerStepButton}" VerticalAlignment="Top" AutomationProperties.Name="Previous year">
+                  <PathIcon Width="9" Height="9" Data="{StaticResource KariIcon.ChevronDown}" RenderTransform="scaleY(-1)" />
+                </RepeatButton>
+                <RepeatButton x:Name="PART_YearDownButton" Theme="{StaticResource KariPickerStepButton}" VerticalAlignment="Bottom" AutomationProperties.Name="Next year">
+                  <PathIcon Width="9" Height="9" Data="{StaticResource KariIcon.ChevronDown}" />
+                </RepeatButton>
+              </Panel>
+              <Rectangle x:Name="PART_FirstSpacer" Grid.Column="1" Width="1" Fill="{DynamicResource KariDivider}" />
+              <Rectangle x:Name="PART_SecondSpacer" Grid.Column="3" Width="1" Fill="{DynamicResource KariDivider}" />
+            </Grid>
+            <Grid Grid.Row="1" ColumnDefinitions="*,*" Margin="0,3,0,0">
+              <Button x:Name="PART_AcceptButton" Classes="subtle" HorizontalAlignment="Stretch" AutomationProperties.Name="OK" ToolTip.Tip="OK">
+                <PathIcon Width="12" Height="12" Data="{StaticResource KariIcon.Check}" />
+              </Button>
+              <Button x:Name="PART_DismissButton" Grid.Column="1" Classes="subtle" HorizontalAlignment="Stretch" AutomationProperties.Name="Cancel" ToolTip.Tip="Cancel">
+                <PathIcon Width="12" Height="12" Data="{StaticResource KariIcon.Close}" />
+              </Button>
+            </Grid>
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^ /template/ Panel:pointerover > RepeatButton">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type TimePicker}" TargetType="TimePicker">
+    <Setter Property="AutomationProperties.Name" Value="Time" />
+    <Setter Property="MinHeight" Value="{DynamicResource KariControlHeight}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariControlRadius}" />
+    <Setter Property="FontSize" Value="{DynamicResource KariFontSizeControl}" />
+    <Setter Property="Background" Value="{DynamicResource KariInputBg}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariBorderControl}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="TimePicker">
+        <DataValidationErrors>
+          <Panel Margin="{TemplateBinding Padding}">
+            <Button x:Name="PART_FlyoutButton"
+                    MinWidth="{StaticResource KariTimePickerWidth}"
+                    Padding="0"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    HorizontalContentAlignment="Stretch"
+                    VerticalContentAlignment="Stretch"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    FontSize="{TemplateBinding FontSize}"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    Foreground="{TemplateBinding Foreground}"
+                    IsEnabled="{TemplateBinding IsEnabled}"
+                    TemplatedControl.IsTemplateFocusTarget="True">
+              <AutomationProperties.Name>
+                <MultiBinding StringFormat="{}{0}: {1:hh\:mm}">
+                  <Binding Path="(AutomationProperties.Name)" RelativeSource="{RelativeSource TemplatedParent}" />
+                  <Binding Path="SelectedTime" RelativeSource="{RelativeSource TemplatedParent}" />
+                </MultiBinding>
+              </AutomationProperties.Name>
+              <Grid x:Name="PART_FlyoutButtonContentGrid">
+                <Border x:Name="PART_FirstPickerHost" Grid.Column="0">
+                  <TextBlock x:Name="PART_HourTextBlock" Text="hour" />
+                </Border>
+                <Rectangle x:Name="PART_FirstColumnDivider" Grid.Column="1" Width="1" Fill="{DynamicResource KariDivider}" />
+                <Border x:Name="PART_SecondPickerHost" Grid.Column="2">
+                  <TextBlock x:Name="PART_MinuteTextBlock" Text="minute" />
+                </Border>
+                <Rectangle x:Name="PART_SecondColumnDivider" Grid.Column="3" Width="1" Fill="{DynamicResource KariDivider}" />
+                <Border x:Name="PART_ThirdPickerHost" Grid.Column="4">
+                  <TextBlock x:Name="PART_SecondTextBlock" Text="second" />
+                </Border>
+                <Rectangle x:Name="PART_ThirdColumnDivider" Grid.Column="5" Width="1" Fill="{DynamicResource KariDivider}" />
+                <Border x:Name="PART_FourthPickerHost" Grid.Column="6">
+                  <TextBlock x:Name="PART_PeriodTextBlock" />
+                </Border>
+              </Grid>
+            </Button>
+            <Popup x:Name="PART_Popup"
+                   PlacementTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                   IsLightDismissEnabled="True"
+                   WindowManagerAddShadowHint="False">
+              <TimePickerPresenter x:Name="PART_PickerPresenter" />
+            </Popup>
+          </Panel>
+        </DataValidationErrors>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^ /template/ Button#PART_FlyoutButton TextBlock">
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="Margin" Value="6,0" />
+    </Style>
+    <Style Selector="^:hasnotime /template/ Button#PART_FlyoutButton TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource KariTextPlaceholder}" />
+    </Style>
+    <Style Selector="^:error /template/ Button#PART_FlyoutButton">
+      <Setter Property="BorderBrush" Value="{DynamicResource KariSemanticDanger}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type TimePickerPresenter}" TargetType="TimePickerPresenter">
+    <Setter Property="Width" Value="{StaticResource KariTimePickerWidth}" />
+    <!-- The picker centers this popup on itself from MaxHeight, and the columns need a finite height -->
+    <Setter Property="MaxHeight" Value="214" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariPopupRadius}" />
+    <Setter Property="FontSize" Value="{DynamicResource KariFontSizeControl}" />
+    <Setter Property="Background" Value="{DynamicResource KariPopupBg}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariPopupBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextSecondary}" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="TimePickerPresenter">
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                Padding="3">
+          <Grid RowDefinitions="*,Auto">
+            <Grid x:Name="PART_PickerContainer">
+              <Grid.Styles>
+                <Style Selector="DateTimePickerPanel > ListBoxItem">
+                  <Setter Property="Theme" Value="{StaticResource KariPickerItem}" />
+                </Style>
+                <Style Selector="DateTimePickerPanel:focus">
+                  <Setter Property="Background" Value="{DynamicResource KariOverlaySubtle}" />
+                </Style>
+              </Grid.Styles>
+              <Border Grid.ColumnSpan="7"
+                      Height="{StaticResource KariPickerItemHeight}"
+                      VerticalAlignment="Center"
+                      Background="{DynamicResource KariAccentTint}"
+                      CornerRadius="{DynamicResource KariItemRadius}" />
+              <Panel x:Name="PART_HourHost" Grid.Column="0">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Hidden">
+                  <DateTimePickerPanel x:Name="PART_HourSelector" PanelType="Hour" ItemHeight="{StaticResource KariPickerItemHeight}" ShouldLoop="True" />
+                </ScrollViewer>
+                <RepeatButton x:Name="PART_HourUpButton" Theme="{StaticResource KariPickerStepButton}" VerticalAlignment="Top" AutomationProperties.Name="Previous hour">
+                  <PathIcon Width="9" Height="9" Data="{StaticResource KariIcon.ChevronDown}" RenderTransform="scaleY(-1)" />
+                </RepeatButton>
+                <RepeatButton x:Name="PART_HourDownButton" Theme="{StaticResource KariPickerStepButton}" VerticalAlignment="Bottom" AutomationProperties.Name="Next hour">
+                  <PathIcon Width="9" Height="9" Data="{StaticResource KariIcon.ChevronDown}" />
+                </RepeatButton>
+              </Panel>
+              <Panel x:Name="PART_MinuteHost" Grid.Column="2">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Hidden">
+                  <DateTimePickerPanel x:Name="PART_MinuteSelector" PanelType="Minute" ItemHeight="{StaticResource KariPickerItemHeight}" ShouldLoop="True" />
+                </ScrollViewer>
+                <RepeatButton x:Name="PART_MinuteUpButton" Theme="{StaticResource KariPickerStepButton}" VerticalAlignment="Top" AutomationProperties.Name="Previous minute">
+                  <PathIcon Width="9" Height="9" Data="{StaticResource KariIcon.ChevronDown}" RenderTransform="scaleY(-1)" />
+                </RepeatButton>
+                <RepeatButton x:Name="PART_MinuteDownButton" Theme="{StaticResource KariPickerStepButton}" VerticalAlignment="Bottom" AutomationProperties.Name="Next minute">
+                  <PathIcon Width="9" Height="9" Data="{StaticResource KariIcon.ChevronDown}" />
+                </RepeatButton>
+              </Panel>
+              <Panel x:Name="PART_SecondHost" Grid.Column="4">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Hidden">
+                  <DateTimePickerPanel x:Name="PART_SecondSelector" PanelType="Second" ItemHeight="{StaticResource KariPickerItemHeight}" ShouldLoop="True" />
+                </ScrollViewer>
+                <RepeatButton x:Name="PART_SecondUpButton" Theme="{StaticResource KariPickerStepButton}" VerticalAlignment="Top" AutomationProperties.Name="Previous second">
+                  <PathIcon Width="9" Height="9" Data="{StaticResource KariIcon.ChevronDown}" RenderTransform="scaleY(-1)" />
+                </RepeatButton>
+                <RepeatButton x:Name="PART_SecondDownButton" Theme="{StaticResource KariPickerStepButton}" VerticalAlignment="Bottom" AutomationProperties.Name="Next second">
+                  <PathIcon Width="9" Height="9" Data="{StaticResource KariIcon.ChevronDown}" />
+                </RepeatButton>
+              </Panel>
+              <Panel x:Name="PART_PeriodHost" Grid.Column="6">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Hidden">
+                  <DateTimePickerPanel x:Name="PART_PeriodSelector" PanelType="TimePeriod" ItemHeight="{StaticResource KariPickerItemHeight}" ShouldLoop="False" />
+                </ScrollViewer>
+                <RepeatButton x:Name="PART_PeriodUpButton" Theme="{StaticResource KariPickerStepButton}" VerticalAlignment="Top" AutomationProperties.Name="Previous period">
+                  <PathIcon Width="9" Height="9" Data="{StaticResource KariIcon.ChevronDown}" RenderTransform="scaleY(-1)" />
+                </RepeatButton>
+                <RepeatButton x:Name="PART_PeriodDownButton" Theme="{StaticResource KariPickerStepButton}" VerticalAlignment="Bottom" AutomationProperties.Name="Next period">
+                  <PathIcon Width="9" Height="9" Data="{StaticResource KariIcon.ChevronDown}" />
+                </RepeatButton>
+              </Panel>
+              <Rectangle x:Name="PART_FirstSpacer" Grid.Column="1" Width="1" Fill="{DynamicResource KariDivider}" />
+              <Rectangle x:Name="PART_SecondSpacer" Grid.Column="3" Width="1" Fill="{DynamicResource KariDivider}" />
+              <Rectangle x:Name="PART_ThirdSpacer" Grid.Column="5" Width="1" Fill="{DynamicResource KariDivider}" />
+            </Grid>
+            <Grid Grid.Row="1" ColumnDefinitions="*,*" Margin="0,3,0,0">
+              <Button x:Name="PART_AcceptButton" Classes="subtle" HorizontalAlignment="Stretch" AutomationProperties.Name="OK" ToolTip.Tip="OK">
+                <PathIcon Width="12" Height="12" Data="{StaticResource KariIcon.Check}" />
+              </Button>
+              <Button x:Name="PART_DismissButton" Grid.Column="1" Classes="subtle" HorizontalAlignment="Stretch" AutomationProperties.Name="Cancel" ToolTip.Tip="Cancel">
+                <PathIcon Width="12" Height="12" Data="{StaticResource KariIcon.Close}" />
+              </Button>
+            </Grid>
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^ /template/ Panel:pointerover > RepeatButton">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+  </ControlTheme>
+
+</ResourceDictionary>

@@ -1,0 +1,244 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <ControlTheme x:Key="{x:Type Calendar}" TargetType="Calendar">
+    <Setter Property="Background" Value="{DynamicResource KariSurface0}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariBorderSubtle}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariPopupRadius}" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    <Setter Property="FontSize" Value="{DynamicResource KariFontSizeControl}" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="Calendar">
+        <Panel x:Name="PART_Root">
+          <CalendarItem x:Name="PART_CalendarItem"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type CalendarItem}" TargetType="CalendarItem">
+    <Setter Property="DayTitleTemplate">
+      <Template x:DataType="x:String">
+        <TextBlock Text="{Binding}"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   FontSize="{DynamicResource KariFontSizeBadge}"
+                   Foreground="{DynamicResource KariTextMuted}" />
+      </Template>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate TargetType="CalendarItem">
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                Padding="6">
+          <Grid RowDefinitions="Auto,*" MinWidth="218">
+            <Grid ColumnDefinitions="*,Auto,Auto" Margin="0,0,0,4">
+              <Button x:Name="PART_HeaderButton" Classes="subtle" HorizontalAlignment="Left" FontWeight="SemiBold" Focusable="False" />
+              <Button x:Name="PART_PreviousButton" Grid.Column="1" Classes="subtle" Padding="8,0" Focusable="False" AutomationProperties.Name="Previous">
+                <PathIcon Width="10" Height="10" Data="{StaticResource KariIcon.ChevronRight}" RenderTransform="scaleX(-1)" />
+              </Button>
+              <Button x:Name="PART_NextButton" Grid.Column="2" Classes="subtle" Padding="8,0" Focusable="False" AutomationProperties.Name="Next">
+                <PathIcon Width="10" Height="10" Data="{StaticResource KariIcon.ChevronRight}" />
+              </Button>
+            </Grid>
+            <!-- CalendarItem fills both grids in code. The same size for both keeps the calendar from jumping. -->
+            <Grid x:Name="PART_MonthView"
+                  Grid.Row="1"
+                  MinHeight="192"
+                  IsVisible="False"
+                  RowDefinitions="24,*,*,*,*,*,*"
+                  ColumnDefinitions="*,*,*,*,*,*,*" />
+            <Grid x:Name="PART_YearView"
+                  Grid.Row="1"
+                  MinHeight="192"
+                  IsVisible="False"
+                  RowDefinitions="*,*,*"
+                  ColumnDefinitions="*,*,*,*" />
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type CalendarDayButton}" TargetType="CalendarDayButton">
+    <Setter Property="ClickMode" Value="Release" />
+    <Setter Property="MinWidth" Value="28" />
+    <Setter Property="MinHeight" Value="26" />
+    <Setter Property="Margin" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariItemRadius}" />
+    <Setter Property="FontSize" Value="{DynamicResource KariFontSizeControl}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="CalendarDayButton">
+        <ContentPresenter x:Name="PART_ContentPresenter"
+                          Background="{TemplateBinding Background}"
+                          BorderBrush="{TemplateBinding BorderBrush}"
+                          BorderThickness="{TemplateBinding BorderThickness}"
+                          CornerRadius="{TemplateBinding CornerRadius}"
+                          Content="{TemplateBinding Content}"
+                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                          HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                          VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:inactive">
+      <Setter Property="Foreground" Value="{DynamicResource KariTextPlaceholder}" />
+    </Style>
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource KariOverlayHover}" />
+    </Style>
+    <Style Selector="^:today">
+      <Setter Property="BorderBrush" Value="{DynamicResource KariAccentBorder}" />
+      <Setter Property="Foreground" Value="{DynamicResource KariAccentText}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="^:selected">
+      <Setter Property="Background" Value="{DynamicResource KariAccentSolid}" />
+      <Setter Property="Foreground" Value="{DynamicResource KariTextOnAccent}" />
+    </Style>
+    <Style Selector="^:selected:pointerover">
+      <Setter Property="Background" Value="{DynamicResource KariAccentSolidHover}" />
+    </Style>
+    <Style Selector="^:dayfocused">
+      <Setter Property="BorderBrush" Value="{DynamicResource KariAccentLight}" />
+    </Style>
+    <Style Selector="^:blackout, ^:disabled">
+      <Setter Property="Foreground" Value="{DynamicResource KariBorderHover}" />
+    </Style>
+  </ControlTheme>
+
+  <!-- A month in the year view, or a year in the decade view -->
+  <ControlTheme x:Key="{x:Type CalendarButton}" TargetType="CalendarButton">
+    <Setter Property="ClickMode" Value="Release" />
+    <Setter Property="Margin" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariItemRadius}" />
+    <Setter Property="FontSize" Value="{DynamicResource KariFontSizeControl}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="CalendarButton">
+        <ContentPresenter x:Name="PART_ContentPresenter"
+                          Background="{TemplateBinding Background}"
+                          BorderBrush="{TemplateBinding BorderBrush}"
+                          BorderThickness="{TemplateBinding BorderThickness}"
+                          CornerRadius="{TemplateBinding CornerRadius}"
+                          Content="{TemplateBinding Content}"
+                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                          HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                          VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:inactive">
+      <Setter Property="Foreground" Value="{DynamicResource KariTextPlaceholder}" />
+    </Style>
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource KariOverlayHover}" />
+    </Style>
+    <Style Selector="^:selected">
+      <Setter Property="Background" Value="{DynamicResource KariAccentSolid}" />
+      <Setter Property="Foreground" Value="{DynamicResource KariTextOnAccent}" />
+    </Style>
+    <Style Selector="^:btnfocused">
+      <Setter Property="BorderBrush" Value="{DynamicResource KariAccentLight}" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource KariDisabledOpacity}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type CalendarDatePicker}" TargetType="CalendarDatePicker">
+    <Setter Property="AutomationProperties.Name" Value="Date" />
+    <Setter Property="MinHeight" Value="{DynamicResource KariControlHeight}" />
+    <Setter Property="MinWidth" Value="130" />
+    <Setter Property="Padding" Value="9,4" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariControlRadius}" />
+    <Setter Property="FontSize" Value="{DynamicResource KariFontSizeControl}" />
+    <Setter Property="Background" Value="{DynamicResource KariTextBoxBg}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariTextBoxBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="CalendarDatePicker">
+        <DataValidationErrors>
+          <Panel>
+            <TextBox x:Name="PART_TextBox"
+                     MinHeight="{TemplateBinding MinHeight}"
+                     Padding="{TemplateBinding Padding}"
+                     CornerRadius="{TemplateBinding CornerRadius}"
+                     FontSize="{TemplateBinding FontSize}"
+                     Background="{TemplateBinding Background}"
+                     BorderBrush="{TemplateBinding BorderBrush}"
+                     BorderThickness="{TemplateBinding BorderThickness}"
+                     Foreground="{TemplateBinding Foreground}"
+                     Watermark="{TemplateBinding Watermark}"
+                     HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                     VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                     AutomationProperties.Name="{TemplateBinding (AutomationProperties.Name)}">
+              <TextBox.InnerRightContent>
+                <Button x:Name="PART_Button"
+                        Classes="subtle"
+                        MinHeight="0"
+                        Height="20"
+                        Margin="0,0,2,0"
+                        Padding="6,0"
+                        Foreground="{DynamicResource KariTextMuted}"
+                        CornerRadius="{DynamicResource KariItemRadius}"
+                        Focusable="False"
+                        AutomationProperties.Name="Open calendar">
+                  <PathIcon Width="10" Height="10" Data="{StaticResource KariIcon.ChevronDown}" />
+                </Button>
+              </TextBox.InnerRightContent>
+            </TextBox>
+            <Popup x:Name="PART_Popup"
+                   Placement="BottomEdgeAlignedLeft"
+                   PlacementTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                   VerticalOffset="3"
+                   IsLightDismissEnabled="True"
+                   WindowManagerAddShadowHint="False">
+              <Calendar x:Name="PART_Calendar"
+                        Background="{DynamicResource KariPopupBg}"
+                        BorderBrush="{DynamicResource KariPopupBorder}"
+                        FirstDayOfWeek="{TemplateBinding FirstDayOfWeek}"
+                        IsTodayHighlighted="{TemplateBinding IsTodayHighlighted}"
+                        SelectedDate="{Binding SelectedDate, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                        DisplayDate="{TemplateBinding DisplayDate}"
+                        DisplayDateStart="{TemplateBinding DisplayDateStart}"
+                        DisplayDateEnd="{TemplateBinding DisplayDateEnd}" />
+            </Popup>
+          </Panel>
+        </DataValidationErrors>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource KariDisabledOpacity}" />
+    </Style>
+    <Style Selector="^:disabled /template/ TextBox">
+      <Setter Property="Opacity" Value="1" />
+    </Style>
+  </ControlTheme>
+
+</ResourceDictionary>

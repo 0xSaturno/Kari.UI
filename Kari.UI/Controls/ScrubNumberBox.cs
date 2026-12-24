@@ -1,6 +1,7 @@
 using System;
 using System.Globalization;
 using Avalonia;
+using Avalonia.Automation.Peers;
 using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
@@ -14,6 +15,7 @@ namespace Kari.UI.Controls;
 /// <summary>
 /// Adobe After Effects / Blender style scrubbable numeric input pill.
 /// Drag left/right to scrub smoothly (Shift = fine 0.1x, Alt = fast 5x), or single-click to type an exact value.
+/// Reached with Tab, the arrow keys step the value with the same Shift/Alt speeds, and Enter types one.
 /// </summary>
 [TemplatePart("PART_LabelText", typeof(TextBlock))]
 [TemplatePart("PART_ValueText", typeof(TextBlock))]
@@ -67,13 +69,13 @@ public class ScrubNumberBox : TemplatedControl
     }
 
     /// <summary>
-    /// Raised when a pointer scrub gesture crosses the drag threshold, before the first scrubbed value update.
+    /// Raised when a drag or an arrow key starts to scrub, before the first scrubbed value update.
     /// Useful for snapshotting pre-edit state on undo stacks.
     /// </summary>
     public event EventHandler? DragStarted;
 
     /// <summary>
-    /// Raised when a scrub drag finishes or inline keyboard editing commits a value.
+    /// Raised when a drag ends, an arrow key is released, or a typed value is committed.
     /// </summary>
     public event EventHandler<double>? ValueCommitted;
 
@@ -86,6 +88,10 @@ public class ScrubNumberBox : TemplatedControl
     private bool _isEditing;
     private Point _downPos;
     private double _downValue;
+    private bool _tabbedTo;
+    private bool _keyScrubbing;
+
+    static ScrubNumberBox() => FocusableProperty.OverrideDefaultValue<ScrubNumberBox>(true);
 
     public ScrubNumberBox()
     {
@@ -130,7 +136,18 @@ public class ScrubNumberBox : TemplatedControl
         {
             UpdateDisplay();
         }
+        if (change.Property == ValueProperty)
+            (ControlAutomationPeer.FromElement(this) as KariRangeAutomationPeer)?.RaiseValueChanged(change.GetOldValue<double>(), Value);
     }
+
+    protected override AutomationPeer OnCreateAutomationPeer() => new KariRangeAutomationPeer(
+        this, AutomationControlType.Spinner, () => Label, () => (Value, Minimum, Maximum, Step),
+        value =>
+        {
+            DragStarted?.Invoke(this, EventArgs.Empty);
+            SetCurrentValue(ValueProperty, Math.Clamp(value, Minimum, Maximum));
+            ValueCommitted?.Invoke(this, Value);
+        });
 
     private void UpdateDisplay()
     {
@@ -178,13 +195,61 @@ public class ScrubNumberBox : TemplatedControl
             DragStarted?.Invoke(this, EventArgs.Empty);
         }
 
-        double mult = e.KeyModifiers.HasFlag(KeyModifiers.Shift) ? 0.1
-                    : e.KeyModifiers.HasFlag(KeyModifiers.Alt) ? 5.0
-                    : 1.0;
-        double next = _downValue + (dx * 0.5) * Step * mult;
-        double clamped = Math.Clamp(Math.Round(next, 3), Minimum, Maximum);
-        SetCurrentValue(ValueProperty, clamped);
+        ScrubTo(_downValue + (dx * 0.5) * Step * Speed(e.KeyModifiers));
         e.Handled = true;
+    }
+
+    private static double Speed(KeyModifiers keys) => keys.HasFlag(KeyModifiers.Shift) ? 0.1 : keys.HasFlag(KeyModifiers.Alt) ? 5.0 : 1.0;
+
+    private void ScrubTo(double value) => SetCurrentValue(ValueProperty, Math.Clamp(Math.Round(value, 3), Minimum, Maximum));
+
+    // Clicking focuses the box too, but then the arrow keys stay with the app's own shortcuts.
+    protected override void OnGotFocus(GotFocusEventArgs e)
+    {
+        base.OnGotFocus(e);
+        if (e.Source == this)
+            _tabbedTo = e.NavigationMethod != NavigationMethod.Pointer;
+    }
+
+    protected override void OnLostFocus(RoutedEventArgs e)
+    {
+        base.OnLostFocus(e);
+        EndKeyScrub();
+    }
+
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        base.OnKeyDown(e);
+        if (e.Handled || e.Source != this || !_tabbedTo) return;
+
+        int direction = e.Key switch { Key.Up or Key.Right => 1, Key.Down or Key.Left => -1, _ => 0 };
+        if (direction != 0 && !e.KeyModifiers.HasFlag(KeyModifiers.Control))
+        {
+            if (!_keyScrubbing)
+                DragStarted?.Invoke(this, EventArgs.Empty);
+            _keyScrubbing = true;
+            ScrubTo(Value + direction * Step * Speed(e.KeyModifiers));
+            e.Handled = true;
+        }
+        else if (e.Key == Key.Enter)
+        {
+            BeginTextEdit();
+            e.Handled = true;
+        }
+    }
+
+    protected override void OnKeyUp(KeyEventArgs e)
+    {
+        base.OnKeyUp(e);
+        if (e.Key is Key.Up or Key.Right or Key.Down or Key.Left)
+            EndKeyScrub();
+    }
+
+    private void EndKeyScrub()
+    {
+        if (!_keyScrubbing) return;
+        _keyScrubbing = false;
+        ValueCommitted?.Invoke(this, Value);
     }
 
     protected override void OnPointerReleased(PointerReleasedEventArgs e)
@@ -225,13 +290,21 @@ public class ScrubNumberBox : TemplatedControl
         if (e.Key == Key.Enter)
         {
             CommitTextEdit();
+            FocusAfterEdit();
             e.Handled = true;
         }
         else if (e.Key == Key.Escape)
         {
             CancelTextEdit();
+            FocusAfterEdit();
             e.Handled = true;
         }
+    }
+
+    private void FocusAfterEdit()
+    {
+        if (_tabbedTo)
+            Focus(NavigationMethod.Tab);
     }
 
     private void OnEditBoxLostFocus(object? sender, RoutedEventArgs e)

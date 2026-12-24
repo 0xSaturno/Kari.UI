@@ -47,6 +47,7 @@
             <TextBox x:Name="PART_EditBox"
                      Grid.Column="1"
                      IsVisible="False"
+                     AutomationProperties.Name="{TemplateBinding Label}"
                      FontSize="{TemplateBinding FontSize}"
                      FontFamily="{TemplateBinding FontFamily}"
                      Foreground="{TemplateBinding Foreground}"
@@ -96,7 +97,7 @@
       <Setter Property="Background" Value="{DynamicResource KariInputBgHover}" />
       <Setter Property="BorderBrush" Value="{DynamicResource KariBorderHover}" />
     </Style>
-    <Style Selector="^:dragging /template/ Border#PART_Root, ^:editing /template/ Border#PART_Root">
+    <Style Selector="^:dragging /template/ Border#PART_Root, ^:editing /template/ Border#PART_Root, ^:focus-visible /template/ Border#PART_Root">
       <Setter Property="Background" Value="{DynamicResource KariInputBgFocus}" />
       <Setter Property="BorderBrush" Value="{DynamicResource KariAccent}" />
     </Style>

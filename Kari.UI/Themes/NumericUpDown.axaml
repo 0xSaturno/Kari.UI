@@ -65,6 +65,7 @@
                       BorderThickness="0,0,1,0"
                       IsVisible="{TemplateBinding ShowButtonSpinner}">
                 <RepeatButton x:Name="PART_DecreaseButton"
+                              AutomationProperties.Name="Decrease"
                               Theme="{StaticResource KariSpinRepeatButton}"
                               IsTabStop="False"
                               Focusable="False">
@@ -90,6 +91,7 @@
                       BorderThickness="1,0,0,0"
                       IsVisible="{TemplateBinding ShowButtonSpinner}">
                 <RepeatButton x:Name="PART_IncreaseButton"
+                              AutomationProperties.Name="Increase"
                               Theme="{StaticResource KariSpinRepeatButton}"
                               IsTabStop="False"
                               Focusable="False">

@@ -40,6 +40,32 @@
       </kari:KariCard>
     </Grid>
 
+    <Grid ColumnDefinitions="*,12,*">
+      <kari:KariCard Header="TabStrip (tabs without content)">
+        <TabStrip SelectedIndex="0">
+          <TabStripItem Content="Bones" />
+          <TabStripItem Content="Slots" />
+          <TabStripItem Content="Disabled" IsEnabled="False" />
+        </TabStrip>
+      </kari:KariCard>
+      <kari:KariCard Grid.Column="2" Header="TabStrip.segmented + TabStripItem.segmented">
+        <TabStrip Classes="segmented" SelectedIndex="0" HorizontalAlignment="Left">
+          <TabStripItem Classes="segmented" Content="Bones" />
+          <TabStripItem Classes="segmented" Content="Slots" />
+          <TabStripItem Classes="segmented" Content="Disabled" IsEnabled="False" />
+        </TabStrip>
+      </kari:KariCard>
+    </Grid>
+
+    <kari:KariCard Header="SplitView (CompactInline)">
+      <SplitView DisplayMode="CompactInline" IsPaneOpen="{Binding #PaneToggle.IsChecked}" OpenPaneLength="160" Height="90">
+        <SplitView.Pane>
+          <TextBlock Margin="12" Text="Pane" />
+        </SplitView.Pane>
+        <ToggleButton x:Name="PaneToggle" Margin="12" HorizontalAlignment="Left" VerticalAlignment="Top" Content="IsPaneOpen" IsChecked="True" />
+      </SplitView>
+    </kari:KariCard>
+
     <kari:KariCard Header="ScrollViewer (KariScrollTrack, always visible)">
       <ScrollViewer Height="110" HorizontalScrollBarVisibility="Auto">
         <Border Width="1600" Height="400" Background="{DynamicResource KariAccentHeroGradient}" CornerRadius="{DynamicResource KariCardRadius}" />

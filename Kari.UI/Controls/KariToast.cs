@@ -2,6 +2,7 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia;
+using Avalonia.Automation.Peers;
 using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
@@ -122,6 +123,9 @@ public class KariToastHost : TemplatedControl
         IsHitTestVisible = false;
         UpdateKindPseudoClasses();
     }
+
+    // shortcut: a screen reader can read an open toast but does not announce it, Avalonia 11.2 has no live regions; set LiveSetting here once it does
+    protected override AutomationPeer OnCreateAutomationPeer() => new KariAutomationPeer(this, AutomationControlType.StatusBar, () => $"{BadgeText}: {Message}", () => IsToastOpen);
 
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {

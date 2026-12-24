@@ -1,5 +1,6 @@
 using System;
 using Avalonia;
+using Avalonia.Automation.Peers;
 using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
@@ -58,6 +59,8 @@ public class KariSpinner : TemplatedControl
         if (change.Property == IsActiveProperty)
             PseudoClasses.Set(":active", IsActive);
     }
+
+    protected override AutomationPeer OnCreateAutomationPeer() => new KariAutomationPeer(this, AutomationControlType.ProgressBar, () => "Loading", () => IsActive);
 
     public override void Render(DrawingContext context)
     {

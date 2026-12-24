@@ -115,12 +115,12 @@
                   <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Stretch">
                     <Button x:Name="PART_MinimizeButton"
                             Theme="{StaticResource KariCaptionButton}"
-                            ToolTip.Tip="Minimize">
+                            ToolTip.Tip="Minimize" AutomationProperties.Name="Minimize">
                       <PathIcon Width="10" Height="10" Data="M4,11.5 H20 V13.5 H4 Z" />
                     </Button>
                     <Button x:Name="PART_MaximizeButton"
                             Theme="{StaticResource KariCaptionButton}"
-                            ToolTip.Tip="Maximize">
+                            ToolTip.Tip="Maximize" AutomationProperties.Name="Maximize">
                       <Panel>
                         <PathIcon x:Name="PART_MaxIcon" Width="10" Height="10"
                                   Data="M4,4 H20 V20 H4 Z M6,6 V18 H18 V6 Z" />
@@ -132,7 +132,7 @@
                     <Button x:Name="PART_CloseButton"
                             Classes="close"
                             Theme="{StaticResource KariCaptionButton}"
-                            ToolTip.Tip="Close">
+                            ToolTip.Tip="Close" AutomationProperties.Name="Close">
                       <PathIcon Width="10" Height="10" Data="{StaticResource KariIcon.Close}" />
                     </Button>
                   </StackPanel>

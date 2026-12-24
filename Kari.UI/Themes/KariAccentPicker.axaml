@@ -35,6 +35,7 @@
                      FontFamily="{DynamicResource KariFontMono}"
                      HorizontalContentAlignment="Center"
                      Watermark="#38BDF8"
+                     AutomationProperties.Name="Hex color"
                      ToolTip.Tip="Hex accent color (e.g. #38BDF8)" />
 
             <Button x:Name="PART_ResetButton"

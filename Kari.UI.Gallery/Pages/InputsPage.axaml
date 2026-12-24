@@ -35,6 +35,24 @@
         </StackPanel>
       </kari:KariCard>
 
+      <kari:KariCard Header="AutoCompleteBox">
+        <StackPanel Spacing="8">
+          <AutoCompleteBox x:Name="AccentBox" Watermark="Type an accent, for example Sky" MinimumPrefixLength="1" />
+          <AutoCompleteBox Text="Disabled" IsEnabled="False" />
+        </StackPanel>
+      </kari:KariCard>
+
+      <kari:KariCard Header="DatePicker / TimePicker / CalendarDatePicker / Calendar">
+        <StackPanel Spacing="8">
+          <DatePicker />
+          <WrapPanel>
+            <TimePicker Margin="0,0,8,8" />
+            <CalendarDatePicker Margin="0,0,0,8" Watermark="Pick a date" />
+          </WrapPanel>
+          <Calendar />
+        </StackPanel>
+      </kari:KariCard>
+
       <kari:KariCard Header="CheckBox / RadioButton / ToggleSwitch">
         <Grid ColumnDefinitions="*,*,*">
           <StackPanel Spacing="4">
@@ -58,7 +76,7 @@
     </StackPanel>
 
     <StackPanel Grid.Column="2" Spacing="12">
-      <kari:KariCard Header="ScrubNumberBox (drag, or click to type)">
+      <kari:KariCard Header="ScrubNumberBox (drag, click to type, or Tab and arrow keys)">
         <StackPanel Spacing="8">
           <Grid ColumnDefinitions="*,8,*">
             <kari:ScrubNumberBox Label="X" LabelAccent="{DynamicResource KariSemanticDanger}" Value="128.5" Step="0.5" />

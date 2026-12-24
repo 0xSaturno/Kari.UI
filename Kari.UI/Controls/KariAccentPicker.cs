@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using Avalonia;
+using Avalonia.Automation;
+using Avalonia.Automation.Peers;
 using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
@@ -115,6 +117,8 @@ public class KariAccentPicker : TemplatedControl
             _syncing = false;
         }
     }
+
+    protected override AutomationPeer OnCreateAutomationPeer() => new KariAutomationPeer(this, AutomationControlType.Group, () => "Accent color");
 
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
@@ -290,7 +294,11 @@ public class KariAccentPicker : TemplatedControl
         ActiveHex = FormatHex(effective);
 
         foreach (var (accent, btn) in _presetButtons)
-            btn.Classes.Set("active", CustomColor == null && accent == SelectedAccent);
+        {
+            bool active = CustomColor == null && accent == SelectedAccent;
+            btn.Classes.Set("active", active);
+            AutomationProperties.SetName(btn, active ? $"{accent}, selected" : $"{accent}");
+        }
 
         if (_hueStrip != null)
         {
