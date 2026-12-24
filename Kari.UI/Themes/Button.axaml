@@ -51,6 +51,7 @@
     </Style>
     <Style Selector="^:focus-visible /template/ ContentPresenter#PART_ContentPresenter">
       <Setter Property="BorderBrush" Value="{DynamicResource KariAccent}" />
+      <Setter Property="BoxShadow" Value="{DynamicResource KariFocusRingShadow}" />
     </Style>
     <Style Selector="^:disabled">
       <Setter Property="Opacity" Value="{DynamicResource KariDisabledOpacity}" />
@@ -95,6 +96,7 @@
       <Setter Property="BorderBrush" Value="{DynamicResource KariAccent}" />
     </Style>
     <Style Selector="^:checked /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="BoxShadow" Value="{DynamicResource KariSelectedShadow}" />
       <Setter Property="Background" Value="{DynamicResource KariAccentTint}" />
       <Setter Property="BorderBrush" Value="{DynamicResource KariAccentBorder}" />
       <Setter Property="Foreground" Value="{DynamicResource KariAccentText}" />
@@ -106,6 +108,7 @@
     </Style>
     <Style Selector="^:focus-visible /template/ ContentPresenter#PART_ContentPresenter">
       <Setter Property="BorderBrush" Value="{DynamicResource KariAccent}" />
+      <Setter Property="BoxShadow" Value="{DynamicResource KariFocusRingShadow}" />
     </Style>
     <Style Selector="^:disabled">
       <Setter Property="Opacity" Value="{DynamicResource KariDisabledOpacity}" />

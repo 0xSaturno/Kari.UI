@@ -1,8 +1,9 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:kari="using:Kari.UI.Controls"
+             xmlns:pages="using:Kari.UI.Gallery.Pages"
              x:Class="Kari.UI.Gallery.Pages.ListsPage">
-  <Grid ColumnDefinitions="*,12,*,12,*" VerticalAlignment="Top">
+  <Grid ColumnDefinitions="*,12,*,12,*" RowDefinitions="Auto,12,Auto" VerticalAlignment="Top">
 
     <kari:KariCard Header="ListBox (multi-select)">
       <ListBox SelectionMode="Multiple" SelectedIndex="1" Height="300">
@@ -31,6 +32,28 @@
           <TreeViewItem Header="disabled" IsEnabled="False" />
         </TreeViewItem>
       </TreeView>
+    </kari:KariCard>
+
+    <kari:KariCard Grid.Row="2" Grid.ColumnSpan="5" Header="DataGrid (click a header to sort, drag it to move or resize, double-click a cell to edit)">
+      <StackPanel Spacing="8">
+        <StackPanel Orientation="Horizontal" Spacing="16">
+          <CheckBox x:Name="GroupLayers" Content="Group by type" />
+          <CheckBox x:Name="PickTints" Content="A click on a swatch opens the color picker" IsChecked="True" />
+        </StackPanel>
+        <DataGrid x:Name="Layers" x:DataType="pages:LayerRow" Height="320"
+                  CanUserReorderColumns="True" CanUserResizeColumns="True" FrozenColumnCount="1">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="110" />
+            <DataGridTextColumn Header="Type" Binding="{Binding Type}" IsReadOnly="True" Width="80" />
+            <DataGridCheckBoxColumn Header="Visible" Binding="{Binding Visible}" />
+            <DataGridTextColumn Header="Keys" Binding="{Binding Keys}" CellStyleClasses="number" HeaderTemplate="{StaticResource KariNumberHeader}" Width="60" />
+            <DataGridTextColumn Header="Opacity" Binding="{Binding Opacity, StringFormat={}{0:P0}}" IsReadOnly="True" CellStyleClasses="number" HeaderTemplate="{StaticResource KariNumberHeader}" Width="90" />
+            <kari:KariColorColumn Header="Tint (RGBA)" Binding="{Binding Tint}" CanPick="{Binding #PickTints.IsChecked}" Width="180" />
+            <kari:KariColorColumn Header="Glow (HDR)" Binding="{Binding Glow}" IsHdr="True" CanPick="{Binding #PickTints.IsChecked}" Width="240" />
+            <DataGridTextColumn Header="File" Binding="{Binding File}" IsReadOnly="True" Width="200" />
+          </DataGrid.Columns>
+        </DataGrid>
+      </StackPanel>
     </kari:KariCard>
 
   </Grid>

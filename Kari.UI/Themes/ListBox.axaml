@@ -172,8 +172,14 @@
       <Setter Property="BorderBrush" Value="{DynamicResource KariAccentBorder}" />
       <Setter Property="Foreground" Value="{DynamicResource KariAccentText}" />
     </Style>
+    <Style Selector="^:selected /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="BoxShadow" Value="{DynamicResource KariSelectedShadow}" />
+    </Style>
     <Style Selector="^:focus-visible">
       <Setter Property="BorderBrush" Value="{DynamicResource KariAccentText}" />
+    </Style>
+    <Style Selector="^:focus-visible /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="BoxShadow" Value="{DynamicResource KariFocusRingShadow}" />
     </Style>
     <Style Selector="^:disabled">
       <Setter Property="Opacity" Value="{DynamicResource KariDisabledOpacity}" />

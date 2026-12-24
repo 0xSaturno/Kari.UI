@@ -36,6 +36,7 @@
         <ResourceInclude Source="avares://Kari.UI/Themes/ToolTip.axaml" />
         <ResourceInclude Source="avares://Kari.UI/Themes/GridSplitter.axaml" />
         <ResourceInclude Source="avares://Kari.UI/Themes/TreeView.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/DataGrid.axaml" />
         <ResourceInclude Source="avares://Kari.UI/Themes/KariToastHost.axaml" />
         <ResourceInclude Source="avares://Kari.UI/Themes/KariAccentPicker.axaml" />
         <ResourceInclude Source="avares://Kari.UI/Themes/KariColorPicker.axaml" />

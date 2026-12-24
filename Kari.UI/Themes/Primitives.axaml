@@ -1,5 +1,6 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="using:System">
 
   <!-- ======================================================================= -->
   <!-- Kari.UI — Essential Standalone Avalonia Primitive ControlThemes         -->
@@ -182,6 +183,7 @@
     </Style>
     <Style Selector="^:focus-visible /template/ ContentPresenter#PART_ContentPresenter">
       <Setter Property="BorderBrush" Value="{DynamicResource KariAccent}" />
+      <Setter Property="BoxShadow" Value="{DynamicResource KariFocusRingShadow}" />
     </Style>
     <Style Selector="^:disabled">
       <Setter Property="Opacity" Value="{DynamicResource KariDisabledOpacity}" />
@@ -237,6 +239,26 @@
     </Setter>
   </ControlTheme>
 
+  <DataTemplate x:Key="KariErrorMessages">
+    <Grid ColumnDefinitions="Auto,*">
+      <PathIcon Width="11" Height="11"
+                Margin="0,2,5,0"
+                VerticalAlignment="Top"
+                Foreground="{DynamicResource KariSemanticDanger}"
+                Data="{StaticResource KariIcon.Warning}" />
+      <ItemsControl Grid.Column="1"
+                    Foreground="{DynamicResource KariSemanticDanger}"
+                    FontSize="{DynamicResource KariFontSizeLabel}"
+                    ItemsSource="{Binding}">
+        <ItemsControl.DataTemplates>
+          <DataTemplate DataType="sys:Exception">
+            <TextBlock Text="{Binding Message}" TextWrapping="Wrap" />
+          </DataTemplate>
+        </ItemsControl.DataTemplates>
+      </ItemsControl>
+    </Grid>
+  </DataTemplate>
+
   <ControlTheme x:Key="{x:Type DataValidationErrors}" TargetType="DataValidationErrors">
     <Setter Property="Template">
       <ControlTemplate TargetType="DataValidationErrors">
@@ -260,13 +282,7 @@
         </DockPanel>
       </ControlTemplate>
     </Setter>
-    <Setter Property="ErrorTemplate">
-      <DataTemplate>
-        <ItemsControl Foreground="{DynamicResource KariSemanticDanger}"
-                      FontSize="{DynamicResource KariFontSizeLabel}"
-                      ItemsSource="{Binding}" />
-      </DataTemplate>
-    </Setter>
+    <Setter Property="ErrorTemplate" Value="{StaticResource KariErrorMessages}" />
   </ControlTheme>
 
 </ResourceDictionary>

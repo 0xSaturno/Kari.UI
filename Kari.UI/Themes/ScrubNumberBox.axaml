@@ -100,6 +100,7 @@
     <Style Selector="^:dragging /template/ Border#PART_Root, ^:editing /template/ Border#PART_Root, ^:focus-visible /template/ Border#PART_Root">
       <Setter Property="Background" Value="{DynamicResource KariInputBgFocus}" />
       <Setter Property="BorderBrush" Value="{DynamicResource KariAccent}" />
+      <Setter Property="BoxShadow" Value="{DynamicResource KariFocusRingShadow}" />
     </Style>
     <Style Selector="^:disabled">
       <Setter Property="Opacity" Value="{DynamicResource KariDisabledOpacity}" />

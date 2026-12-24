@@ -26,9 +26,9 @@
   <Color x:Key="KariButtonGridBgColor">#182030</Color>
   <Color x:Key="KariButtonBgHoverColor">#232E45</Color>
   <Color x:Key="KariButtonBgPressedColor">#1C263A</Color>
-  <Color x:Key="KariButtonBorderColor">#2C354A</Color>
-  <Color x:Key="KariButtonGridBorderColor">#2A344B</Color>
-  <Color x:Key="KariButtonBorderHoverColor">#485B80</Color>
+  <Color x:Key="KariButtonBorderColor">#606D8A</Color>
+  <Color x:Key="KariButtonGridBorderColor">#5F6D8D</Color>
+  <Color x:Key="KariButtonBorderHoverColor">#798AAA</Color>
 
   <Color x:Key="KariTextBoxBgColor">#161B26</Color>
   <Color x:Key="KariTextBoxBgHoverColor">#1C2230</Color>
@@ -45,18 +45,18 @@
 
   <!-- Borders & Dividers -->
   <Color x:Key="KariBorderSubtleColor">#242C3E</Color>
-  <Color x:Key="KariBorderControlColor">#30394F</Color>
-  <Color x:Key="KariBorderHoverColor">#4B5878</Color>
+  <Color x:Key="KariBorderControlColor">#616D89</Color>
+  <Color x:Key="KariBorderHoverColor">#7E89A6</Color>
   <Color x:Key="KariDividerColor">#2A3348</Color>
-  <Color x:Key="KariPopupBorderColor">#3B4763</Color>
-  <Color x:Key="KariFlyoutBorderColor">#2A344B</Color>
-  <Color x:Key="KariScrubBorderColor">#2B3347</Color>
-  <Color x:Key="KariTextBoxBorderColor">#2C354B</Color>
-  <Color x:Key="KariTextBoxBorderHoverColor">#465474</Color>
-  <Color x:Key="KariCheckBoxBorderColor">#3C4760</Color>
-  <Color x:Key="KariCheckBoxBorderHoverColor">#5B6B8F</Color>
-  <Color x:Key="KariSliderRailBorderColor">#2E3850</Color>
-  <Color x:Key="KariSliderRailBorderHoverColor">#465578</Color>
+  <Color x:Key="KariPopupBorderColor">#606D8A</Color>
+  <Color x:Key="KariFlyoutBorderColor">#5F6D8D</Color>
+  <Color x:Key="KariScrubBorderColor">#616D8A</Color>
+  <Color x:Key="KariTextBoxBorderColor">#606D8B</Color>
+  <Color x:Key="KariTextBoxBorderHoverColor">#7D8AA8</Color>
+  <Color x:Key="KariCheckBoxBorderColor">#626E88</Color>
+  <Color x:Key="KariCheckBoxBorderHoverColor">#7E8AA5</Color>
+  <Color x:Key="KariSliderRailBorderColor">#606D8C</Color>
+  <Color x:Key="KariSliderRailBorderHoverColor">#7C8AA9</Color>
   <Color x:Key="KariMenuSeparatorColor">#334059</Color>
   <Color x:Key="KariSplitterColor">#1D2230</Color>
 
@@ -66,23 +66,23 @@
   <Color x:Key="KariTextMutedColor">#94A3B8</Color>
   <Color x:Key="KariTextNavMutedColor">#8E9BB2</Color>
   <Color x:Key="KariTextIconMutedColor">#A8B5C9</Color>
-  <Color x:Key="KariTextPlaceholderColor">#64748B</Color>
+  <Color x:Key="KariTextPlaceholderColor">#8997AA</Color>
   <Color x:Key="KariTextBrightColor">#F1F5F9</Color>
   <Color x:Key="KariTextHoverColor">#F8FAFC</Color>
   <Color x:Key="KariTextOnAccentColor">#FFFFFF</Color>
 
   <!-- Semantic Accents -->
   <Color x:Key="KariSemanticWarningColor">#FBBF24</Color>
-  <Color x:Key="KariSemanticWarningBorderColor">#88FBBF24</Color>
+  <Color x:Key="KariSemanticWarningBorderColor">#A8FBBF24</Color>
   <Color x:Key="KariSemanticSuccessColor">#34D399</Color>
-  <Color x:Key="KariSemanticSuccessBorderColor">#8834D399</Color>
+  <Color x:Key="KariSemanticSuccessBorderColor">#A834D399</Color>
   <Color x:Key="KariSemanticDangerColor">#F87171</Color>
-  <Color x:Key="KariSemanticDangerBorderColor">#88F87171</Color>
+  <Color x:Key="KariSemanticDangerBorderColor">#A8F87171</Color>
   <Color x:Key="KariSemanticPurpleColor">#A78BFA</Color>
   <Color x:Key="KariDangerBgHoverColor">#2CEF4444</Color>
   <Color x:Key="KariDangerSurfaceHoverColor">#2D1B22</Color>
   <Color x:Key="KariDangerSurfacePressedColor">#3B1E28</Color>
-  <Color x:Key="KariDangerSurfaceBorderHoverColor">#7F3A44</Color>
+  <Color x:Key="KariDangerSurfaceBorderHoverColor">#AD4F5D</Color>
   <Color x:Key="KariDangerSurfaceBorderPressedColor">#EF4444</Color>
   <Color x:Key="KariDangerTextColor">#FCA5A5</Color>
   <Color x:Key="KariDangerTextPressedColor">#FECACA</Color>
@@ -100,7 +100,7 @@
   <Color x:Key="KariOverlayDividerColor">#30FFFFFF</Color>
   <Color x:Key="KariSweepBrushColor">#B3FFFFFF</Color>
 
-  <Color x:Key="KariScrollThumbIdleColor">#885A6B88</Color>
+  <Color x:Key="KariScrollThumbIdleColor">#F25E708E</Color>
   <Color x:Key="KariScrollThumbTrackHoverColor">#C07E93B8</Color>
   <Color x:Key="KariScrollThumbHoverColor">#E69EB5DC</Color>
 

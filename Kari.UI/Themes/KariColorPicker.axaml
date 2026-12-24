@@ -1,5 +1,6 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:kari="using:Kari.UI"
                     xmlns:controls="using:Kari.UI.Controls">
 
   <ControlTheme x:Key="KariSwatchButton" TargetType="Button">
@@ -41,17 +42,29 @@
                                    Harmony="{TemplateBinding Harmony}" />
 
           <Grid ColumnDefinitions="*,6,*,6,Auto">
+            <!-- The channels have their own alpha: the hex field takes the place of the opacity, or the intensity does -->
             <TextBox x:Name="PART_HexBox"
                      MinWidth="0"
                      FontFamily="{DynamicResource KariFontMono}"
                      HorizontalContentAlignment="Center"
                      AutomationProperties.Name="Hex color" />
-            <controls:ScrubNumberBox Grid.Column="2"
+            <controls:ScrubNumberBox x:Name="Opacity"
+                                     Grid.Column="2"
                                      Height="{DynamicResource KariControlHeight}"
                                      Label="Opacity"
                                      Value="{TemplateBinding AlphaPercent, Mode=TwoWay}"
                                      Minimum="0" Maximum="100"
                                      FormatString="0" Suffix="%" />
+            <controls:ScrubNumberBox x:Name="Intensity"
+                                     Grid.Column="2"
+                                     IsVisible="False"
+                                     Height="{DynamicResource KariControlHeight}"
+                                     Label="Intensity"
+                                     Value="{TemplateBinding Intensity, Mode=TwoWay}"
+                                     Minimum="1" Maximum="{x:Static kari:KariLinearColor.MaxChannel}"
+                                     Step="0.05"
+                                     FormatString="0.##" Suffix="&#215;"
+                                     ToolTip.Tip="How many times brighter than the color above" />
             <Button x:Name="PART_PickButton"
                     Grid.Column="4"
                     Classes="studioBtn"
@@ -62,6 +75,29 @@
               <PathIcon Classes="sm" Data="{StaticResource KariIcon.Eyedropper}" />
             </Button>
           </Grid>
+
+          <StackPanel x:Name="ChannelRow" IsVisible="False">
+            <DockPanel>
+              <ListBox x:Name="PART_ChannelChoice"
+                       DockPanel.Dock="Right"
+                       Classes="chips"
+                       SelectionMode="AlwaysSelected"
+                       ItemsSource="{x:Static controls:KariColorPicker.ChannelChoices}"
+                       DisplayMemberBinding="{Binding Converter={x:Static controls:KariColorPicker.ToChannelsName}, DataType=controls:KariColorChannels}"
+                       AutomationProperties.Name="Channel values"
+                       ToolTip.Tip="0&#8211;255 and 0&#8211;1 are the color on the screen. Linear is what Unreal and shaders use." />
+              <TextBlock Classes="fieldLabel" Text="Channels" VerticalAlignment="Center" />
+            </DockPanel>
+            <UniformGrid x:Name="PART_Channels" Rows="1" Margin="-3,2">
+              <UniformGrid.Styles>
+                <Style Selector="controls|ScrubNumberBox">
+                  <Setter Property="MinWidth" Value="0" />
+                  <Setter Property="Margin" Value="3,0" />
+                  <Setter Property="Height" Value="{DynamicResource KariControlHeight}" />
+                </Style>
+              </UniformGrid.Styles>
+            </UniformGrid>
+          </StackPanel>
 
           <StackPanel>
             <TextBlock Classes="fieldLabel" Text="Phases" />
@@ -120,6 +156,21 @@
         </StackPanel>
       </ControlTemplate>
     </Setter>
+    <Style Selector="^:channels /template/ StackPanel#ChannelRow">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^:channels /template/ TextBox#PART_HexBox">
+      <Setter Property="Grid.ColumnSpan" Value="3" />
+    </Style>
+    <Style Selector="^:channels /template/ controls|ScrubNumberBox#Opacity">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="^:hdr /template/ TextBox#PART_HexBox">
+      <Setter Property="Grid.ColumnSpan" Value="1" />
+    </Style>
+    <Style Selector="^:hdr /template/ controls|ScrubNumberBox#Intensity">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
   </ControlTheme>
 
 </ResourceDictionary>

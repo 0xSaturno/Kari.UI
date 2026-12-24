@@ -3,13 +3,13 @@
 
   <!-- Kari.UI Accent Preset: Amber -->
   <Color x:Key="KariAccentColor">#FBBF24</Color>
-  <Color x:Key="KariAccentSolidColor">#D97706</Color>
-  <Color x:Key="KariAccentSolidHoverColor">#F59E0B</Color>
-  <Color x:Key="KariAccentSolidPressedColor">#B45309</Color>
+  <Color x:Key="KariAccentSolidColor">#A15804</Color>
+  <Color x:Key="KariAccentSolidHoverColor">#A46907</Color>
+  <Color x:Key="KariAccentSolidPressedColor">#904207</Color>
   <Color x:Key="KariAccentTintColor">#2CFBBF24</Color>
   <Color x:Key="KariAccentTintHoverColor">#38FBBF24</Color>
-  <Color x:Key="KariAccentBorderColor">#88FBBF24</Color>
-  <Color x:Key="KariAccentBorderSubtleColor">#66FBBF24</Color>
+  <Color x:Key="KariAccentBorderColor">#B0FBBF24</Color>
+  <Color x:Key="KariAccentBorderSubtleColor">#A8FBBF24</Color>
   <Color x:Key="KariAccentTextColor">#FDE68A</Color>
   <Color x:Key="KariAccentLightColor">#FEF3C7</Color>
   <Color x:Key="KariAccentSelectionColor">#33FBBF24</Color>
@@ -37,26 +37,27 @@
   <SolidColorBrush x:Key="KariAccentRowSelectedHover" Color="{StaticResource KariAccentRowSelectedHoverColor}" />
 
   <LinearGradientBrush x:Key="KariSliderActiveTrackBrush" StartPoint="0%,50%" EndPoint="100%,50%">
-    <GradientStop Offset="0" Color="#D97706" />
+    <GradientStop Offset="0" Color="#A15804" />
     <GradientStop Offset="1" Color="#FBBF24" />
   </LinearGradientBrush>
 
   <LinearGradientBrush x:Key="KariSliderActiveTrackVerticalBrush" StartPoint="50%,100%" EndPoint="50%,0%">
-    <GradientStop Offset="0" Color="#D97706" />
+    <GradientStop Offset="0" Color="#A15804" />
     <GradientStop Offset="1" Color="#FBBF24" />
   </LinearGradientBrush>
 
   <LinearGradientBrush x:Key="KariAccentHeroGradient" StartPoint="50%,0%" EndPoint="50%,100%">
-    <GradientStop Offset="0" Color="#F59E0B" />
-    <GradientStop Offset="1" Color="#D97706" />
+    <GradientStop Offset="0" Color="#A46907" />
+    <GradientStop Offset="1" Color="#A15804" />
   </LinearGradientBrush>
 
   <LinearGradientBrush x:Key="KariAccentHeroHoverGradient" StartPoint="50%,0%" EndPoint="50%,100%">
-    <GradientStop Offset="0" Color="#FBBF24" />
-    <GradientStop Offset="1" Color="#F59E0B" />
+    <GradientStop Offset="0" Color="#A46907" />
+    <GradientStop Offset="1" Color="#A46907" />
   </LinearGradientBrush>
 
-  <BoxShadows x:Key="KariFocusRingShadow">0 0 0 2 #24FBBF24</BoxShadows>
+  <BoxShadows x:Key="KariFocusRingShadow">0 0 0 1 #B0FBBF24</BoxShadows>
+  <BoxShadows x:Key="KariSelectedShadow">inset 0 0 0 1 #B0FBBF24</BoxShadows>
   <BoxShadows x:Key="KariSliderThumbHoverShadow">0 0 0 3 #38FBBF24</BoxShadows>
   <BoxShadows x:Key="KariSliderThumbPressedShadow">0 0 0 4 #4AFBBF24</BoxShadows>
   <BoxShadows x:Key="KariAccentHeroShadow">0 2 10 0 #48D97706</BoxShadows>

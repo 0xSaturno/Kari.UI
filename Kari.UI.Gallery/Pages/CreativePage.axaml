@@ -6,7 +6,10 @@
   <Grid ColumnDefinitions="302,14,*" MaxWidth="820" HorizontalAlignment="Left">
     <StackPanel Spacing="14">
       <kari:KariCard Header="KariColorPicker">
-        <kari:KariColorPicker x:Name="Picker" Color="#D939BBF7" Harmony="Triad" />
+        <StackPanel Spacing="10">
+          <kari:KariColorPicker x:Name="Picker" Color="#D939BBF7" Harmony="Triad" Channels="Unit" IsHdr="{Binding #Hdr.IsChecked}" />
+          <CheckBox x:Name="Hdr" Content="HDR, brighter than white" />
+        </StackPanel>
       </kari:KariCard>
       <kari:KariCard Header="In a flyout">
         <Button Classes="studioBtn" HorizontalAlignment="Left">

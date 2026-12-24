@@ -1,0 +1,435 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:collections="using:Avalonia.Collections"
+                    xmlns:controls="using:Kari.UI.Controls">
+
+  <ControlTheme x:Key="KariColorCellButton" TargetType="Button">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="Button">
+        <Panel Background="{TemplateBinding Background}">
+          <ContentPresenter Content="{TemplateBinding Content}" />
+          <Border x:Name="Ring" Height="14" CornerRadius="3" BorderThickness="2" BorderBrush="{DynamicResource KariTextPrimary}" IsVisible="False" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover /template/ Border#Ring">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type controls:KariColorValue}" TargetType="controls:KariColorValue">
+    <Setter Property="FontFamily" Value="{DynamicResource KariFontMono}" />
+    <Setter Property="Padding" Value="10,0" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <DockPanel Margin="{TemplateBinding Padding}" Background="Transparent">
+          <Button x:Name="PART_Swatch"
+                  Theme="{StaticResource KariColorCellButton}"
+                  Margin="0,0,8,0"
+                  Focusable="False"
+                  AutomationProperties.Name="Pick a color">
+            <Border Width="30" Height="14"
+                    BorderBrush="{DynamicResource KariBorderControl}"
+                    BorderThickness="1"
+                    CornerRadius="3"
+                    ClipToBounds="True"
+                    VerticalAlignment="Center">
+              <Border.Background>
+                <DrawingBrush TileMode="Tile" DestinationRect="0,0,8,8">
+                  <DrawingBrush.Drawing>
+                    <DrawingGroup>
+                      <GeometryDrawing Brush="#FFFFFF" Geometry="M0,0H8V8H0Z" />
+                      <GeometryDrawing Brush="#9A9A9A" Geometry="M0,0H4V8H8V4H0Z" />
+                    </DrawingGroup>
+                  </DrawingBrush.Drawing>
+                </DrawingBrush>
+              </Border.Background>
+              <Grid ColumnDefinitions="*,*">
+                <Border Background="{Binding Color, RelativeSource={RelativeSource AncestorType=controls:KariColorValue}, Converter={x:Static controls:KariColorValue.ToOpaqueBrush}}" />
+                <Border Grid.Column="1" Background="{Binding Color, RelativeSource={RelativeSource AncestorType=controls:KariColorValue}, Converter={x:Static controls:KariColorValue.ToBrush}}" />
+              </Grid>
+            </Border>
+          </Button>
+          <TextBlock Text="{TemplateBinding Text}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+        </DockPanel>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <!-- DataGridTextColumn looks these two up by name -->
+  <ControlTheme x:Key="DataGridCellTextBlockTheme" TargetType="TextBlock">
+    <Setter Property="Margin" Value="10,0" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+  </ControlTheme>
+  <!-- A cell has no room for a message below it: an icon in the cell, the message in its tooltip -->
+  <ControlTheme x:Key="KariCellErrors" TargetType="DataValidationErrors">
+    <Setter Property="Template">
+      <ControlTemplate TargetType="DataValidationErrors">
+        <DockPanel>
+          <ContentControl DockPanel.Dock="Right"
+                          DataContext="{TemplateBinding Owner}"
+                          x:DataType="Control"
+                          Content="{Binding (DataValidationErrors.Errors)}"
+                          ContentTemplate="{TemplateBinding ErrorTemplate}"
+                          IsVisible="{Binding (DataValidationErrors.HasErrors)}" />
+          <ContentPresenter x:Name="PART_ContentPresenter" Content="{TemplateBinding Content}" />
+        </DockPanel>
+      </ControlTemplate>
+    </Setter>
+    <Setter Property="ErrorTemplate">
+      <DataTemplate>
+        <Panel Background="Transparent">
+          <ToolTip.Tip>
+            <ContentControl Content="{Binding}" ContentTemplate="{StaticResource KariErrorMessages}" />
+          </ToolTip.Tip>
+          <PathIcon Width="12" Height="12"
+                    Margin="5,0"
+                    Foreground="{DynamicResource KariSemanticDanger}"
+                    Data="{StaticResource KariIcon.Warning}" />
+        </Panel>
+      </DataTemplate>
+    </Setter>
+  </ControlTheme>
+  <ControlTheme x:Key="DataGridCellTextBoxTheme" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+    <Setter Property="Padding" Value="9,0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="CornerRadius" Value="0" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Style Selector="^ /template/ DataValidationErrors">
+      <Setter Property="Theme" Value="{StaticResource KariCellErrors}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type DataGridCell}" TargetType="DataGridCell">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="MinHeight" Value="{DynamicResource KariCompactHeight}" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="DataGridCell">
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}">
+          <Grid ColumnDefinitions="*,Auto">
+            <ContentPresenter Margin="{TemplateBinding Padding}"
+                              Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                              Foreground="{TemplateBinding Foreground}"
+                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+            <Rectangle x:Name="PART_RightGridLine" Grid.Column="1" Width="1" />
+            <Border x:Name="Ring"
+                    Grid.ColumnSpan="2"
+                    BorderThickness="1"
+                    IsVisible="False"
+                    IsHitTestVisible="False" />
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+
+    <!-- CellStyleClasses="number" on a column, with HeaderTemplate="{StaticResource KariNumberHeader}" -->
+    <Style Selector="^.number">
+      <Setter Property="FontFamily" Value="{DynamicResource KariFontMono}" />
+      <Setter Property="TextBlock.TextAlignment" Value="Right" />
+    </Style>
+    <Style Selector="^.color">
+      <Setter Property="FontFamily" Value="{DynamicResource KariFontMono}" />
+    </Style>
+    <Style Selector="^:focus /template/ Border#Ring">
+      <Setter Property="IsVisible" Value="True" />
+      <Setter Property="BorderBrush" Value="{DynamicResource KariAccent}" />
+    </Style>
+    <Style Selector="^:invalid /template/ Border#Ring">
+      <Setter Property="IsVisible" Value="True" />
+      <Setter Property="BorderBrush" Value="{DynamicResource KariSemanticDanger}" />
+    </Style>
+  </ControlTheme>
+
+  <DataTemplate x:Key="KariNumberHeader" x:DataType="x:String">
+    <TextBlock Text="{Binding}" TextAlignment="Right" TextTrimming="CharacterEllipsis" />
+  </DataTemplate>
+
+  <ControlTheme x:Key="{x:Type DataGridColumnHeader}" TargetType="DataGridColumnHeader">
+    <Setter Property="Background" Value="{DynamicResource KariSurface2}" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextMuted}" />
+    <Setter Property="SeparatorBrush" Value="{DynamicResource KariBorderControl}" />
+    <Setter Property="FontSize" Value="{DynamicResource KariFontSizeLabel}" />
+    <Setter Property="MinHeight" Value="{DynamicResource KariControlHeight}" />
+    <Setter Property="Padding" Value="10,0" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="DataGridColumnHeader">
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}">
+          <Grid ColumnDefinitions="*,Auto">
+            <Grid ColumnDefinitions="*,Auto"
+                  Margin="{TemplateBinding Padding}"
+                  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+              <ContentPresenter x:Name="PART_ContentPresenter"
+                                Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                TextTrimming="CharacterEllipsis" />
+              <PathIcon x:Name="SortIcon"
+                        Grid.Column="1"
+                        Width="8" Height="8"
+                        Margin="5,0,0,0"
+                        Foreground="{DynamicResource KariAccent}"
+                        Data="{StaticResource KariIcon.ChevronDown}"
+                        IsVisible="False" />
+            </Grid>
+            <Rectangle Grid.Column="1"
+                       Width="1"
+                       Margin="0,6"
+                       Fill="{TemplateBinding SeparatorBrush}"
+                       IsVisible="{TemplateBinding AreSeparatorsVisible}" />
+            <Border x:Name="FocusRing"
+                    Grid.ColumnSpan="2"
+                    BorderBrush="{DynamicResource KariAccent}"
+                    BorderThickness="1"
+                    IsVisible="False"
+                    IsHitTestVisible="False" />
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource KariListRowHover}" />
+      <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    </Style>
+    <Style Selector="^:pressed">
+      <Setter Property="Background" Value="{DynamicResource KariAccentTint}" />
+    </Style>
+    <Style Selector="^:sortascending, ^:sortdescending">
+      <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    </Style>
+    <Style Selector="^:sortascending /template/ PathIcon#SortIcon">
+      <Setter Property="IsVisible" Value="True" />
+      <Setter Property="RenderTransform" Value="rotate(180deg)" />
+    </Style>
+    <Style Selector="^:sortdescending /template/ PathIcon#SortIcon">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^:dragIndicator">
+      <Setter Property="Background" Value="{DynamicResource KariButtonBgHover}" />
+      <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    </Style>
+    <Style Selector="^:focus-visible /template/ Border#FocusRing">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type DataGridRowHeader}" TargetType="DataGridRowHeader">
+    <Setter Property="Background" Value="{DynamicResource KariSurface2}" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextMuted}" />
+    <Setter Property="SeparatorBrush" Value="{DynamicResource KariDivider}" />
+    <Setter Property="AreSeparatorsVisible" Value="False" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="DataGridRowHeader">
+        <Border x:Name="PART_Root"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding SeparatorBrush}"
+                BorderThickness="0,0,1,0">
+          <Panel>
+            <ContentPresenter Content="{TemplateBinding Content}"
+                              Foreground="{TemplateBinding Foreground}"
+                              Margin="8,0"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center" />
+            <Rectangle Height="1"
+                       VerticalAlignment="Bottom"
+                       Fill="{TemplateBinding SeparatorBrush}"
+                       IsVisible="{TemplateBinding AreSeparatorsVisible}" />
+          </Panel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type DataGridRow}" TargetType="DataGridRow">
+    <Setter Property="Background" Value="{Binding $parent[DataGrid].RowBackground}" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="DataGridRow">
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}">
+          <DataGridFrozenGrid x:Name="PART_Root"
+                              ColumnDefinitions="Auto,*"
+                              RowDefinitions="*,Auto,Auto">
+            <DataGridRowHeader x:Name="PART_RowHeader"
+                               Grid.RowSpan="3"
+                               DataGridFrozenGrid.IsFrozen="True" />
+            <DataGridCellsPresenter x:Name="PART_CellsPresenter"
+                                    Grid.Column="1"
+                                    DataGridFrozenGrid.IsFrozen="True" />
+            <DataGridDetailsPresenter x:Name="PART_DetailsPresenter"
+                                      Grid.Row="1"
+                                      Grid.Column="1"
+                                      Background="{DynamicResource KariSurface1}" />
+            <Rectangle x:Name="PART_BottomGridLine"
+                       Grid.Row="2"
+                       Grid.Column="1"
+                       Height="1" />
+            <!-- On top of the cells, so it does not shift them away from their headers -->
+            <Border x:Name="SelectionBar"
+                    Grid.RowSpan="3"
+                    Grid.ColumnSpan="2"
+                    Width="3"
+                    HorizontalAlignment="Left"
+                    DataGridFrozenGrid.IsFrozen="True"
+                    IsHitTestVisible="False" />
+          </DataGridFrozenGrid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:nth-child(2n)">
+      <Setter Property="Background" Value="{DynamicResource KariListZebraOdd}" />
+    </Style>
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource KariListRowHover}" />
+    </Style>
+    <Style Selector="^:selected">
+      <Setter Property="Background" Value="{DynamicResource KariAccentRowSelected}" />
+    </Style>
+    <Style Selector="^:selected /template/ Border#SelectionBar">
+      <Setter Property="Background" Value="{DynamicResource KariAccent}" />
+    </Style>
+    <Style Selector="^:selected:pointerover">
+      <Setter Property="Background" Value="{DynamicResource KariAccentRowSelectedHover}" />
+    </Style>
+    <Style Selector="^:invalid">
+      <Setter Property="Background" Value="{DynamicResource KariDangerBgHover}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type DataGridRowGroupHeader}" TargetType="DataGridRowGroupHeader">
+    <Setter Property="Background" Value="{DynamicResource KariSurface2}" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    <Setter Property="MinHeight" Value="{DynamicResource KariControlHeight}" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="DataGridRowGroupHeader" x:DataType="collections:DataGridCollectionViewGroup">
+        <DataGridFrozenGrid x:Name="PART_Root"
+                            Background="{TemplateBinding Background}"
+                            MinHeight="{TemplateBinding MinHeight}"
+                            ColumnDefinitions="Auto,Auto,Auto,*">
+          <DataGridRowHeader x:Name="PART_RowHeader" DataGridFrozenGrid.IsFrozen="True" />
+          <Rectangle x:Name="PART_IndentSpacer" Grid.Column="1" />
+          <ToggleButton x:Name="PART_ExpanderButton"
+                        Grid.Column="2"
+                        Margin="5,0,2,0"
+                        VerticalAlignment="Center"
+                        Theme="{StaticResource KariTreeExpanderToggle}" />
+          <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+            <TextBlock x:Name="PART_PropertyNameElement"
+                       Foreground="{DynamicResource KariTextMuted}"
+                       IsVisible="{TemplateBinding IsPropertyNameVisible}" />
+            <TextBlock Text="{Binding Key}" FontWeight="SemiBold" />
+            <TextBlock x:Name="PART_ItemCountElement"
+                       Foreground="{DynamicResource KariTextMuted}"
+                       IsVisible="{TemplateBinding IsItemCountVisible}" />
+          </StackPanel>
+          <Border x:Name="FocusRing"
+                  Grid.ColumnSpan="4"
+                  BorderBrush="{DynamicResource KariAccent}"
+                  BorderThickness="1"
+                  IsVisible="False"
+                  IsHitTestVisible="False" />
+        </DataGridFrozenGrid>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource KariListRowHover}" />
+    </Style>
+    <Style Selector="^:current:focus /template/ Border#FocusRing">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type DataGrid}" TargetType="DataGrid">
+    <Setter Property="Background" Value="{DynamicResource KariSurface0}" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariBorderSubtle}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariPopupRadius}" />
+    <Setter Property="FontSize" Value="{DynamicResource KariFontSizeControl}" />
+    <Setter Property="RowBackground" Value="Transparent" />
+    <Setter Property="HeadersVisibility" Value="Column" />
+    <Setter Property="GridLinesVisibility" Value="None" />
+    <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource KariBorderSubtle}" />
+    <Setter Property="VerticalGridLinesBrush" Value="{DynamicResource KariBorderSubtle}" />
+    <Setter Property="HorizontalScrollBarVisibility" Value="Auto" />
+    <!-- Not Auto: the grid hides the bar for a moment while it sorts, and the star columns then end up too wide -->
+    <Setter Property="VerticalScrollBarVisibility" Value="Visible" />
+    <Setter Property="MinColumnWidth" Value="40" />
+    <Setter Property="SelectionMode" Value="Extended" />
+    <Setter Property="FocusAdorner" Value="{x:Null}" />
+    <Setter Property="DropLocationIndicatorTemplate">
+      <Template>
+        <Rectangle Width="2" Fill="{DynamicResource KariAccent}" />
+      </Template>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate TargetType="DataGrid">
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                ClipToBounds="True">
+          <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,*,Auto">
+            <DataGridColumnHeader x:Name="PART_TopLeftCornerHeader" />
+            <DataGridColumnHeadersPresenter x:Name="PART_ColumnHeadersPresenter" Grid.Column="1" />
+            <DataGridColumnHeader x:Name="PART_TopRightCornerHeader" Grid.Column="2" AreSeparatorsVisible="False" IsHitTestVisible="False" />
+            <Rectangle x:Name="PART_ColumnHeadersAndRowsSeparator"
+                       Grid.ColumnSpan="3"
+                       Height="1"
+                       VerticalAlignment="Bottom"
+                       Fill="{DynamicResource KariBorderSubtle}" />
+
+            <DataGridRowsPresenter x:Name="PART_RowsPresenter"
+                                   Grid.Row="1"
+                                   Grid.ColumnSpan="2"
+                                   ScrollViewer.IsScrollInertiaEnabled="{TemplateBinding IsScrollInertiaEnabled}">
+              <DataGridRowsPresenter.GestureRecognizers>
+                <ScrollGestureRecognizer CanHorizontallyScroll="True"
+                                         CanVerticallyScroll="True"
+                                         IsScrollInertiaEnabled="{Binding (ScrollViewer.IsScrollInertiaEnabled), ElementName=PART_RowsPresenter}" />
+              </DataGridRowsPresenter.GestureRecognizers>
+            </DataGridRowsPresenter>
+            <ScrollBar x:Name="PART_VerticalScrollbar"
+                       Grid.Row="1"
+                       Grid.Column="2"
+                       AllowAutoHide="False"
+                       Orientation="Vertical" />
+
+            <Grid Grid.Row="2" Grid.ColumnSpan="2" ColumnDefinitions="Auto,*">
+              <Rectangle x:Name="PART_FrozenColumnScrollBarSpacer" />
+              <ScrollBar x:Name="PART_HorizontalScrollbar"
+                         Grid.Column="1"
+                         AllowAutoHide="False"
+                         Orientation="Horizontal" />
+            </Grid>
+            <Rectangle x:Name="PART_BottomRightCorner" Grid.Row="2" Grid.Column="2" />
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:empty-columns /template/ DataGridColumnHeader">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource KariDisabledOpacity}" />
+    </Style>
+  </ControlTheme>
+
+</ResourceDictionary>

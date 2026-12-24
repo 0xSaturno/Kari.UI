@@ -9,7 +9,12 @@
     <Setter Property="Template">
       <ControlTemplate TargetType="GridSplitter">
         <Border x:Name="SplitterRoot"
-                Background="{TemplateBinding Background}" />
+                Background="{TemplateBinding Background}">
+          <!-- A short grip in the middle, along the splitter in either direction -->
+          <Border Margin="1" MaxWidth="28" MaxHeight="28"
+                  CornerRadius="1"
+                  Background="{DynamicResource KariBorderControl}" />
+        </Border>
       </ControlTemplate>
     </Setter>
 

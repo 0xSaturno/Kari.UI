@@ -12,12 +12,17 @@ public partial class MainWindow : KariWindow
     public MainWindow()
     {
         InitializeComponent();
+        Tones.ItemsSource = Enum.GetValues<KariTone>();
+        Tones.SelectedItem = KariTheme.TryGetCurrent()!.Tone;
+        Tones.SelectionChanged += (_, _) => KariTheme.TryGetCurrent()!.Tone = (KariTone)Tones.SelectedItem!;
         Palette.Commands =
         [
             .. Nav.Items.Cast<ListBoxItem>().Select(page => new KariCommand($"Go to {page.Content}", () => Nav.SelectedItem = page)
                 { Icon = GetIcon("Grid"), CanRun = () => Nav.SelectedItem != page }),
             .. KariAccentCatalog.Presets.Select(preset => new KariCommand($"{preset.Name} accent", () => KariTheme.TryGetCurrent()!.Accent = preset.Accent)
                 { Icon = GetIcon("Palette") }),
+            .. Enum.GetValues<KariTone>().Select(tone => new KariCommand($"{tone} base colors", () => Tones.SelectedItem = tone)
+                { Icon = GetIcon("Palette"), CanRun = () => !tone.Equals(Tones.SelectedItem) }),
             new KariCommand("Show a toast", () => App.Toasts.Show("TOAST", "From the command palette")) { Icon = GetIcon("Info") },
             new KariCommand("Close the gallery", Close) { Icon = GetIcon("Close"), Shortcut = "Alt+F4" }
         ];

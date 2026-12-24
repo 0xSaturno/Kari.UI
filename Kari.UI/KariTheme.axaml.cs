@@ -12,18 +12,21 @@ namespace Kari.UI;
 /// <summary>
 /// Single-line Kari.UI design system theme for Avalonia.
 /// Include via <c>&lt;kari:KariTheme Accent="Sky" /&gt;</c> inside <c>Application.Styles</c>.
-/// Supports built-in presets (<see cref="Accent"/>) and arbitrary custom colors (<see cref="CustomAccentColor"/>).
+/// Supports built-in presets (<see cref="Accent"/>) and arbitrary custom colors (<see cref="CustomAccentColor"/>),
+/// on a blue-tinted, black or gray base (<see cref="Tone"/>).
 /// </summary>
 public class KariTheme : Styles
 {
     private KariAccent _accent = KariAccent.Sky;
     private Color? _customAccentColor;
     private IResourceProvider? _accentDictionary;
+    private KariTone _tone;
+    private ResourceDictionary? _toneDictionary;
 
     public KariTheme(IServiceProvider? sp = null)
     {
         AvaloniaXamlLoader.Load(sp, this);
-        ApplyAccentPreset(_accent);
+        ApplyAccent();
     }
 
     /// <summary>
@@ -40,7 +43,7 @@ public class KariTheme : Styles
                 return;
             _accent = value;
             _customAccentColor = null;
-            ApplyAccentPreset(value);
+            ApplyAccent();
         }
     }
 
@@ -57,11 +60,71 @@ public class KariTheme : Styles
             if (_customAccentColor == value && _accentDictionary != null)
                 return;
             _customAccentColor = value;
-            if (value is { } color)
-                ApplyCustomAccentDictionary(color);
-            else
-                ApplyAccentPreset(_accent);
+            ApplyAccent();
         }
+    }
+
+    /// <summary>The base colors: <see cref="KariTone.Blue"/> by default. Can be changed while the app runs.</summary>
+    public KariTone Tone
+    {
+        get => _tone;
+        set
+        {
+            if (_tone == value) return;
+            _tone = value;
+            if (_toneDictionary != null)
+                Resources.MergedDictionaries.Remove(_toneDictionary);
+            _toneDictionary = null;
+            ApplyAccent();
+            if (value == KariTone.Blue) return;
+
+            var tokens = (ResourceDictionary)AvaloniaXamlLoader.Load(new Uri("avares://Kari.UI/Tokens/KariColors.axaml"));
+            _toneDictionary = new ResourceDictionary();
+            foreach (var (key, token) in tokens.Keys.Select(key => ((string)key, tokens[key])).ToArray())
+            {
+                if (token is not Color color) continue;
+                color = IsBaseGray(color) ? InTone(color) : Lifted(color);
+                _toneDictionary[key] = color;
+                _toneDictionary[key[..^"Color".Length]] = new SolidColorBrush(color);
+            }
+            Resources.MergedDictionaries.Add(_toneDictionary);
+        }
+    }
+
+    /// <summary>
+    /// A color of the blue-tinted base in the current <see cref="Tone"/>, for what an app draws itself. Colors that are not a
+    /// blue-tinted gray come back unchanged. Can be called from the render thread.
+    /// </summary>
+    public Color InTone(Color color)
+    {
+        if (_tone == KariTone.Blue || !IsBaseGray(color))
+            return color;
+        if (_tone == KariTone.Gray)
+        {
+            double linear = Lift(Luminance(color));
+            byte level = (byte)Math.Round(255 * KariLinearColor.ToSrgb(linear));
+            return Color.FromArgb(color.A, level, level, level);
+        }
+        double light = 0.2126 * color.R + 0.7152 * color.G + 0.0722 * color.B;
+        if (light < 60) light = Math.Max(0, (light - 14) * 60 / 46); // the canvas (14) becomes black, from 60 on it stays as light as it was
+        byte gray = (byte)Math.Round(light);
+        return Color.FromArgb(color.A, gray, gray, gray);
+    }
+
+    private static bool IsBaseGray(Color color) => color.R <= color.G && color.G <= color.B && color.B - color.R <= 64;
+
+    /// <summary>
+    /// The luminance in <see cref="KariTone.Gray"/>. (luminance + 0.05) times one factor leaves every contrast ratio as it is in blue;
+    /// the factor makes the canvas #282828. Light colors have less room, so from 0.4 on the steps shrink up to white.
+    /// </summary>
+    private static double Lift(double luminance) => luminance <= 0.4 ? 1.31 * (luminance + 0.05) - 0.05 : 0.5395 + (luminance - 0.4) * 0.7675;
+
+    /// <summary>An accent or status color, as much lighter as the surfaces are in the current tone.</summary>
+    private Color Lifted(Color color)
+    {
+        if (_tone != KariTone.Gray) return color;
+        var lifted = WithContrast(color, Colors.Black, (Lift(Luminance(color)) + 0.05) / 0.05);
+        return Color.FromArgb(color.A, lifted.R, lifted.G, lifted.B);
     }
 
     /// <summary>
@@ -98,23 +161,31 @@ public class KariTheme : Styles
         Accent = KariAccent.Sky;
     }
 
-    private void ApplyAccentPreset(KariAccent accent)
+    private void ApplyAccent()
     {
-        var uri = new Uri($"avares://Kari.UI/Tokens/Accents/{accent}.axaml");
-        var include = new ResourceInclude(uri) { Source = uri };
-        ReplaceAccentDictionary(include);
+        var uri = new Uri($"avares://Kari.UI/Tokens/Accents/{_accent}.axaml");
+        if (_customAccentColor is { } custom)
+            ApplyAccentDictionary(custom, null);
+        else if (_tone == KariTone.Gray)
+            ApplyAccentDictionary(EffectiveAccentColor, (ResourceDictionary)AvaloniaXamlLoader.Load(uri));
+        else
+            ReplaceAccentDictionary(new ResourceInclude(uri) { Source = uri });
     }
 
-    private void ApplyCustomAccentDictionary(Color accent)
+    /// <summary>Derives every accent token from one color, except for what a preset already chose: its buttons and its text.</summary>
+    private void ApplyAccentDictionary(Color accent, ResourceDictionary? preset)
     {
+        Color Chosen(string key, Color derived) => preset?[key] is Color color ? color : derived;
         var full = Color.FromArgb(255, accent.R, accent.G, accent.B);
         var (h, s, l) = RgbToHsl(full);
 
-        // Derive balanced dark-theme shades from any user color
-        var solid = HslToRgb(h, Math.Min(1.0, s * 1.05), Math.Clamp(l - 0.17, 0.24, 0.46));
-        var solidHover = HslToRgb(h, Math.Min(1.0, s * 1.04), Math.Clamp(l - 0.08, 0.32, 0.56));
-        var solidPressed = HslToRgb(h, Math.Min(1.0, s * 1.05), Math.Clamp(l - 0.24, 0.18, 0.38));
-        var textTint = HslToRgb(h, Math.Clamp(s * 0.95, 0.35, 1.0), Math.Clamp(Math.Max(l + 0.16, 0.76), 0.72, 0.88));
+        // Derive balanced dark-theme shades from any user color. The ratios are WCAG 2.1 AA (4.5 for text) with some room:
+        // the accent on the lightest surface, and white text on the filled buttons.
+        full = Lifted(WithContrast(full, Color.Parse("#232E45"), 4.55));
+        var solid = Chosen("KariAccentSolidColor", WithContrast(HslToRgb(h, Math.Min(1.0, s * 1.05), Math.Clamp(l - 0.17, 0.24, 0.46)), Colors.White, 5.3));
+        var solidHover = Chosen("KariAccentSolidHoverColor", WithContrast(HslToRgb(h, Math.Min(1.0, s * 1.04), Math.Clamp(l - 0.08, 0.32, 0.56)), Colors.White, 4.55));
+        var solidPressed = Chosen("KariAccentSolidPressedColor", WithContrast(HslToRgb(h, Math.Min(1.0, s * 1.05), Math.Clamp(l - 0.24, 0.18, 0.38)), Colors.White, 7));
+        var textTint = Lifted(Chosen("KariAccentTextColor", WithContrast(HslToRgb(h, Math.Clamp(s * 0.95, 0.35, 1.0), Math.Clamp(Math.Max(l + 0.16, 0.76), 0.72, 0.88)), Color.Parse("#232E45"), 5.9)));
         var lightTint = HslToRgb(h, Math.Clamp(s * 0.9, 0.3, 1.0), 0.92);
 
         static Color WithAlpha(Color c, byte a) => Color.FromArgb(a, c.R, c.G, c.B);
@@ -127,8 +198,8 @@ public class KariTheme : Styles
             ["KariAccentSolidPressedColor"] = solidPressed,
             ["KariAccentTintColor"] = WithAlpha(full, 0x2C),
             ["KariAccentTintHoverColor"] = WithAlpha(full, 0x38),
-            ["KariAccentBorderColor"] = WithAlpha(full, 0x88),
-            ["KariAccentBorderSubtleColor"] = WithAlpha(full, 0x66),
+            ["KariAccentBorderColor"] = WithAlpha(full, 0xB0),
+            ["KariAccentBorderSubtleColor"] = WithAlpha(full, 0xAC),
             ["KariAccentTextColor"] = textTint,
             ["KariAccentLightColor"] = lightTint,
             ["KariAccentSelectionColor"] = WithAlpha(full, 0x33),
@@ -144,8 +215,8 @@ public class KariTheme : Styles
             ["KariAccentSolidPressed"] = new SolidColorBrush(solidPressed),
             ["KariAccentTint"] = new SolidColorBrush(WithAlpha(full, 0x2C)),
             ["KariAccentTintHover"] = new SolidColorBrush(WithAlpha(full, 0x38)),
-            ["KariAccentBorder"] = new SolidColorBrush(WithAlpha(full, 0x88)),
-            ["KariAccentBorderSubtle"] = new SolidColorBrush(WithAlpha(full, 0x66)),
+            ["KariAccentBorder"] = new SolidColorBrush(WithAlpha(full, 0xB0)),
+            ["KariAccentBorderSubtle"] = new SolidColorBrush(WithAlpha(full, 0xAC)),
             ["KariAccentText"] = new SolidColorBrush(textTint),
             ["KariAccentLight"] = new SolidColorBrush(lightTint),
             ["KariAccentSelection"] = new SolidColorBrush(WithAlpha(full, 0x33)),
@@ -191,12 +262,13 @@ public class KariTheme : Styles
                 EndPoint = new RelativePoint(0.5, 1, RelativeUnit.Relative),
                 GradientStops =
                 {
-                    new GradientStop(full, 0),
+                    new GradientStop(solidHover, 0),
                     new GradientStop(solidHover, 1)
                 }
             },
 
-            ["KariFocusRingShadow"] = new BoxShadows(new BoxShadow { Blur = 0, Spread = 2, Color = WithAlpha(full, 0x24) }),
+            ["KariFocusRingShadow"] = new BoxShadows(new BoxShadow { Blur = 0, Spread = 1, Color = WithAlpha(full, 0xB0) }),
+            ["KariSelectedShadow"] = new BoxShadows(new BoxShadow { Blur = 0, Spread = 1, IsInset = true, Color = WithAlpha(full, 0xB0) }),
             ["KariSliderThumbHoverShadow"] = new BoxShadows(new BoxShadow { Blur = 0, Spread = 3, Color = WithAlpha(full, 0x38) }),
             ["KariSliderThumbPressedShadow"] = new BoxShadows(new BoxShadow { Blur = 0, Spread = 4, Color = WithAlpha(full, 0x4A) }),
             ["KariAccentHeroShadow"] = new BoxShadows(new BoxShadow { OffsetY = 2, Blur = 10, Spread = 0, Color = WithAlpha(solid, 0x48) }),
@@ -204,6 +276,29 @@ public class KariTheme : Styles
         };
 
         ReplaceAccentDictionary(dict);
+    }
+
+    /// <summary>The contrast ratio of WCAG 2.1 between two opaque colors, from 1 to 21.</summary>
+    public static double ContrastRatio(Color a, Color b)
+    {
+        double la = Luminance(a), lb = Luminance(b);
+        return (Math.Max(la, lb) + 0.05) / (Math.Min(la, lb) + 0.05);
+    }
+
+    private static double Luminance(Color c)
+    {
+        static double Linear(byte channel) => KariLinearColor.ToLinear(channel / 255.0);
+        return 0.2126 * Linear(c.R) + 0.7152 * Linear(c.G) + 0.0722 * Linear(c.B);
+    }
+
+    /// <summary>The color, lighter on a dark background or darker on a light one until it has the contrast ratio.</summary>
+    private static Color WithContrast(Color color, Color background, double ratio)
+    {
+        var (h, s, l) = RgbToHsl(color);
+        double step = ContrastRatio(background, Colors.White) > ContrastRatio(background, Colors.Black) ? 0.005 : -0.005;
+        while (ContrastRatio(color, background) < ratio && l + step is > 0 and < 1)
+            color = HslToRgb(h, s, l += step);
+        return color;
     }
 
     private void ReplaceAccentDictionary(IResourceProvider provider)

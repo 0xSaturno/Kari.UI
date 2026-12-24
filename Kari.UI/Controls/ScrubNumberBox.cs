@@ -301,11 +301,8 @@ public class ScrubNumberBox : TemplatedControl
         }
     }
 
-    private void FocusAfterEdit()
-    {
-        if (_tabbedTo)
-            Focus(NavigationMethod.Tab);
-    }
+    // The text box disappears with the focus: take it, or keys like Esc no longer reach the flyout or window around
+    private void FocusAfterEdit() => Focus(_tabbedTo ? NavigationMethod.Tab : NavigationMethod.Pointer);
 
     private void OnEditBoxLostFocus(object? sender, RoutedEventArgs e)
     {
@@ -334,7 +331,8 @@ public class ScrubNumberBox : TemplatedControl
 
         if (_editBox != null)
         {
-            if (double.TryParse(_editBox.Text?.Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out double parsed))
+            if (_editBox.Text != Value.ToString(FormatString, CultureInfo.InvariantCulture) && // left alone, the value keeps the digits it does not show
+                double.TryParse(_editBox.Text?.Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out double parsed))
                 SetCurrentValue(ValueProperty, Math.Clamp(parsed, Minimum, Maximum));
             _editBox.IsVisible = false;
         }

@@ -46,53 +46,55 @@
     <Setter Property="VerticalContentAlignment" Value="Center" />
     <Setter Property="Template">
       <ControlTemplate TargetType="TextBox">
-        <Border x:Name="TextBoxRoot"
-                Background="{TemplateBinding Background}"
-                BorderBrush="{TemplateBinding BorderBrush}"
-                BorderThickness="{TemplateBinding BorderThickness}"
-                CornerRadius="{TemplateBinding CornerRadius}">
-          <Grid ColumnDefinitions="Auto,*,Auto">
-            <ContentPresenter Grid.Column="0"
-                              Content="{TemplateBinding InnerLeftContent}"
-                              VerticalAlignment="Center" />
-            <ScrollViewer x:Name="PART_ScrollViewer"
-                          Grid.Column="1"
-                          HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}"
-                          VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}"
-                          AllowAutoHide="True">
-              <Panel Margin="{TemplateBinding Padding}" VerticalAlignment="Center">
-                <TextBlock x:Name="PART_Watermark"
-                           Text="{TemplateBinding Watermark}"
-                           Foreground="{DynamicResource KariTextPlaceholder}"
-                           TextTrimming="CharacterEllipsis"
-                           TextAlignment="{TemplateBinding TextAlignment}"
-                           HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                           VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                           IsHitTestVisible="False"
-                           IsVisible="{TemplateBinding Text, Converter={x:Static StringConverters.IsNullOrEmpty}}" />
-                <TextPresenter x:Name="PART_TextPresenter"
-                               Text="{TemplateBinding Text, Mode=TwoWay}"
-                               CaretIndex="{TemplateBinding CaretIndex}"
-                               SelectionStart="{TemplateBinding SelectionStart}"
-                               SelectionEnd="{TemplateBinding SelectionEnd}"
-                               TextAlignment="{TemplateBinding TextAlignment}"
-                               TextWrapping="{TemplateBinding TextWrapping}"
-                               LineHeight="{TemplateBinding LineHeight}"
-                               LetterSpacing="{TemplateBinding LetterSpacing}"
-                               PasswordChar="{TemplateBinding PasswordChar}"
-                               RevealPassword="{TemplateBinding RevealPassword}"
-                               SelectionBrush="{TemplateBinding SelectionBrush}"
-                               SelectionForegroundBrush="{TemplateBinding SelectionForegroundBrush}"
-                               CaretBrush="{TemplateBinding CaretBrush}"
-                               HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                               VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
-              </Panel>
-            </ScrollViewer>
-            <ContentPresenter Grid.Column="2"
-                              Content="{TemplateBinding InnerRightContent}"
-                              VerticalAlignment="Center" />
-          </Grid>
-        </Border>
+        <DataValidationErrors>
+          <Border x:Name="TextBoxRoot"
+                  Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{TemplateBinding CornerRadius}">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+              <ContentPresenter Grid.Column="0"
+                                Content="{TemplateBinding InnerLeftContent}"
+                                VerticalAlignment="Center" />
+              <ScrollViewer x:Name="PART_ScrollViewer"
+                            Grid.Column="1"
+                            HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}"
+                            VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}"
+                            AllowAutoHide="True">
+                <Panel Margin="{TemplateBinding Padding}" VerticalAlignment="Center">
+                  <TextBlock x:Name="PART_Watermark"
+                             Text="{TemplateBinding Watermark}"
+                             Foreground="{DynamicResource KariTextPlaceholder}"
+                             TextTrimming="CharacterEllipsis"
+                             TextAlignment="{TemplateBinding TextAlignment}"
+                             HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                             VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                             IsHitTestVisible="False"
+                             IsVisible="{TemplateBinding Text, Converter={x:Static StringConverters.IsNullOrEmpty}}" />
+                  <TextPresenter x:Name="PART_TextPresenter"
+                                 Text="{TemplateBinding Text, Mode=TwoWay}"
+                                 CaretIndex="{TemplateBinding CaretIndex}"
+                                 SelectionStart="{TemplateBinding SelectionStart}"
+                                 SelectionEnd="{TemplateBinding SelectionEnd}"
+                                 TextAlignment="{TemplateBinding TextAlignment}"
+                                 TextWrapping="{TemplateBinding TextWrapping}"
+                                 LineHeight="{TemplateBinding LineHeight}"
+                                 LetterSpacing="{TemplateBinding LetterSpacing}"
+                                 PasswordChar="{TemplateBinding PasswordChar}"
+                                 RevealPassword="{TemplateBinding RevealPassword}"
+                                 SelectionBrush="{TemplateBinding SelectionBrush}"
+                                 SelectionForegroundBrush="{TemplateBinding SelectionForegroundBrush}"
+                                 CaretBrush="{TemplateBinding CaretBrush}"
+                                 HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                 VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                </Panel>
+              </ScrollViewer>
+              <ContentPresenter Grid.Column="2"
+                                Content="{TemplateBinding InnerRightContent}"
+                                VerticalAlignment="Center" />
+            </Grid>
+          </Border>
+        </DataValidationErrors>
       </ControlTemplate>
     </Setter>
 
@@ -105,6 +107,9 @@
       <Setter Property="BorderBrush" Value="{DynamicResource KariAccent}" />
       <Setter Property="BoxShadow" Value="{DynamicResource KariFocusRingShadow}" />
     </Style>
+    <Style Selector="^:error /template/ Border#TextBoxRoot">
+      <Setter Property="BorderBrush" Value="{DynamicResource KariSemanticDanger}" />
+    </Style>
     <Style Selector="^:disabled">
       <Setter Property="Opacity" Value="{DynamicResource KariDisabledOpacity}" />
     </Style>
@@ -114,54 +119,56 @@
       <Setter Property="Padding" Value="6,4,4,4" />
       <Setter Property="Template">
         <ControlTemplate TargetType="TextBox">
-          <Border x:Name="TextBoxRoot"
-                  Background="{TemplateBinding Background}"
-                  BorderBrush="{TemplateBinding BorderBrush}"
-                  BorderThickness="{TemplateBinding BorderThickness}"
-                  CornerRadius="{TemplateBinding CornerRadius}">
-            <Grid ColumnDefinitions="Auto,*,Auto">
-              <PathIcon x:Name="SearchGlyph"
-                        Grid.Column="0"
-                        Width="12" Height="12"
-                        Margin="8,0,0,0"
-                        VerticalAlignment="Center"
-                        Foreground="{DynamicResource KariTextPlaceholder}"
-                        IsHitTestVisible="False"
-                        Data="{StaticResource KariIcon.Search}" />
-              <ScrollViewer x:Name="PART_ScrollViewer"
-                            Grid.Column="1"
-                            HorizontalScrollBarVisibility="Hidden"
-                            VerticalScrollBarVisibility="Hidden"
-                            AllowAutoHide="True">
-                <Panel Margin="{TemplateBinding Padding}" VerticalAlignment="Center">
-                  <TextBlock x:Name="PART_Watermark"
-                             Text="{TemplateBinding Watermark}"
-                             Foreground="{DynamicResource KariTextPlaceholder}"
-                             TextTrimming="CharacterEllipsis"
-                             VerticalAlignment="Center"
-                             IsHitTestVisible="False"
-                             IsVisible="{TemplateBinding Text, Converter={x:Static StringConverters.IsNullOrEmpty}}" />
-                  <TextPresenter x:Name="PART_TextPresenter"
-                                 Text="{TemplateBinding Text, Mode=TwoWay}"
-                                 CaretIndex="{TemplateBinding CaretIndex}"
-                                 SelectionStart="{TemplateBinding SelectionStart}"
-                                 SelectionEnd="{TemplateBinding SelectionEnd}"
-                                 TextAlignment="{TemplateBinding TextAlignment}"
-                                 TextWrapping="NoWrap"
-                                 SelectionBrush="{TemplateBinding SelectionBrush}"
-                                 SelectionForegroundBrush="{TemplateBinding SelectionForegroundBrush}"
-                                 CaretBrush="{TemplateBinding CaretBrush}"
-                                 HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                 VerticalAlignment="Center" />
-                </Panel>
-              </ScrollViewer>
-              <Button Grid.Column="2"
-                      Theme="{StaticResource KariSearchClearButton}"
-                      Command="{Binding $parent[TextBox].Clear}"
-                      IsVisible="{TemplateBinding Text, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
-                      ToolTip.Tip="Clear filter" AutomationProperties.Name="Clear filter" />
-            </Grid>
-          </Border>
+          <DataValidationErrors>
+            <Border x:Name="TextBoxRoot"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}">
+              <Grid ColumnDefinitions="Auto,*,Auto">
+                <PathIcon x:Name="SearchGlyph"
+                          Grid.Column="0"
+                          Width="12" Height="12"
+                          Margin="8,0,0,0"
+                          VerticalAlignment="Center"
+                          Foreground="{DynamicResource KariTextPlaceholder}"
+                          IsHitTestVisible="False"
+                          Data="{StaticResource KariIcon.Search}" />
+                <ScrollViewer x:Name="PART_ScrollViewer"
+                              Grid.Column="1"
+                              HorizontalScrollBarVisibility="Hidden"
+                              VerticalScrollBarVisibility="Hidden"
+                              AllowAutoHide="True">
+                  <Panel Margin="{TemplateBinding Padding}" VerticalAlignment="Center">
+                    <TextBlock x:Name="PART_Watermark"
+                               Text="{TemplateBinding Watermark}"
+                               Foreground="{DynamicResource KariTextPlaceholder}"
+                               TextTrimming="CharacterEllipsis"
+                               VerticalAlignment="Center"
+                               IsHitTestVisible="False"
+                               IsVisible="{TemplateBinding Text, Converter={x:Static StringConverters.IsNullOrEmpty}}" />
+                    <TextPresenter x:Name="PART_TextPresenter"
+                                   Text="{TemplateBinding Text, Mode=TwoWay}"
+                                   CaretIndex="{TemplateBinding CaretIndex}"
+                                   SelectionStart="{TemplateBinding SelectionStart}"
+                                   SelectionEnd="{TemplateBinding SelectionEnd}"
+                                   TextAlignment="{TemplateBinding TextAlignment}"
+                                   TextWrapping="NoWrap"
+                                   SelectionBrush="{TemplateBinding SelectionBrush}"
+                                   SelectionForegroundBrush="{TemplateBinding SelectionForegroundBrush}"
+                                   CaretBrush="{TemplateBinding CaretBrush}"
+                                   HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                   VerticalAlignment="Center" />
+                  </Panel>
+                </ScrollViewer>
+                <Button Grid.Column="2"
+                        Theme="{StaticResource KariSearchClearButton}"
+                        Command="{Binding $parent[TextBox].Clear}"
+                        IsVisible="{TemplateBinding Text, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                        ToolTip.Tip="Clear filter" AutomationProperties.Name="Clear filter" />
+              </Grid>
+            </Border>
+          </DataValidationErrors>
         </ControlTemplate>
       </Setter>
     </Style>

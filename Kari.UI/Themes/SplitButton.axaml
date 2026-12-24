@@ -95,6 +95,11 @@
                   VerticalAlignment="Stretch">
             <PathIcon Width="10" Height="10" Data="{StaticResource KariIcon.ChevronDown}" />
           </Button>
+          <Border x:Name="Ring"
+                  Grid.ColumnSpan="2"
+                  ZIndex="2"
+                  CornerRadius="{TemplateBinding CornerRadius}"
+                  IsHitTestVisible="False" />
         </Grid>
       </ControlTemplate>
     </Setter>
@@ -110,6 +115,12 @@
       <Setter Property="Background" Value="{DynamicResource KariAccentTint}" />
       <Setter Property="BorderBrush" Value="{DynamicResource KariAccentBorder}" />
       <Setter Property="Foreground" Value="{DynamicResource KariAccentText}" />
+    </Style>
+    <Style Selector="^:checked /template/ Border#Ring">
+      <Setter Property="BoxShadow" Value="{DynamicResource KariSelectedShadow}" />
+    </Style>
+    <Style Selector="^:focus-visible /template/ Border#Ring">
+      <Setter Property="BoxShadow" Value="{DynamicResource KariFocusRingShadow}" />
     </Style>
     <Style Selector="^:checked:focus-visible /template/ Button">
       <Setter Property="BorderBrush" Value="{DynamicResource KariAccentLight}" />
@@ -146,6 +157,7 @@
     </Style>
     <Style Selector="^:focus-visible /template/ ContentPresenter#PART_ContentPresenter">
       <Setter Property="BorderBrush" Value="{DynamicResource KariAccent}" />
+      <Setter Property="BoxShadow" Value="{DynamicResource KariFocusRingShadow}" />
     </Style>
   </ControlTheme>
 

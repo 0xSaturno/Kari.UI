@@ -37,7 +37,6 @@ public class KariColorWheel : Control
 
     private static readonly Color Dark = Color.Parse("#0B0E15");
     private static readonly IBrush DarkBrush = new SolidColorBrush(Dark);
-    private static readonly IBrush TrackBrush = new SolidColorBrush(Color.Parse("#30394F"));
     private static readonly IBrush HueBrush = Conic(0, 7, i => (i / 6.0, HsvColor.ToRgb(i % 6 * 60, 1, 1)));
 
     public static readonly StyledProperty<HsvColor> HsvProperty =
@@ -315,7 +314,7 @@ public class KariColorWheel : Control
         // Opacity: the orbit is filled up to its moon and a thin line for the rest
         const double end = OpacitySpan / 360;
         double filled = _shown.A * end;
-        var track = ((ISolidColorBrush)TrackBrush).Color;
+        var track = this.TryFindResource("KariBorderControlColor", out var found) && found is Color line ? line : Color.Parse("#30394F");
         context.DrawEllipse(null, new Pen(Conic(OpacityStart + 90, 5, i => i switch
         {
             0 => (0, Colors.Transparent), 1 => (filled, Colors.Transparent), 2 => (filled, track), 3 => (end, track), _ => (end, Colors.Transparent)

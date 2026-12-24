@@ -15,15 +15,18 @@
               BorderThickness="0,0,1,0"
               Padding="8">
         <DockPanel>
-          <!-- In a flyout so the accent can be changed while looking at any page -->
+          <!-- In a flyout so the colors can be changed while looking at any page -->
           <Button DockPanel.Dock="Bottom" Classes="studioBtn" HorizontalAlignment="Stretch">
             <StackPanel Orientation="Horizontal" Spacing="7">
               <PathIcon Classes="sm" Data="{StaticResource KariIcon.Palette}" Foreground="{DynamicResource KariAccent}" />
-              <TextBlock Text="Accent" />
+              <TextBlock Text="Theme" />
             </StackPanel>
             <Button.Flyout>
               <Flyout Placement="RightEdgeAlignedBottom" FlyoutPresenterClasses="studioFlyout">
-                <kari:KariAccentPicker Width="470" />
+                <StackPanel Spacing="10">
+                  <ListBox x:Name="Tones" Classes="chips" AutomationProperties.Name="Base colors" />
+                  <kari:KariAccentPicker Width="470" />
+                </StackPanel>
               </Flyout>
             </Button.Flyout>
           </Button>

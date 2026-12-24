@@ -81,6 +81,11 @@
     <Setter Property="controls:ZebraList.Enabled" Value="True" />
   </Style>
 
+  <!-- A grid disables the check boxes of every cell but the current one -->
+  <Style Selector="DataGridCell CheckBox:disabled">
+    <Setter Property="Opacity" Value="1" />
+  </Style>
+
   <!-- Subtle / Ghost Button -->
   <Style Selector="Button.subtle">
     <Setter Property="Background" Value="Transparent" />
@@ -202,6 +207,7 @@
     <Setter Property="Foreground" Value="{DynamicResource KariAccentText}" />
   </Style>
   <Style Selector="ToggleButton.iconTool:checked /template/ ContentPresenter#PART_ContentPresenter, Button.iconTool.active /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="BoxShadow" Value="none" />
     <Setter Property="Background" Value="{DynamicResource KariAccentTint}" />
     <Setter Property="BorderBrush" Value="{DynamicResource KariAccentBorder}" />
     <Setter Property="Foreground" Value="{DynamicResource KariAccentText}" />
@@ -222,6 +228,7 @@
     <Setter Property="BorderBrush" Value="Transparent" />
   </Style>
   <Style Selector="ToggleButton.overlayChip:checked /template/ ContentPresenter#PART_ContentPresenter, Button.overlayChip.active /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="BoxShadow" Value="none" />
     <Setter Property="Background" Value="{DynamicResource KariAccentTint}" />
     <Setter Property="BorderBrush" Value="{DynamicResource KariAccentBorder}" />
     <Setter Property="Foreground" Value="{DynamicResource KariAccentText}" />
@@ -283,7 +290,7 @@
     <Setter Property="Padding" Value="9,0" />
     <Setter Property="CornerRadius" Value="{DynamicResource KariControlRadius}" />
     <Setter Property="Background" Value="{DynamicResource KariSurface2}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource KariBorderSubtle}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariButtonBorder}" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="Foreground" Value="{DynamicResource KariTextSecondary}" />
   </Style>
@@ -294,6 +301,7 @@
   </Style>
   <Style Selector="Button.kariAccentSwatch.active /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="Background" Value="{DynamicResource KariAccentTint}" />
+    <Setter Property="BoxShadow" Value="{DynamicResource KariSelectedShadow}" />
     <Setter Property="BorderBrush" Value="{DynamicResource KariAccent}" />
     <Setter Property="Foreground" Value="{DynamicResource KariAccentLight}" />
   </Style>
