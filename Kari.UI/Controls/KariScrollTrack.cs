@@ -127,7 +127,11 @@ public class KariScrollTrack : Control, ICustomHitTest
     private void ApplyScrollValue(double newValue)
     {
         if (TemplatedParent is ScrollBar sb)
+        {
             sb.SetCurrentValue(RangeBase.ValueProperty, newValue);
+            // The ScrollBar turns this into its Scroll event, the only thing a DataGrid listens to
+            RaiseEvent(new VectorEventArgs { RoutedEvent = Thumb.DragDeltaEvent });
+        }
         else
             SetCurrentValue(ValueProperty, newValue);
     }
