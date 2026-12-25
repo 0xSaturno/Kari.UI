@@ -63,6 +63,30 @@ KariTheme.TryGetCurrent()!.Tone = KariTone.Gray;
 
 Text, borders, icons and focus rings are made to meet the WCAG 2.1 AA contrast in all three tones.
 
+## Looks of the Avalonia 12 controls
+
+These controls have more than one look. Set it with `Classes`, for example `<PipsPager Classes="orbit" />`:
+
+| Control | Without a class | Classes |
+| --- | --- | --- |
+| `TableView` | Orbit beside the rows | `noOrbit`: accent bar on the selected row |
+| `TabbedPage` | Icons and text | `textOnly`, `iconsOnly` |
+| `CarouselPage` | One page | `peek`: the pages beside it show at the edges |
+| `PipsPager` | Dots | `orbit`: planets on a line |
+| `ListBox` in `DrawerPage.Drawer` | Icons and text | `orbitList`: orbit beside the entries |
+
+## Moon orbit
+
+In the orbit lists, tables and pagers the moon goes around once more after it lands on an entry. To turn that off in the whole app, add this to `Application.Styles` after the theme, with `xmlns:controls="using:Kari.UI.Controls"`:
+
+```xml
+<Style Selector=":is(Window)">
+  <Setter Property="controls:KariOrbitPager.LandingOrbit" Value="False" />
+</Style>
+```
+
+It is inherited, so you can also set it on one window, panel or control.
+
 ## License
 
 [MIT](https://github.com/0xSaturno/Kari.UI/blob/main/LICENSE)

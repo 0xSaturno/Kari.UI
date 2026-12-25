@@ -1,0 +1,227 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:Kari.UI.Controls">
+
+  <!-- Avalonia 12 only. The bar shows the path to the current page; its CommandBar has no labels while BarHeight is below 40. -->
+
+  <ControlTheme x:Key="KariNavigationStep" TargetType="Button">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextMuted}" />
+    <Setter Property="FontSize" Value="{DynamicResource KariFontSizeMenu}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="ClipToBounds" Value="True" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="Button">
+        <StackPanel Orientation="Horizontal">
+          <ContentPresenter x:Name="PART_ContentPresenter"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="{DynamicResource KariCompactRadius}"
+                            Padding="6,3"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}" />
+          <PathIcon Width="9"
+                    Height="9"
+                    Margin="2,0"
+                    Foreground="{DynamicResource KariTextIconMuted}"
+                    Data="{DynamicResource KariIcon.ChevronRight}" />
+        </StackPanel>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource KariOverlayChipHover}" />
+      <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    </Style>
+    <Style Selector="^:focus-visible">
+      <Setter Property="BorderBrush" Value="{DynamicResource KariAccent}" />
+    </Style>
+  </ControlTheme>
+
+  <DataTemplate x:Key="KariModalPage" DataType="Page">
+    <Border Margin="24"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            CornerRadius="{DynamicResource KariCardRadius}"
+            BoxShadow="0 8 24 0 #A0000000"
+            KeyboardNavigation.TabNavigation="Cycle">
+      <Panel>
+        <Border Background="{DynamicResource KariSurface1}"
+                Padding="1"
+                CornerRadius="{DynamicResource KariCardRadius}"
+                ClipToBounds="True">
+          <DockPanel>
+            <Border DockPanel.Dock="Top"
+                    Height="32"
+                    Background="{DynamicResource KariTitleBarBg}"
+                    BorderBrush="{DynamicResource KariTitleBarBorder}"
+                    BorderThickness="0,0,0,1">
+              <Panel>
+                <ContentPresenter Content="{Binding $parent[ContentPresenter].((Page)Content)?.Header, FallbackValue={x:Null}}"
+                                  ContentTemplate="{Binding $parent[ContentPresenter].((Page)Content)?.HeaderTemplate, FallbackValue={x:Null}}"
+                                  Margin="44,0"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"
+                                  Foreground="{DynamicResource KariTextPrimary}"
+                                  FontSize="12.5"
+                                  FontWeight="SemiBold"
+                                  TextBlock.TextTrimming="CharacterEllipsis" />
+                <Button Classes="close"
+                        Theme="{DynamicResource KariCaptionButton}"
+                        HorizontalAlignment="Right"
+                        IsCancel="True"
+                        Command="{Binding $parent[NavigationPage].PopModalAsync}"
+                        ToolTip.Tip="Close"
+                        AutomationProperties.Name="Close">
+                  <PathIcon Width="10" Height="10" Data="{DynamicResource KariIcon.Close}" />
+                </Button>
+              </Panel>
+            </Border>
+            <!-- The page gets the data of the NavigationPage, like the pages that are not modal -->
+            <Panel DataContext="{Binding $parent[NavigationPage].DataContext}">
+              <ContentPresenter Content="{Binding $parent[ContentPresenter].Content}">
+                <ContentPresenter.Styles>
+                  <Style Selector="ContentPage">
+                    <Setter Property="Background" Value="Transparent" />
+                  </Style>
+                </ContentPresenter.Styles>
+              </ContentPresenter>
+            </Panel>
+          </DockPanel>
+        </Border>
+        <!-- On top, or the square header would cover the inside of the rounded corners -->
+        <Border BorderBrush="{DynamicResource KariPopupBorder}"
+                BorderThickness="1"
+                CornerRadius="{DynamicResource KariCardRadius}"
+                IsHitTestVisible="False" />
+      </Panel>
+    </Border>
+  </DataTemplate>
+
+  <ControlTheme x:Key="{x:Type NavigationPage}" TargetType="NavigationPage">
+    <Setter Property="Background" Value="{DynamicResource KariCanvasBg}" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    <Setter Property="BarHeight" Value="38" />
+    <Setter Property="PageTransition">
+      <PageSlide Duration="0:0:0.25" SlideInEasing="CubicEaseOut" SlideOutEasing="CubicEaseOut" />
+    </Setter>
+    <Setter Property="ModalTransition">
+      <CrossFade Duration="0:0:0.15" />
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate TargetType="NavigationPage">
+        <Panel ClipToBounds="True">
+          <DockPanel>
+            <Border x:Name="PART_NavBarSpacer"
+                    DockPanel.Dock="Top"
+                    Height="{TemplateBinding EffectiveBarHeight}"
+                    IsVisible="False" />
+            <ContentPresenter x:Name="PART_BottomCommandBar"
+                              DockPanel.Dock="Bottom"
+                              HorizontalContentAlignment="Stretch"
+                              Content="{Binding CurrentPage?.(NavigationPage.BottomCommandBar), RelativeSource={RelativeSource TemplatedParent}, FallbackValue={x:Null}}">
+              <ContentPresenter.Styles>
+                <Style Selector="CommandBar">
+                  <Setter Property="BorderThickness" Value="0,1,0,0" />
+                </Style>
+              </ContentPresenter.Styles>
+            </ContentPresenter>
+            <Panel x:Name="PART_ContentHost" Background="{TemplateBinding Background}" ClipToBounds="True">
+              <ContentPresenter x:Name="PART_PageBackPresenter" />
+              <ContentPresenter x:Name="PART_PagePresenter" />
+            </Panel>
+          </DockPanel>
+
+          <Border x:Name="PART_NavigationBar"
+                  ZIndex="1"
+                  VerticalAlignment="Top"
+                  Height="{TemplateBinding EffectiveBarHeight}"
+                  Background="{DynamicResource KariSurface0}"
+                  BorderBrush="{DynamicResource KariBorderSubtle}"
+                  BorderThickness="0,0,0,1"
+                  ClipToBounds="True">
+            <Grid ColumnDefinitions="Auto,*,Auto" Margin="6,0">
+              <StackPanel Orientation="Horizontal"
+                          IsVisible="{TemplateBinding IsBackButtonEffectivelyVisible}">
+                <Button x:Name="PART_BackButton" Classes="iconTool" VerticalAlignment="Center">
+                  <Panel>
+                    <PathIcon x:Name="PART_BackButtonDefaultIcon"
+                              Width="12"
+                              Height="12"
+                              Data="{DynamicResource KariIcon.ChevronRight}"
+                              RenderTransform="scaleX(-1)" />
+                    <ContentPresenter x:Name="PART_BackButtonContentPresenter"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Center" />
+                  </Panel>
+                </Button>
+                <Border Width="1" Height="18" Margin="6,0,0,0" Background="{DynamicResource KariBorderControl}" />
+              </StackPanel>
+
+              <controls:KariNavigationPath Grid.Column="1" ClipToBounds="True">
+                <ContentPresenter x:Name="PART_Header"
+                                  Margin="7,0"
+                                  VerticalAlignment="Center"
+                                  Content="{Binding CurrentPage?.Header, RelativeSource={RelativeSource TemplatedParent}, FallbackValue={x:Null}}"
+                                  ContentTemplate="{Binding CurrentPage?.HeaderTemplate, RelativeSource={RelativeSource TemplatedParent}, FallbackValue={x:Null}}"
+                                  Foreground="{DynamicResource KariTextBright}"
+                                  FontSize="{DynamicResource KariFontSizeMenu}"
+                                  FontWeight="SemiBold"
+                                  TextBlock.TextTrimming="CharacterEllipsis" />
+              </controls:KariNavigationPath>
+
+              <ContentPresenter x:Name="PART_TopCommandBar"
+                                Grid.Column="2"
+                                VerticalAlignment="Center"
+                                Content="{Binding CurrentPage?.(NavigationPage.TopCommandBar), RelativeSource={RelativeSource TemplatedParent}, FallbackValue={x:Null}}">
+                <ContentPresenter.Styles>
+                  <Style Selector="CommandBar">
+                    <Setter Property="Background" Value="Transparent" />
+                    <Setter Property="BorderThickness" Value="0" />
+                    <Setter Property="Padding" Value="0" />
+                    <Setter Property="MinHeight" Value="0" />
+                  </Style>
+                  <Style Selector="NavigationPage:nav-bar-compact CommandBar">
+                    <Setter Property="DefaultLabelPosition" Value="Collapsed" />
+                  </Style>
+                </ContentPresenter.Styles>
+              </ContentPresenter>
+            </Grid>
+          </Border>
+
+          <Border x:Name="PART_NavBarShadow"
+                  ZIndex="1"
+                  VerticalAlignment="Top"
+                  Height="6"
+                  IsVisible="False"
+                  IsHitTestVisible="False">
+            <Border.Background>
+              <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                <GradientStop Color="#50000000" Offset="0" />
+                <GradientStop Color="#00000000" Offset="1" />
+              </LinearGradientBrush>
+            </Border.Background>
+          </Border>
+
+          <ContentPresenter x:Name="PART_ModalBackPresenter"
+                            ZIndex="99"
+                            IsVisible="False"
+                            Background="#66000000"
+                            ContentTemplate="{StaticResource KariModalPage}" />
+          <ContentPresenter x:Name="PART_ModalPresenter"
+                            ZIndex="100"
+                            IsVisible="False"
+                            Background="#66000000"
+                            ContentTemplate="{StaticResource KariModalPage}" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:nav-bar-inset /template/ Border#PART_NavBarSpacer">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+  </ControlTheme>
+
+</ResourceDictionary>

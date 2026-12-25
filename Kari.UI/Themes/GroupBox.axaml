@@ -1,0 +1,13 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- Avalonia 12 only. Looks like a KariCard. -->
+  <ControlTheme x:Key="{x:Type GroupBox}" TargetType="GroupBox" BasedOn="{StaticResource {x:Type HeaderedContentControl}}">
+    <Setter Property="Background" Value="{DynamicResource KariSurface1}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariBorderSubtle}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariCardRadius}" />
+    <Setter Property="Padding" Value="12,11" />
+  </ControlTheme>
+
+</ResourceDictionary>

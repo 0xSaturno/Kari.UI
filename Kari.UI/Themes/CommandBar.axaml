@@ -1,0 +1,272 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- Avalonia 12 only. CommandBarButton and CommandBarToggleButton look the same, but each has its own Label, Icon and
+       LabelPosition property, so the part that uses them is there twice. -->
+  <ControlTheme x:Key="KariCommandBarItem" TargetType="Button">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariControlRadius}" />
+    <Setter Property="Padding" Value="8,3" />
+    <Setter Property="MinHeight" Value="{DynamicResource KariControlHeight}" />
+    <Setter Property="FontSize" Value="{DynamicResource KariFontSizeControl}" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="Hand" />
+
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource KariOverlayIconHover}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource KariOverlayBorder}" />
+      <Setter Property="Foreground" Value="{DynamicResource KariTextBright}" />
+    </Style>
+    <Style Selector="^:checked">
+      <Setter Property="Background" Value="{DynamicResource KariAccentTint}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource KariAccentBorder}" />
+      <Setter Property="Foreground" Value="{DynamicResource KariAccentText}" />
+    </Style>
+    <Style Selector="^:pressed">
+      <Setter Property="Background" Value="{DynamicResource KariAccentMenuHover}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource KariAccentBorderSubtle}" />
+      <Setter Property="Foreground" Value="{DynamicResource KariAccentText}" />
+    </Style>
+    <Style Selector="^:focus-visible">
+      <Setter Property="BorderBrush" Value="{DynamicResource KariAccentText}" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource KariDisabledOpacity}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type CommandBarButton}" TargetType="CommandBarButton" BasedOn="{StaticResource KariCommandBarItem}">
+    <Setter Property="Template">
+      <ControlTemplate TargetType="CommandBarButton">
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                Padding="{TemplateBinding Padding}">
+          <StackPanel x:Name="Layout"
+                      HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+            <ContentPresenter x:Name="IconPresenter"
+                              Content="{TemplateBinding Icon}"
+                              IsVisible="{TemplateBinding Icon, Converter={x:Static ObjectConverters.IsNotNull}}"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center" />
+            <TextBlock x:Name="Label"
+                       Text="{TemplateBinding Label}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       TextTrimming="CharacterEllipsis" />
+          </StackPanel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^ /template/ StackPanel#Layout">
+      <Setter Property="Orientation" Value="Horizontal" />
+      <Setter Property="Spacing" Value="6" />
+    </Style>
+    <Style Selector="^[LabelPosition=Bottom]">
+      <Setter Property="MinWidth" Value="48" />
+      <Setter Property="Padding" Value="8,5" />
+    </Style>
+    <Style Selector="^[LabelPosition=Bottom] /template/ StackPanel#Layout">
+      <Setter Property="Orientation" Value="Vertical" />
+      <Setter Property="Spacing" Value="4" />
+    </Style>
+    <Style Selector="^[IsCompact=True]">
+      <Setter Property="Width" Value="28" />
+      <Setter Property="Height" Value="28" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="ToolTip.Tip" Value="{Binding Label, RelativeSource={RelativeSource Self}}" />
+    </Style>
+    <Style Selector="^[IsCompact=True] /template/ TextBlock#Label">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+
+    <!-- In the overflow menu they look like a MenuItem -->
+    <Style Selector="^[IsInOverflow=True]">
+      <Setter Property="HorizontalContentAlignment" Value="Left" />
+      <Setter Property="Padding" Value="9,5" />
+      <Setter Property="FontSize" Value="{DynamicResource KariFontSizeMenu}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource KariCompactRadius}" />
+    </Style>
+    <Style Selector="^[IsInOverflow=True] /template/ StackPanel#Layout">
+      <Setter Property="Spacing" Value="8" />
+    </Style>
+    <Style Selector="^[IsInOverflow=True]:pointerover">
+      <Setter Property="Background" Value="{DynamicResource KariAccentMenuHover}" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource KariTextHover}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type CommandBarToggleButton}" TargetType="CommandBarToggleButton" BasedOn="{StaticResource KariCommandBarItem}">
+    <Setter Property="Template">
+      <ControlTemplate TargetType="CommandBarToggleButton">
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                Padding="{TemplateBinding Padding}">
+          <StackPanel x:Name="Layout"
+                      HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+            <ContentPresenter x:Name="IconPresenter"
+                              Content="{TemplateBinding Icon}"
+                              IsVisible="{TemplateBinding Icon, Converter={x:Static ObjectConverters.IsNotNull}}"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center" />
+            <TextBlock x:Name="Label"
+                       Text="{TemplateBinding Label}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       TextTrimming="CharacterEllipsis" />
+          </StackPanel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^ /template/ StackPanel#Layout">
+      <Setter Property="Orientation" Value="Horizontal" />
+      <Setter Property="Spacing" Value="6" />
+    </Style>
+    <Style Selector="^[LabelPosition=Bottom]">
+      <Setter Property="MinWidth" Value="48" />
+      <Setter Property="Padding" Value="8,5" />
+    </Style>
+    <Style Selector="^[LabelPosition=Bottom] /template/ StackPanel#Layout">
+      <Setter Property="Orientation" Value="Vertical" />
+      <Setter Property="Spacing" Value="4" />
+    </Style>
+    <Style Selector="^[IsCompact=True]">
+      <Setter Property="Width" Value="28" />
+      <Setter Property="Height" Value="28" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="ToolTip.Tip" Value="{Binding Label, RelativeSource={RelativeSource Self}}" />
+    </Style>
+    <Style Selector="^[IsCompact=True] /template/ TextBlock#Label">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+
+    <!-- In the overflow menu they look like a MenuItem -->
+    <Style Selector="^[IsInOverflow=True]">
+      <Setter Property="HorizontalContentAlignment" Value="Left" />
+      <Setter Property="Padding" Value="9,5" />
+      <Setter Property="FontSize" Value="{DynamicResource KariFontSizeMenu}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource KariCompactRadius}" />
+    </Style>
+    <Style Selector="^[IsInOverflow=True] /template/ StackPanel#Layout">
+      <Setter Property="Spacing" Value="8" />
+    </Style>
+    <Style Selector="^[IsInOverflow=True]:pointerover">
+      <Setter Property="Background" Value="{DynamicResource KariAccentMenuHover}" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource KariTextHover}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type CommandBarSeparator}" TargetType="CommandBarSeparator">
+    <Setter Property="Width" Value="1" />
+    <Setter Property="Height" Value="18" />
+    <Setter Property="Background" Value="{DynamicResource KariBorderControl}" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="CommandBarSeparator">
+        <Border Background="{TemplateBinding Background}" />
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^[IsInOverflow=True]">
+      <Setter Property="Width" Value="NaN" />
+      <Setter Property="Height" Value="1" />
+      <Setter Property="Margin" Value="6,3" />
+      <Setter Property="Background" Value="{DynamicResource KariMenuSeparator}" />
+    </Style>
+  </ControlTheme>
+
+  <!-- The commands start at the left, or at the right when the bar has Content. The ItemWidth values are what the
+       bar counts per command to decide how many fit when IsDynamicOverflowEnabled is on. -->
+  <ControlTheme x:Key="{x:Type CommandBar}" TargetType="CommandBar">
+    <Setter Property="Background" Value="{DynamicResource KariTitleBarBg}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariTitleBarBorder}" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    <Setter Property="MinHeight" Value="38" />
+    <Setter Property="Padding" Value="6,0" />
+    <Setter Property="DefaultLabelPosition" Value="Right" />
+    <Setter Property="ItemWidthRight" Value="96" />
+    <Setter Property="ItemWidthBottom" Value="64" />
+    <Setter Property="ItemWidthCollapsed" Value="32" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="CommandBar">
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                Padding="{TemplateBinding Padding}">
+          <DockPanel>
+            <Button x:Name="PART_OverflowButton"
+                    DockPanel.Dock="Right"
+                    Classes="iconTool"
+                    Classes.active="{Binding IsOpen, RelativeSource={RelativeSource TemplatedParent}}"
+                    Margin="4,0,0,0"
+                    IsVisible="{TemplateBinding IsOverflowButtonVisible}"
+                    ToolTip.Tip="More commands"
+                    AutomationProperties.Name="More commands">
+              <PathIcon Width="14" Height="14" Data="{DynamicResource KariIcon.More}" />
+            </Button>
+            <Popup x:Name="PART_OverflowPopup"
+                   DockPanel.Dock="Right"
+                   IsOpen="{TemplateBinding IsOpen, Mode=TwoWay}"
+                   PlacementTarget="{Binding #PART_OverflowButton}"
+                   Placement="BottomEdgeAlignedRight"
+                   VerticalOffset="4"
+                   IsLightDismissEnabled="True"
+                   WindowManagerAddShadowHint="False">
+              <Border Background="{DynamicResource KariPopupBg}"
+                      BorderBrush="{DynamicResource KariPopupBorder}"
+                      BorderThickness="1"
+                      CornerRadius="{DynamicResource KariPopupRadius}"
+                      Padding="4"
+                      MinWidth="168">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                  <ItemsControl x:Name="PART_OverflowPresenter"
+                                ItemsSource="{Binding OverflowItems, RelativeSource={RelativeSource TemplatedParent}}" />
+                </ScrollViewer>
+              </Border>
+            </Popup>
+
+            <ContentPresenter x:Name="PART_ContentPresenter"
+                              DockPanel.Dock="Left"
+                              Content="{TemplateBinding Content}"
+                              VerticalAlignment="Center" />
+            <ItemsControl x:Name="PART_PrimaryCommands"
+                          Classes.besideContent="{Binding Content, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static ObjectConverters.IsNotNull}}"
+                          ItemsSource="{Binding VisiblePrimaryCommands, RelativeSource={RelativeSource TemplatedParent}}"
+                          VerticalAlignment="Center"
+                          ClipToBounds="True">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <StackPanel Orientation="Horizontal" Spacing="4" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+            </ItemsControl>
+          </DockPanel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^ /template/ ItemsControl#PART_PrimaryCommands">
+      <Setter Property="HorizontalAlignment" Value="Left" />
+    </Style>
+    <Style Selector="^ /template/ ItemsControl#PART_PrimaryCommands.besideContent">
+      <Setter Property="HorizontalAlignment" Value="Right" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource KariDisabledOpacity}" />
+    </Style>
+  </ControlTheme>
+
+</ResourceDictionary>

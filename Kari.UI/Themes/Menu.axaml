@@ -131,6 +131,9 @@
     <Style Selector="^:selected, ^:pointerover">
       <Setter Property="Foreground" Value="{DynamicResource KariTextHover}" />
     </Style>
+    <Style Selector="^:selected /template/ TextBlock#PART_InputGestureText, ^:pointerover /template/ TextBlock#PART_InputGestureText">
+      <Setter Property="Foreground" Value="{DynamicResource KariTextSecondary}" />
+    </Style>
     <Style Selector="^:not(:empty) /template/ PathIcon#PART_ChevronPath">
       <Setter Property="IsVisible" Value="True" />
     </Style>

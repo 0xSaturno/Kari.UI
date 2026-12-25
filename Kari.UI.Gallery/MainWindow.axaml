@@ -26,6 +26,7 @@
                 <StackPanel Spacing="10">
                   <ListBox x:Name="Tones" Classes="chips" AutomationProperties.Name="Base colors" />
                   <kari:KariAccentPicker Width="470" />
+                  <CheckBox Content="Moon orbits once after landing" IsChecked="{Binding #PageHost.(kari:KariOrbitPager.LandingOrbit)}" />
                 </StackPanel>
               </Flyout>
             </Button.Flyout>

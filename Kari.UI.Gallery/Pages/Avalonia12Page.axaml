@@ -1,0 +1,450 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:kari="using:Kari.UI.Controls"
+             xmlns:pages="using:Kari.UI.Gallery.Pages"
+             x:Class="Kari.UI.Gallery.Pages.Avalonia12Page">
+  <!-- The controls that only Avalonia 12 has -->
+  <StackPanel Spacing="12">
+
+    <Grid ColumnDefinitions="*,12,*">
+      <kari:KariCard Header="TableView">
+        <TableView x:Name="Table" Height="220" x:DataType="pages:LayerRow">
+          <TableView.Columns>
+            <TableViewColumn Header="Layer" Width="150" Binding="{Binding Name}" />
+            <TableViewColumn Header="Type" Width="90" Binding="{Binding Type}" />
+            <TableViewColumn Header="Keys" Width="70" Binding="{Binding Keys}" />
+          </TableView.Columns>
+        </TableView>
+      </kari:KariCard>
+      <kari:KariCard Grid.Column="2" Header="TableView.noOrbit">
+        <TableView x:Name="PlainTable" Classes="noOrbit" Height="220" x:DataType="pages:LayerRow">
+          <TableView.Columns>
+            <TableViewColumn Header="Layer" Width="150" Binding="{Binding Name}" />
+            <TableViewColumn Header="Type" Width="90" Binding="{Binding Type}" />
+            <TableViewColumn Header="Keys" Width="70" Binding="{Binding Keys}" />
+          </TableView.Columns>
+        </TableView>
+      </kari:KariCard>
+    </Grid>
+
+    <Grid ColumnDefinitions="*,12,*">
+      <kari:KariCard Header="PipsPager">
+        <StackPanel Orientation="Horizontal" Spacing="24">
+          <StackPanel Spacing="12">
+            <PipsPager NumberOfPages="6" SelectedPageIndex="2" />
+            <PipsPager NumberOfPages="12" SelectedPageIndex="5" IsPreviousButtonVisible="True" IsNextButtonVisible="True" />
+            <PipsPager NumberOfPages="4" IsEnabled="False" />
+          </StackPanel>
+          <PipsPager Orientation="Vertical" NumberOfPages="6" SelectedPageIndex="1" />
+        </StackPanel>
+      </kari:KariCard>
+      <kari:KariCard Grid.Column="2" Header="PipsPager.orbit">
+        <StackPanel Orientation="Horizontal" Spacing="24">
+          <StackPanel Spacing="12">
+            <PipsPager Classes="orbit" NumberOfPages="6" SelectedPageIndex="2" />
+            <PipsPager Classes="orbit" NumberOfPages="5" SelectedPageIndex="1" IsPreviousButtonVisible="False" IsNextButtonVisible="False" />
+            <PipsPager Classes="orbit" NumberOfPages="4" IsEnabled="False" />
+          </StackPanel>
+          <PipsPager Classes="orbit" Orientation="Vertical" NumberOfPages="4" SelectedPageIndex="1" />
+        </StackPanel>
+      </kari:KariCard>
+    </Grid>
+
+    <kari:KariCard Header="CommandBar">
+      <StackPanel Spacing="12">
+      <CommandBar x:Name="Commands">
+        <CommandBar.PrimaryCommands>
+          <CommandBarButton Label="Open"><CommandBarButton.Icon><PathIcon Data="{StaticResource KariIcon.OpenFile}" /></CommandBarButton.Icon></CommandBarButton>
+          <CommandBarButton Label="Save"><CommandBarButton.Icon><PathIcon Data="{StaticResource KariIcon.Save}" /></CommandBarButton.Icon></CommandBarButton>
+          <CommandBarSeparator />
+          <CommandBarButton Label="Undo"><CommandBarButton.Icon><PathIcon Data="{StaticResource KariIcon.Undo}" /></CommandBarButton.Icon></CommandBarButton>
+          <CommandBarButton Label="Redo" IsEnabled="False"><CommandBarButton.Icon><PathIcon Data="{StaticResource KariIcon.Redo}" /></CommandBarButton.Icon></CommandBarButton>
+          <CommandBarSeparator />
+          <CommandBarToggleButton Label="Layers" IsChecked="True"><CommandBarToggleButton.Icon><PathIcon Data="{StaticResource KariIcon.Layers}" /></CommandBarToggleButton.Icon></CommandBarToggleButton>
+        </CommandBar.PrimaryCommands>
+        <CommandBar.SecondaryCommands>
+          <CommandBarButton Label="Duplicate"><CommandBarButton.Icon><PathIcon Data="{StaticResource KariIcon.Copy}" /></CommandBarButton.Icon></CommandBarButton>
+          <CommandBarToggleButton Label="Show grid" IsChecked="True"><CommandBarToggleButton.Icon><PathIcon Data="{StaticResource KariIcon.Grid}" /></CommandBarToggleButton.Icon></CommandBarToggleButton>
+          <CommandBarSeparator />
+          <CommandBarButton Label="Bar settings" />
+        </CommandBar.SecondaryCommands>
+      </CommandBar>
+      <CommandBar DefaultLabelPosition="Bottom">
+        <CommandBar.PrimaryCommands>
+          <CommandBarButton Label="Open"><CommandBarButton.Icon><PathIcon Data="{StaticResource KariIcon.OpenFile}" /></CommandBarButton.Icon></CommandBarButton>
+          <CommandBarButton Label="Save"><CommandBarButton.Icon><PathIcon Data="{StaticResource KariIcon.Save}" /></CommandBarButton.Icon></CommandBarButton>
+          <CommandBarSeparator />
+          <CommandBarButton Label="Undo"><CommandBarButton.Icon><PathIcon Data="{StaticResource KariIcon.Undo}" /></CommandBarButton.Icon></CommandBarButton>
+          <CommandBarButton Label="Redo" IsEnabled="False"><CommandBarButton.Icon><PathIcon Data="{StaticResource KariIcon.Redo}" /></CommandBarButton.Icon></CommandBarButton>
+          <CommandBarSeparator />
+          <CommandBarToggleButton Label="Layers" IsChecked="True"><CommandBarToggleButton.Icon><PathIcon Data="{StaticResource KariIcon.Layers}" /></CommandBarToggleButton.Icon></CommandBarToggleButton>
+        </CommandBar.PrimaryCommands>
+      </CommandBar>
+      <CommandBar DefaultLabelPosition="Collapsed">
+        <CommandBar.PrimaryCommands>
+          <CommandBarButton Label="Open"><CommandBarButton.Icon><PathIcon Data="{StaticResource KariIcon.OpenFile}" /></CommandBarButton.Icon></CommandBarButton>
+          <CommandBarButton Label="Save"><CommandBarButton.Icon><PathIcon Data="{StaticResource KariIcon.Save}" /></CommandBarButton.Icon></CommandBarButton>
+          <CommandBarSeparator />
+          <CommandBarButton Label="Undo"><CommandBarButton.Icon><PathIcon Data="{StaticResource KariIcon.Undo}" /></CommandBarButton.Icon></CommandBarButton>
+          <CommandBarButton Label="Redo" IsEnabled="False"><CommandBarButton.Icon><PathIcon Data="{StaticResource KariIcon.Redo}" /></CommandBarButton.Icon></CommandBarButton>
+          <CommandBarSeparator />
+          <CommandBarToggleButton Label="Layers" IsChecked="True"><CommandBarToggleButton.Icon><PathIcon Data="{StaticResource KariIcon.Layers}" /></CommandBarToggleButton.Icon></CommandBarToggleButton>
+        </CommandBar.PrimaryCommands>
+        <CommandBar.SecondaryCommands>
+          <CommandBarButton Label="Duplicate"><CommandBarButton.Icon><PathIcon Data="{StaticResource KariIcon.Copy}" /></CommandBarButton.Icon></CommandBarButton>
+          <CommandBarToggleButton Label="Show grid" IsChecked="True"><CommandBarToggleButton.Icon><PathIcon Data="{StaticResource KariIcon.Grid}" /></CommandBarToggleButton.Icon></CommandBarToggleButton>
+          <CommandBarSeparator />
+          <CommandBarButton Label="Bar settings" />
+        </CommandBar.SecondaryCommands>
+      </CommandBar>
+      </StackPanel>
+    </kari:KariCard>
+
+    <Grid ColumnDefinitions="*,12,*">
+      <kari:KariCard Header="NavigationPage">
+        <StackPanel Spacing="8">
+          <NavigationPage x:Name="Navigation" Height="230" />
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <Button x:Name="OpenPage" Content="Open a page" />
+            <Button x:Name="OpenModal" Content="Open a modal page" />
+          </StackPanel>
+        </StackPanel>
+      </kari:KariCard>
+      <kari:KariCard Grid.Column="2" Header="ContentPage">
+        <ContentPage Height="260">
+          <ContentPage.TopCommandBar>
+            <CommandBar><CommandBar.PrimaryCommands><CommandBarButton Label="Save"><CommandBarButton.Icon><PathIcon Data="{StaticResource KariIcon.Save}" /></CommandBarButton.Icon></CommandBarButton><CommandBarButton Label="Export"><CommandBarButton.Icon><PathIcon Data="{StaticResource KariIcon.Export}" /></CommandBarButton.Icon></CommandBarButton></CommandBar.PrimaryCommands></CommandBar>
+          </ContentPage.TopCommandBar>
+          <ContentPage.BottomCommandBar>
+            <CommandBar DefaultLabelPosition="Bottom"><CommandBar.PrimaryCommands><CommandBarButton Label="Undo"><CommandBarButton.Icon><PathIcon Data="{StaticResource KariIcon.Undo}" /></CommandBarButton.Icon></CommandBarButton><CommandBarButton Label="Redo"><CommandBarButton.Icon><PathIcon Data="{StaticResource KariIcon.Redo}" /></CommandBarButton.Icon></CommandBarButton></CommandBar.PrimaryCommands></CommandBar>
+          </ContentPage.BottomCommandBar>
+          <TextBlock Margin="12" Text="TopCommandBar and BottomCommandBar" />
+        </ContentPage>
+      </kari:KariCard>
+    </Grid>
+
+    <Grid ColumnDefinitions="*,12,*">
+      <kari:KariCard Header="TabbedPage">
+        <TabbedPage Height="150">
+          <ContentPage Header="Scene">
+            <ContentPage.Icon><PathIcon Data="{StaticResource KariIcon.Layers}" /></ContentPage.Icon>
+            <TextBlock Margin="12" Text="Scene page" />
+          </ContentPage>
+          <ContentPage Header="Atlas">
+            <ContentPage.Icon><PathIcon Data="{StaticResource KariIcon.Image}" /></ContentPage.Icon>
+            <TextBlock Margin="12" Text="Atlas page" />
+          </ContentPage>
+          <ContentPage Header="Media" TabbedPage.IsTabEnabled="False">
+            <ContentPage.Icon><PathIcon Data="{StaticResource KariIcon.Film}" /></ContentPage.Icon>
+            <TextBlock Margin="12" Text="Media page" />
+          </ContentPage>
+          <ContentPage Header="Tools">
+            <ContentPage.Icon><PathIcon Data="{StaticResource KariIcon.Mixer}" /></ContentPage.Icon>
+            <TextBlock Margin="12" Text="Tools page" />
+          </ContentPage>
+        </TabbedPage>
+      </kari:KariCard>
+      <kari:KariCard Grid.Column="2" Header="TabbedPage, TabPlacement=Left">
+        <TabbedPage Height="150" TabPlacement="Left">
+          <ContentPage Header="Scene">
+            <ContentPage.Icon><PathIcon Data="{StaticResource KariIcon.Layers}" /></ContentPage.Icon>
+            <TextBlock Margin="12" Text="Scene page" />
+          </ContentPage>
+          <ContentPage Header="Atlas">
+            <ContentPage.Icon><PathIcon Data="{StaticResource KariIcon.Image}" /></ContentPage.Icon>
+            <TextBlock Margin="12" Text="Atlas page" />
+          </ContentPage>
+        </TabbedPage>
+      </kari:KariCard>
+    </Grid>
+
+    <Grid ColumnDefinitions="*,12,*">
+      <kari:KariCard Header="TabbedPage.textOnly">
+        <TabbedPage Height="150" Classes="textOnly">
+          <ContentPage Header="Scene">
+            <ContentPage.Icon><PathIcon Data="{StaticResource KariIcon.Layers}" /></ContentPage.Icon>
+            <TextBlock Margin="12" Text="Scene page" />
+          </ContentPage>
+          <ContentPage Header="Atlas">
+            <ContentPage.Icon><PathIcon Data="{StaticResource KariIcon.Image}" /></ContentPage.Icon>
+            <TextBlock Margin="12" Text="Atlas page" />
+          </ContentPage>
+          <ContentPage Header="Media" TabbedPage.IsTabEnabled="False">
+            <ContentPage.Icon><PathIcon Data="{StaticResource KariIcon.Film}" /></ContentPage.Icon>
+            <TextBlock Margin="12" Text="Media page" />
+          </ContentPage>
+          <ContentPage Header="Tools">
+            <ContentPage.Icon><PathIcon Data="{StaticResource KariIcon.Mixer}" /></ContentPage.Icon>
+            <TextBlock Margin="12" Text="Tools page" />
+          </ContentPage>
+        </TabbedPage>
+      </kari:KariCard>
+      <kari:KariCard Grid.Column="2" Header="TabbedPage.textOnly, TabPlacement=Left">
+        <TabbedPage Height="150" Classes="textOnly" TabPlacement="Left">
+          <ContentPage Header="Scene">
+            <ContentPage.Icon><PathIcon Data="{StaticResource KariIcon.Layers}" /></ContentPage.Icon>
+            <TextBlock Margin="12" Text="Scene page" />
+          </ContentPage>
+          <ContentPage Header="Atlas">
+            <ContentPage.Icon><PathIcon Data="{StaticResource KariIcon.Image}" /></ContentPage.Icon>
+            <TextBlock Margin="12" Text="Atlas page" />
+          </ContentPage>
+          <ContentPage Header="Media" TabbedPage.IsTabEnabled="False">
+            <ContentPage.Icon><PathIcon Data="{StaticResource KariIcon.Film}" /></ContentPage.Icon>
+            <TextBlock Margin="12" Text="Media page" />
+          </ContentPage>
+          <ContentPage Header="Tools">
+            <ContentPage.Icon><PathIcon Data="{StaticResource KariIcon.Mixer}" /></ContentPage.Icon>
+            <TextBlock Margin="12" Text="Tools page" />
+          </ContentPage>
+        </TabbedPage>
+      </kari:KariCard>
+    </Grid>
+
+    <Grid ColumnDefinitions="*,12,*">
+      <kari:KariCard Header="TabbedPage.iconsOnly, TabPlacement=Bottom">
+        <TabbedPage Height="150" Classes="iconsOnly" TabPlacement="Bottom">
+          <ContentPage Header="Scene">
+            <ContentPage.Icon><PathIcon Data="{StaticResource KariIcon.Layers}" /></ContentPage.Icon>
+            <TextBlock Margin="12" Text="Scene page" />
+          </ContentPage>
+          <ContentPage Header="Atlas">
+            <ContentPage.Icon><PathIcon Data="{StaticResource KariIcon.Image}" /></ContentPage.Icon>
+            <TextBlock Margin="12" Text="Atlas page" />
+          </ContentPage>
+          <ContentPage Header="Media" TabbedPage.IsTabEnabled="False">
+            <ContentPage.Icon><PathIcon Data="{StaticResource KariIcon.Film}" /></ContentPage.Icon>
+            <TextBlock Margin="12" Text="Media page" />
+          </ContentPage>
+          <ContentPage Header="Tools">
+            <ContentPage.Icon><PathIcon Data="{StaticResource KariIcon.Mixer}" /></ContentPage.Icon>
+            <TextBlock Margin="12" Text="Tools page" />
+          </ContentPage>
+        </TabbedPage>
+      </kari:KariCard>
+      <kari:KariCard Grid.Column="2" Header="TabbedPage.iconsOnly, TabPlacement=Right">
+        <TabbedPage Height="150" Classes="iconsOnly" TabPlacement="Right">
+          <ContentPage Header="Scene">
+            <ContentPage.Icon><PathIcon Data="{StaticResource KariIcon.Layers}" /></ContentPage.Icon>
+            <TextBlock Margin="12" Text="Scene page" />
+          </ContentPage>
+          <ContentPage Header="Atlas">
+            <ContentPage.Icon><PathIcon Data="{StaticResource KariIcon.Image}" /></ContentPage.Icon>
+            <TextBlock Margin="12" Text="Atlas page" />
+          </ContentPage>
+          <ContentPage Header="Media" TabbedPage.IsTabEnabled="False">
+            <ContentPage.Icon><PathIcon Data="{StaticResource KariIcon.Film}" /></ContentPage.Icon>
+            <TextBlock Margin="12" Text="Media page" />
+          </ContentPage>
+        </TabbedPage>
+      </kari:KariCard>
+    </Grid>
+
+    <Grid ColumnDefinitions="*,12,*">
+      <kari:KariCard Header="CarouselPage">
+        <CarouselPage x:Name="Slides" Height="200">
+          <ContentPage Header="Frostbite Fairy">
+            <Border Margin="0,16" Background="{DynamicResource KariSurface1}" BorderBrush="{DynamicResource KariBorderControl}" BorderThickness="1" CornerRadius="{DynamicResource KariCardRadius}">
+              <TextBlock Text="Frostbite Fairy" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+          </ContentPage>
+          <ContentPage Header="Night Signal">
+            <Border Margin="0,16" Background="{DynamicResource KariSurface1}" BorderBrush="{DynamicResource KariBorderControl}" BorderThickness="1" CornerRadius="{DynamicResource KariCardRadius}">
+              <TextBlock Text="Night Signal" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+          </ContentPage>
+          <ContentPage Header="Moon Orbit">
+            <Border Margin="0,16" Background="{DynamicResource KariSurface1}" BorderBrush="{DynamicResource KariBorderControl}" BorderThickness="1" CornerRadius="{DynamicResource KariCardRadius}">
+              <TextBlock Text="Moon Orbit" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+          </ContentPage>
+          <ContentPage Header="Sunset">
+            <Border Margin="0,16" Background="{DynamicResource KariSurface1}" BorderBrush="{DynamicResource KariBorderControl}" BorderThickness="1" CornerRadius="{DynamicResource KariCardRadius}">
+              <TextBlock Text="Sunset" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+          </ContentPage>
+        </CarouselPage>
+      </kari:KariCard>
+      <kari:KariCard Grid.Column="2" Header="CarouselPage.peek">
+        <CarouselPage x:Name="PeekSlides" Height="200" Classes="peek">
+          <ContentPage Header="Frostbite Fairy">
+            <Border Margin="0,16" Background="{DynamicResource KariSurface1}" BorderBrush="{DynamicResource KariBorderControl}" BorderThickness="1" CornerRadius="{DynamicResource KariCardRadius}">
+              <TextBlock Text="Frostbite Fairy" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+          </ContentPage>
+          <ContentPage Header="Night Signal">
+            <Border Margin="0,16" Background="{DynamicResource KariSurface1}" BorderBrush="{DynamicResource KariBorderControl}" BorderThickness="1" CornerRadius="{DynamicResource KariCardRadius}">
+              <TextBlock Text="Night Signal" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+          </ContentPage>
+          <ContentPage Header="Moon Orbit">
+            <Border Margin="0,16" Background="{DynamicResource KariSurface1}" BorderBrush="{DynamicResource KariBorderControl}" BorderThickness="1" CornerRadius="{DynamicResource KariCardRadius}">
+              <TextBlock Text="Moon Orbit" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+          </ContentPage>
+          <ContentPage Header="Sunset">
+            <Border Margin="0,16" Background="{DynamicResource KariSurface1}" BorderBrush="{DynamicResource KariBorderControl}" BorderThickness="1" CornerRadius="{DynamicResource KariCardRadius}">
+              <TextBlock Text="Sunset" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+          </ContentPage>
+        </CarouselPage>
+      </kari:KariCard>
+    </Grid>
+
+    <Grid ColumnDefinitions="*,12,*">
+      <kari:KariCard Header="DrawerPage">
+        <DrawerPage x:Name="Drawer" Height="236" DrawerLayoutBehavior="CompactInline" IsOpen="True" Header="Scene" DrawerHeader="Nameplates">
+          <DrawerPage.Drawer>
+            <ListBox SelectedIndex="1" AutomationProperties.Name="Places">
+              <ListBoxItem ToolTip.Tip="Explorer">
+                <StackPanel Orientation="Horizontal" Spacing="14"><PathIcon Data="{StaticResource KariIcon.Grid}" /><TextBlock Text="Explorer" /></StackPanel>
+              </ListBoxItem>
+              <ListBoxItem ToolTip.Tip="Scene">
+                <StackPanel Orientation="Horizontal" Spacing="14"><PathIcon Data="{StaticResource KariIcon.Layers}" /><TextBlock Text="Scene" /></StackPanel>
+              </ListBoxItem>
+              <ListBoxItem ToolTip.Tip="Atlas">
+                <StackPanel Orientation="Horizontal" Spacing="14"><PathIcon Data="{StaticResource KariIcon.Image}" /><TextBlock Text="Atlas" /></StackPanel>
+              </ListBoxItem>
+              <ListBoxItem ToolTip.Tip="Media">
+                <StackPanel Orientation="Horizontal" Spacing="14"><PathIcon Data="{StaticResource KariIcon.Film}" /><TextBlock Text="Media" /></StackPanel>
+              </ListBoxItem>
+              <ListBoxItem ToolTip.Tip="Tools">
+                <StackPanel Orientation="Horizontal" Spacing="14"><PathIcon Data="{StaticResource KariIcon.Mixer}" /><TextBlock Text="Tools" /></StackPanel>
+              </ListBoxItem>
+            </ListBox>
+          </DrawerPage.Drawer>
+          <DrawerPage.DrawerFooter>
+            <StackPanel Margin="13,6" Orientation="Horizontal" Spacing="14"><PathIcon Data="{StaticResource KariIcon.Settings}" /><TextBlock Text="DrawerFooter" /></StackPanel>
+          </DrawerPage.DrawerFooter>
+          <ContentPage><TextBlock Margin="12" Text="CompactInline" /></ContentPage>
+        </DrawerPage>
+      </kari:KariCard>
+      <kari:KariCard Grid.Column="2" Header="DrawerPage with ListBox.orbitList">
+        <DrawerPage x:Name="OrbitDrawer" Height="236" DrawerLayoutBehavior="CompactInline" IsOpen="True" Header="Scene" DrawerHeader="Nameplates">
+          <DrawerPage.Drawer>
+            <ListBox Classes="orbitList" SelectedIndex="1" AutomationProperties.Name="Places">
+              <ListBoxItem Content="Explorer" />
+              <ListBoxItem Content="Scene" />
+              <ListBoxItem Content="Atlas" />
+              <ListBoxItem Content="Media" />
+              <ListBoxItem Content="Tools" />
+            </ListBox>
+          </DrawerPage.Drawer>
+          <DrawerPage.DrawerFooter>
+            <StackPanel Margin="13,6" Orientation="Horizontal" Spacing="14"><PathIcon Data="{StaticResource KariIcon.Settings}" /><TextBlock Text="DrawerFooter" /></StackPanel>
+          </DrawerPage.DrawerFooter>
+          <ContentPage><TextBlock Margin="12" Text="CompactInline" /></ContentPage>
+        </DrawerPage>
+      </kari:KariCard>
+    </Grid>
+
+    <Grid ColumnDefinitions="*,12,*">
+      <kari:KariCard Header="DrawerPage, closed">
+        <DrawerPage x:Name="ClosedDrawer" Height="236" DrawerLayoutBehavior="CompactOverlay" Header="Scene" DrawerHeader="Nameplates">
+          <DrawerPage.Drawer>
+            <ListBox SelectedIndex="1" AutomationProperties.Name="Places">
+              <ListBoxItem ToolTip.Tip="Explorer">
+                <StackPanel Orientation="Horizontal" Spacing="14"><PathIcon Data="{StaticResource KariIcon.Grid}" /><TextBlock Text="Explorer" /></StackPanel>
+              </ListBoxItem>
+              <ListBoxItem ToolTip.Tip="Scene">
+                <StackPanel Orientation="Horizontal" Spacing="14"><PathIcon Data="{StaticResource KariIcon.Layers}" /><TextBlock Text="Scene" /></StackPanel>
+              </ListBoxItem>
+              <ListBoxItem ToolTip.Tip="Atlas">
+                <StackPanel Orientation="Horizontal" Spacing="14"><PathIcon Data="{StaticResource KariIcon.Image}" /><TextBlock Text="Atlas" /></StackPanel>
+              </ListBoxItem>
+              <ListBoxItem ToolTip.Tip="Media">
+                <StackPanel Orientation="Horizontal" Spacing="14"><PathIcon Data="{StaticResource KariIcon.Film}" /><TextBlock Text="Media" /></StackPanel>
+              </ListBoxItem>
+              <ListBoxItem ToolTip.Tip="Tools">
+                <StackPanel Orientation="Horizontal" Spacing="14"><PathIcon Data="{StaticResource KariIcon.Mixer}" /><TextBlock Text="Tools" /></StackPanel>
+              </ListBoxItem>
+            </ListBox>
+          </DrawerPage.Drawer>
+          <DrawerPage.DrawerFooter>
+            <StackPanel Margin="13,6" Orientation="Horizontal" Spacing="14"><PathIcon Data="{StaticResource KariIcon.Settings}" /><TextBlock Text="DrawerFooter" /></StackPanel>
+          </DrawerPage.DrawerFooter>
+          <ContentPage><TextBlock Margin="12" Text="CompactOverlay" /></ContentPage>
+        </DrawerPage>
+      </kari:KariCard>
+      <kari:KariCard Grid.Column="2" Header="DrawerPage with ListBox.orbitList, closed">
+        <DrawerPage x:Name="ClosedOrbitDrawer" Height="236" DrawerLayoutBehavior="CompactOverlay" Header="Scene" DrawerHeader="Nameplates">
+          <DrawerPage.Drawer>
+            <ListBox Classes="orbitList" SelectedIndex="1" AutomationProperties.Name="Places">
+              <ListBoxItem Content="Explorer" />
+              <ListBoxItem Content="Scene" />
+              <ListBoxItem Content="Atlas" />
+              <ListBoxItem Content="Media" />
+              <ListBoxItem Content="Tools" />
+            </ListBox>
+          </DrawerPage.Drawer>
+          <DrawerPage.DrawerFooter>
+            <StackPanel Margin="13,6" Orientation="Horizontal" Spacing="14"><PathIcon Data="{StaticResource KariIcon.Settings}" /><TextBlock Text="DrawerFooter" /></StackPanel>
+          </DrawerPage.DrawerFooter>
+          <ContentPage><TextBlock Margin="12" Text="CompactOverlay" /></ContentPage>
+        </DrawerPage>
+      </kari:KariCard>
+    </Grid>
+
+    <Grid ColumnDefinitions="*,12,*">
+      <kari:KariCard Header="DrawerPage, DrawerLayoutBehavior=Overlay">
+        <DrawerPage x:Name="OverlayDrawer" Height="236" DrawerLayoutBehavior="Overlay" Header="Scene" DrawerHeader="Nameplates">
+          <DrawerPage.Drawer>
+            <ListBox SelectedIndex="1" AutomationProperties.Name="Places">
+              <ListBoxItem ToolTip.Tip="Explorer">
+                <StackPanel Orientation="Horizontal" Spacing="14"><PathIcon Data="{StaticResource KariIcon.Grid}" /><TextBlock Text="Explorer" /></StackPanel>
+              </ListBoxItem>
+              <ListBoxItem ToolTip.Tip="Scene">
+                <StackPanel Orientation="Horizontal" Spacing="14"><PathIcon Data="{StaticResource KariIcon.Layers}" /><TextBlock Text="Scene" /></StackPanel>
+              </ListBoxItem>
+              <ListBoxItem ToolTip.Tip="Atlas">
+                <StackPanel Orientation="Horizontal" Spacing="14"><PathIcon Data="{StaticResource KariIcon.Image}" /><TextBlock Text="Atlas" /></StackPanel>
+              </ListBoxItem>
+              <ListBoxItem ToolTip.Tip="Media">
+                <StackPanel Orientation="Horizontal" Spacing="14"><PathIcon Data="{StaticResource KariIcon.Film}" /><TextBlock Text="Media" /></StackPanel>
+              </ListBoxItem>
+              <ListBoxItem ToolTip.Tip="Tools">
+                <StackPanel Orientation="Horizontal" Spacing="14"><PathIcon Data="{StaticResource KariIcon.Mixer}" /><TextBlock Text="Tools" /></StackPanel>
+              </ListBoxItem>
+            </ListBox>
+          </DrawerPage.Drawer>
+          <DrawerPage.DrawerFooter>
+            <StackPanel Margin="13,6" Orientation="Horizontal" Spacing="14"><PathIcon Data="{StaticResource KariIcon.Settings}" /><TextBlock Text="DrawerFooter" /></StackPanel>
+          </DrawerPage.DrawerFooter>
+          <ContentPage><TextBlock Margin="12" Text="Overlay" /></ContentPage>
+        </DrawerPage>
+      </kari:KariCard>
+      <kari:KariCard Grid.Column="2" Header="DrawerPage, DrawerPlacement=Bottom">
+        <DrawerPage x:Name="BottomDrawer" Height="236" DrawerLayoutBehavior="Overlay" Header="Scene" DrawerHeader="Nameplates" DrawerPlacement="Bottom" DrawerLength="180">
+          <DrawerPage.Drawer>
+            <ListBox SelectedIndex="1" AutomationProperties.Name="Places">
+              <ListBoxItem ToolTip.Tip="Explorer">
+                <StackPanel Orientation="Horizontal" Spacing="14"><PathIcon Data="{StaticResource KariIcon.Grid}" /><TextBlock Text="Explorer" /></StackPanel>
+              </ListBoxItem>
+              <ListBoxItem ToolTip.Tip="Scene">
+                <StackPanel Orientation="Horizontal" Spacing="14"><PathIcon Data="{StaticResource KariIcon.Layers}" /><TextBlock Text="Scene" /></StackPanel>
+              </ListBoxItem>
+              <ListBoxItem ToolTip.Tip="Atlas">
+                <StackPanel Orientation="Horizontal" Spacing="14"><PathIcon Data="{StaticResource KariIcon.Image}" /><TextBlock Text="Atlas" /></StackPanel>
+              </ListBoxItem>
+              <ListBoxItem ToolTip.Tip="Media">
+                <StackPanel Orientation="Horizontal" Spacing="14"><PathIcon Data="{StaticResource KariIcon.Film}" /><TextBlock Text="Media" /></StackPanel>
+              </ListBoxItem>
+              <ListBoxItem ToolTip.Tip="Tools">
+                <StackPanel Orientation="Horizontal" Spacing="14"><PathIcon Data="{StaticResource KariIcon.Mixer}" /><TextBlock Text="Tools" /></StackPanel>
+              </ListBoxItem>
+            </ListBox>
+          </DrawerPage.Drawer>
+          <DrawerPage.DrawerFooter>
+            <StackPanel Margin="13,6" Orientation="Horizontal" Spacing="14"><PathIcon Data="{StaticResource KariIcon.Settings}" /><TextBlock Text="DrawerFooter" /></StackPanel>
+          </DrawerPage.DrawerFooter>
+          <ContentPage><TextBlock Margin="12" Text="Overlay" /></ContentPage>
+        </DrawerPage>
+      </kari:KariCard>
+    </Grid>
+
+    <GroupBox Header="GroupBox">
+      <TextBlock Text="Content" />
+    </GroupBox>
+
+  </StackPanel>
+</UserControl>

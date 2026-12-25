@@ -39,6 +39,16 @@ public class KariOrbitPager : TemplatedControl
     public static readonly StyledProperty<double> TurnProperty =
         AvaloniaProperty.Register<KariOrbitPager, double>(nameof(Turn));
 
+    /// <summary>
+    /// Whether the moon goes around once more after it lands. Inherited: set it on one control, or on a window for all that draw
+    /// their selection with this pager (ListBox.orbitList, Carousel, TableView, PipsPager.orbit).
+    /// </summary>
+    public static readonly AttachedProperty<bool> LandingOrbitProperty =
+        AvaloniaProperty.RegisterAttached<KariOrbitPager, Control, bool>("LandingOrbit", defaultValue: true, inherits: true);
+
+    public static bool GetLandingOrbit(Control element) => element.GetValue(LandingOrbitProperty);
+    public static void SetLandingOrbit(Control element, bool value) => element.SetValue(LandingOrbitProperty, value);
+
     public static readonly StyledProperty<IBrush?> TrackBrushProperty = KariSpinner.TrackBrushProperty.AddOwner<KariOrbitPager>();
     public static readonly StyledProperty<IBrush?> PlanetBrushProperty = KariSpinner.PlanetBrushProperty.AddOwner<KariOrbitPager>();
     public static readonly StyledProperty<IBrush?> DotBrushProperty = AvaloniaProperty.Register<KariOrbitPager, IBrush?>(nameof(DotBrush));
@@ -93,7 +103,8 @@ public class KariOrbitPager : TemplatedControl
                 _weave = angle < 180 ? angle + 360 : angle;
                 _from = Position;
                 Position = _target = SelectedIndex;
-                Turn = _turnEnd = Math.Ceiling((Turn + 180) / 360) * 360; // quick changes in a row share a round
+                if (GetLandingOrbit(this))
+                    Turn = _turnEnd = Math.Ceiling((Turn + 180) / 360) * 360; // quick changes in a row share a round
             }
             (ControlAutomationPeer.FromElement(this) as KariRangeAutomationPeer)?.RaiseValueChanged(change.GetOldValue<int>() + 1, SelectedIndex + 1);
         }
@@ -176,7 +187,8 @@ public class KariOrbitPager : TemplatedControl
     protected override Size MeasureOverride(Size availableSize)
     {
         base.MeasureOverride(availableSize);
-        if (Upright) return new Size(SystemSize, 0);
+        // Over a list it takes the height of the rows
+        if (Upright) return new Size(SystemSize, TemplatedParent is ItemsControl ? 0 : Math.Min(availableSize.Height, SlideCount * Spacing));
         if (SlideCount < 2) return default;
         return Moons
             ? new Size(Math.Min(availableSize.Width, 188), 50)
@@ -186,7 +198,7 @@ public class KariOrbitPager : TemplatedControl
     /// <summary>The part of the flight that is still ahead, from 1 to 0.</summary>
     private double Left => Math.Abs(_from - _target) < 0.001 ? 0 : Math.Clamp((Position - _target) / (_from - _target), 0, 1);
 
-    // Turning while it flies takes the moon from side to side around the planets. After the landing it goes around once more.
+    // Turning while it flies takes the moon from side to side around the planets. After the landing it goes around once more, unless LandingOrbit is off.
     private double MoonAngle => 45 + _weave * Left - Turn;
 
     private bool Upright => Orientation == Orientation.Vertical;

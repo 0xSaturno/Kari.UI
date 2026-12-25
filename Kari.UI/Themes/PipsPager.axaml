@@ -1,0 +1,151 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:Kari.UI.Controls">
+
+  <!-- Avalonia 12 only. Add Classes="orbit" for KariOrbitPager's look, which shows every page: MaxVisiblePips does not apply to it. -->
+
+  <!-- All dots need the same size here: PipsPager scrolls by the size of one of them.
+       KariTheme.axaml.cs sets .edge on the outermost visible dot where more pages follow. -->
+  <ControlTheme x:Key="KariPip" TargetType="ListBoxItem">
+    <Setter Property="Width" Value="20" />
+    <Setter Property="Height" Value="24" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariControlRadius}" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="ListBoxItem">
+        <Border x:Name="FocusRing" Background="Transparent" BorderThickness="1" CornerRadius="{TemplateBinding CornerRadius}">
+          <Border x:Name="Dot" HorizontalAlignment="Center" VerticalAlignment="Center" CornerRadius="4" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^ /template/ Border#Dot">
+      <Setter Property="Width" Value="6" />
+      <Setter Property="Height" Value="6" />
+      <Setter Property="Background" Value="{DynamicResource KariTextPlaceholder}" />
+      <Setter Property="Transitions">
+        <Transitions>
+          <DoubleTransition Property="Width" Duration="0:0:0.15" Easing="CubicEaseOut" />
+          <DoubleTransition Property="Height" Duration="0:0:0.15" Easing="CubicEaseOut" />
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="^.edge /template/ Border#Dot">
+      <Setter Property="Width" Value="4" />
+      <Setter Property="Height" Value="4" />
+    </Style>
+    <Style Selector="^:pointerover /template/ Border#Dot">
+      <Setter Property="Width" Value="8" />
+      <Setter Property="Height" Value="8" />
+      <Setter Property="Background" Value="{DynamicResource KariTextPrimary}" />
+    </Style>
+    <Style Selector="^:selected /template/ Border#Dot">
+      <Setter Property="Width" Value="20" />
+      <Setter Property="Height" Value="6" />
+      <Setter Property="Background" Value="{DynamicResource KariAccent}" />
+    </Style>
+    <Style Selector="^:focus-visible /template/ Border#FocusRing">
+      <Setter Property="BorderBrush" Value="{DynamicResource KariAccent}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="KariVerticalPip" TargetType="ListBoxItem" BasedOn="{StaticResource KariPip}">
+    <Setter Property="Width" Value="24" />
+    <Setter Property="Height" Value="20" />
+    <Style Selector="^:selected /template/ Border#Dot">
+      <Setter Property="Width" Value="6" />
+      <Setter Property="Height" Value="20" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type PipsPager}" TargetType="PipsPager">
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Top" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="PipsPager">
+        <StackPanel Orientation="{TemplateBinding Orientation}" Background="{TemplateBinding Background}">
+          <Button x:Name="PART_PreviousButton"
+                  Classes="iconTool"
+                  Theme="{TemplateBinding PreviousButtonTheme}"
+                  IsVisible="{TemplateBinding IsPreviousButtonVisible}">
+            <PathIcon x:Name="PreviousIcon" Width="10" Height="10" />
+          </Button>
+          <ListBox x:Name="PART_PipsPagerList"
+                   Background="Transparent"
+                   BorderThickness="0"
+                   CornerRadius="0"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   ScrollViewer.HorizontalScrollBarVisibility="Hidden"
+                   ScrollViewer.VerticalScrollBarVisibility="Hidden"
+                   AutoScrollToSelectedItem="False"
+                   ItemsSource="{Binding TemplateSettings.Pips, RelativeSource={RelativeSource TemplatedParent}}"
+                   SelectedIndex="{Binding SelectedPageIndex, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+            <ListBox.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Orientation="{Binding $parent[PipsPager].Orientation}" />
+              </ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+          </ListBox>
+          <Button x:Name="PART_NextButton"
+                  Classes="iconTool"
+                  Theme="{TemplateBinding NextButtonTheme}"
+                  IsVisible="{TemplateBinding IsNextButtonVisible}">
+            <PathIcon x:Name="NextIcon" Width="10" Height="10" />
+          </Button>
+        </StackPanel>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^ /template/ ListBox#PART_PipsPagerList">
+      <Setter Property="ItemContainerTheme" Value="{StaticResource KariPip}" />
+    </Style>
+    <Style Selector="^:vertical /template/ ListBox#PART_PipsPagerList">
+      <Setter Property="ItemContainerTheme" Value="{StaticResource KariVerticalPip}" />
+    </Style>
+    <Style Selector="^ /template/ PathIcon">
+      <Setter Property="Data" Value="{DynamicResource KariIcon.ChevronRight}" />
+    </Style>
+    <Style Selector="^:vertical /template/ PathIcon">
+      <Setter Property="Data" Value="{DynamicResource KariIcon.ChevronDown}" />
+    </Style>
+    <Style Selector="^:horizontal /template/ PathIcon#PreviousIcon">
+      <Setter Property="RenderTransform" Value="scaleX(-1)" />
+    </Style>
+    <Style Selector="^:vertical /template/ PathIcon#PreviousIcon">
+      <Setter Property="RenderTransform" Value="scaleY(-1)" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource KariDisabledOpacity}" />
+    </Style>
+
+    <Style Selector="^.orbit">
+      <Setter Property="Template">
+        <ControlTemplate TargetType="PipsPager">
+          <StackPanel Orientation="{TemplateBinding Orientation}" Background="{TemplateBinding Background}">
+            <Button x:Name="PART_PreviousButton"
+                    Classes="iconTool"
+                    Theme="{TemplateBinding PreviousButtonTheme}"
+                    IsVisible="{TemplateBinding IsPreviousButtonVisible}"
+                    VerticalAlignment="Center">
+              <PathIcon x:Name="PreviousIcon" Width="10" Height="10" />
+            </Button>
+            <controls:KariOrbitPager Orientation="{TemplateBinding Orientation}"
+                                     VerticalAlignment="Center"
+                                     SlideCount="{TemplateBinding NumberOfPages}"
+                                     SelectedIndex="{TemplateBinding SelectedPageIndex, Mode=TwoWay}" />
+            <Button x:Name="PART_NextButton"
+                    Classes="iconTool"
+                    Theme="{TemplateBinding NextButtonTheme}"
+                    IsVisible="{TemplateBinding IsNextButtonVisible}"
+                    VerticalAlignment="Center">
+              <PathIcon x:Name="NextIcon" Width="10" Height="10" />
+            </Button>
+          </StackPanel>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+  </ControlTheme>
+
+</ResourceDictionary>

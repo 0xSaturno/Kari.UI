@@ -59,7 +59,7 @@
                     VerticalAlignment="Center"
                     IsHitTestVisible="False"
                     Foreground="{DynamicResource KariTextMuted}"
-                    Data="M4.5,8.5 L12,16 L19.5,8.5 L17.4,6.4 L12,11.8 L6.6,6.4 Z" />
+                    Data="{StaticResource KariIcon.ChevronDown}" />
 
           <Popup x:Name="PART_Popup"
                  Grid.Column="0"

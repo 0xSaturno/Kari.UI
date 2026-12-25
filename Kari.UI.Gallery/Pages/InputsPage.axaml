@@ -15,6 +15,7 @@
           <TextBox Text="Read only" IsReadOnly="True" />
           <TextBox Text="Disabled" IsEnabled="False" />
           <TextBox AcceptsReturn="True" TextWrapping="Wrap" Height="64" Text="Multi-line&#10;second line&#10;third line&#10;fourth line" />
+          <SelectableTextBlock Text="SelectableTextBlock" />
         </StackPanel>
       </kari:KariCard>
 

@@ -1,0 +1,85 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:Kari.UI.Controls">
+
+  <!-- The controls that only Avalonia 12 has. KariTheme loads this file in the Avalonia 12 build. -->
+  <Styles.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://Kari.UI/Themes/WindowDecorations.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/GroupBox.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/TableView.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/PipsPager.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/CommandBar.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/ContentPage.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/NavigationPage.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/TabbedPage.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/CarouselPage.axaml" />
+        <ResourceInclude Source="avares://Kari.UI/Themes/DrawerPage.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </Styles.Resources>
+
+  <Style Selector="TableViewRow:selected TableViewCell:nth-child(1)">
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource KariAccentText}" />
+  </Style>
+
+  <Style Selector="CommandBarButton PathIcon, CommandBarToggleButton PathIcon">
+    <Setter Property="Width" Value="14" />
+    <Setter Property="Height" Value="14" />
+  </Style>
+
+  <!-- CarouselPage.peek: the pages are its own children, or in a ContentPresenter when they come from a PageTemplate.
+       KariTheme.axaml.cs sets .current. -->
+  <Style Selector="CarouselPage.peek > :is(Page), CarouselPage.peek /template/ Carousel > ContentPresenter">
+    <Setter Property="Margin" Value="8,0" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <DoubleTransition Property="Opacity" Duration="0:0:0.2" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="CarouselPage.peek > :is(Page):not(.current), CarouselPage.peek /template/ Carousel > ContentPresenter:not(.current)">
+    <Setter Property="Opacity" Value="0.45" />
+  </Style>
+
+  <!-- The list of places in a drawer. A virtualizing panel hides the row that DrawerPage focuses when the drawer opens. -->
+  <Style Selector="DrawerPage > ListBox">
+    <Setter Property="ItemsPanel">
+      <ItemsPanelTemplate>
+        <StackPanel />
+      </ItemsPanelTemplate>
+    </Setter>
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="0" />
+  </Style>
+  <Style Selector="DrawerPage > ListBox > ListBoxItem">
+    <Setter Property="MinHeight" Value="28" />
+    <Setter Property="Padding" Value="10,5" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextSecondary}" />
+  </Style>
+  <Style Selector="DrawerPage > ListBox > ListBoxItem:pointerover">
+    <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+  </Style>
+  <Style Selector="DrawerPage > ListBox > ListBoxItem:selected">
+    <Setter Property="Foreground" Value="{DynamicResource KariAccentText}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="DrawerPage > ListBox.orbitList">
+    <Setter Property="Padding" Value="4,0" />
+  </Style>
+  <Style Selector="DrawerPage > ListBox.orbitList > ListBoxItem">
+    <Setter Property="MinHeight" Value="32" />
+    <Setter Property="Padding" Value="35,7,8,7" />
+  </Style>
+  <Style Selector="DrawerPage > ListBox.orbitList > ListBoxItem:selected /template/ Border#SelectionBar">
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <!-- The narrow drawer shows only the orbit, so the names are in the tooltips -->
+  <Style Selector="DrawerPage[IsOpen=False] > ListBox.orbitList > ListBoxItem">
+    <Setter Property="ToolTip.Tip" Value="{Binding $self.Content, Converter={x:Static controls:KariNavigationPath.NoControl}}" />
+  </Style>
+
+</Styles>

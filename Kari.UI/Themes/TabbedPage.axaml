@@ -1,0 +1,174 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:Kari.UI.Controls">
+
+  <!-- Avalonia 12 only. Add Classes="textOnly" or Classes="iconsOnly" to show only that part of the tabs. IndicatorTemplate is not used. -->
+
+  <ControlTheme x:Key="KariPageTab" TargetType="TabItem">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextNavMuted}" />
+    <Setter Property="FontSize" Value="{DynamicResource KariFontSizeLabel}" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="Padding" Value="8,8" />
+    <Setter Property="MinWidth" Value="58" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="TabItem">
+        <Panel Background="{TemplateBinding Background}">
+          <StackPanel Spacing="5"
+                      Margin="{TemplateBinding Padding}"
+                      HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+            <ContentPresenter x:Name="PART_IconPresenter"
+                              Classes.noIcon="{Binding Icon, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static ObjectConverters.IsNull}}"
+                              Content="{TemplateBinding Icon}"
+                              ContentTemplate="{TemplateBinding IconTemplate}"
+                              HorizontalAlignment="Center" />
+            <ContentPresenter x:Name="PART_ContentPresenter"
+                              Classes.noIcon="{Binding Icon, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static ObjectConverters.IsNull}}"
+                              Content="{TemplateBinding Header}"
+                              ContentTemplate="{TemplateBinding HeaderTemplate}"
+                              HorizontalAlignment="Center"
+                              TextBlock.TextTrimming="CharacterEllipsis" />
+          </StackPanel>
+          <Border x:Name="PART_SelectedPipe" Background="{DynamicResource KariAccent}" IsVisible="False" />
+          <Border x:Name="FocusRing"
+                  BorderBrush="{DynamicResource KariAccent}"
+                  BorderThickness="1"
+                  IsVisible="False"
+                  IsHitTestVisible="False" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^ /template/ ContentPresenter#PART_IconPresenter.noIcon">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+
+    <!-- The line is on the side of the page -->
+    <Style Selector="^[TabStripPlacement=Top] /template/ Border#PART_SelectedPipe">
+      <Setter Property="Height" Value="2" />
+      <Setter Property="VerticalAlignment" Value="Bottom" />
+    </Style>
+    <Style Selector="^[TabStripPlacement=Bottom] /template/ Border#PART_SelectedPipe">
+      <Setter Property="Height" Value="2" />
+      <Setter Property="VerticalAlignment" Value="Top" />
+    </Style>
+    <Style Selector="^[TabStripPlacement=Left] /template/ Border#PART_SelectedPipe">
+      <Setter Property="Width" Value="2" />
+      <Setter Property="HorizontalAlignment" Value="Right" />
+    </Style>
+    <Style Selector="^[TabStripPlacement=Right] /template/ Border#PART_SelectedPipe">
+      <Setter Property="Width" Value="2" />
+      <Setter Property="HorizontalAlignment" Value="Left" />
+    </Style>
+
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource KariOverlaySubtle}" />
+      <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    </Style>
+    <Style Selector="^:selected">
+      <Setter Property="Background" Value="{DynamicResource KariAccentTabBg}" />
+      <Setter Property="Foreground" Value="{DynamicResource KariAccentText}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="^:selected /template/ Border#PART_SelectedPipe">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^:focus-visible /template/ Border#FocusRing">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource KariDisabledOpacity}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="KariPageTextTab" TargetType="TabItem" BasedOn="{StaticResource KariPageTab}">
+    <Setter Property="FontSize" Value="{DynamicResource KariFontSizeControl}" />
+    <Style Selector="^ /template/ ContentPresenter#PART_IconPresenter">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+  </ControlTheme>
+
+  <!-- A tab without an icon still shows its text -->
+  <ControlTheme x:Key="KariPageIconTab" TargetType="TabItem" BasedOn="{StaticResource KariPageTab}">
+    <Setter Property="MinWidth" Value="42" />
+    <Setter Property="AutomationProperties.Name" Value="{Binding $self.Header, Converter={x:Static controls:KariNavigationPath.NoControl}}" />
+    <Setter Property="ToolTip.Tip" Value="{Binding $self.Header, Converter={x:Static controls:KariNavigationPath.NoControl}}" />
+    <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter:not(.noIcon)">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="KariPageTabControl" TargetType="TabControl">
+    <Setter Property="Template">
+      <ControlTemplate TargetType="TabControl">
+        <DockPanel>
+          <Border x:Name="TabStrip"
+                  DockPanel.Dock="{TemplateBinding TabStripPlacement}"
+                  Background="{DynamicResource KariSurface0}"
+                  BorderBrush="{DynamicResource KariBorderSubtle}">
+            <ItemsPresenter x:Name="PART_ItemsPresenter" />
+          </Border>
+          <Panel ClipToBounds="True">
+            <ContentPresenter x:Name="PART_SelectedContentHost2" IsVisible="False" />
+            <ContentPresenter x:Name="PART_SelectedContentHost" />
+          </Panel>
+        </DockPanel>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^ /template/ ItemsPresenter#PART_ItemsPresenter">
+      <Setter Property="ItemsPanel">
+        <ItemsPanelTemplate>
+          <UniformGrid Rows="1" />
+        </ItemsPanelTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="^[TabStripPlacement=Left] /template/ ItemsPresenter#PART_ItemsPresenter, ^[TabStripPlacement=Right] /template/ ItemsPresenter#PART_ItemsPresenter">
+      <Setter Property="ItemsPanel">
+        <ItemsPanelTemplate>
+          <StackPanel />
+        </ItemsPanelTemplate>
+      </Setter>
+    </Style>
+
+    <Style Selector="^[TabStripPlacement=Top] /template/ Border#TabStrip">
+      <Setter Property="BorderThickness" Value="0,0,0,1" />
+    </Style>
+    <Style Selector="^[TabStripPlacement=Bottom] /template/ Border#TabStrip">
+      <Setter Property="BorderThickness" Value="0,1,0,0" />
+    </Style>
+    <Style Selector="^[TabStripPlacement=Left] /template/ Border#TabStrip">
+      <Setter Property="BorderThickness" Value="0,0,1,0" />
+    </Style>
+    <Style Selector="^[TabStripPlacement=Right] /template/ Border#TabStrip">
+      <Setter Property="BorderThickness" Value="1,0,0,0" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type TabbedPage}" TargetType="TabbedPage">
+    <Setter Property="Background" Value="{DynamicResource KariCanvasBg}" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="TabbedPage">
+        <Panel Background="{TemplateBinding Background}">
+          <TabControl x:Name="PART_TabControl" Theme="{StaticResource KariPageTabControl}" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^ /template/ TabControl#PART_TabControl">
+      <Setter Property="ItemContainerTheme" Value="{StaticResource KariPageTab}" />
+    </Style>
+    <Style Selector="^.textOnly /template/ TabControl#PART_TabControl">
+      <Setter Property="ItemContainerTheme" Value="{StaticResource KariPageTextTab}" />
+    </Style>
+    <Style Selector="^.iconsOnly /template/ TabControl#PART_TabControl">
+      <Setter Property="ItemContainerTheme" Value="{StaticResource KariPageIconTab}" />
+    </Style>
+  </ControlTheme>
+
+</ResourceDictionary>

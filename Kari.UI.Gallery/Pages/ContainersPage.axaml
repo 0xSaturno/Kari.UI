@@ -123,6 +123,18 @@
       </Grid>
     </kari:KariCard>
 
+    <kari:KariCard Header="HeaderedContentControl + TransitioningContentControl">
+      <HeaderedContentControl Header="Header">
+        <StackPanel Spacing="8">
+          <ListBox x:Name="Transitions" Classes="chips" SelectedIndex="0" AutomationProperties.Name="Content to show">
+            <x:String>First</x:String>
+            <x:String>Second</x:String>
+          </ListBox>
+          <TransitioningContentControl Content="{Binding #Transitions.SelectedItem}" />
+        </StackPanel>
+      </HeaderedContentControl>
+    </kari:KariCard>
+
     <kari:KariCard Header="Separator">
       <Separator />
     </kari:KariCard>

@@ -1,5 +1,6 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:Kari.UI.Controls">
 
   <!-- The pane lies on top; PaneSpace keeps room for it beside the content in the inline and compact modes -->
   <ControlTheme x:Key="{x:Type SplitView}" TargetType="SplitView">
@@ -38,7 +39,8 @@
     <Style Selector="^ /template/ Panel#PART_PaneRoot, ^ /template/ Border#PaneSpace">
       <Setter Property="Transitions">
         <Transitions>
-          <DoubleTransition Property="Width" Duration="0:0:0.15" Easing="CubicEaseOut" />
+          <controls:KariSizeTransition Property="Width" Duration="0:0:0.15" Easing="CubicEaseOut" />
+          <controls:KariSizeTransition Property="Height" Duration="0:0:0.15" Easing="CubicEaseOut" />
         </Transitions>
       </Setter>
     </Style>
@@ -50,6 +52,10 @@
       <Setter Property="Width" Value="{Binding $parent[SplitView].OpenPaneLength}" />
     </Style>
 
+    <!-- Tab must not go into a pane that cannot be seen -->
+    <Style Selector="^:overlay:closed /template/ Panel#PART_PaneRoot, ^:inline:closed /template/ Panel#PART_PaneRoot">
+      <Setter Property="KeyboardNavigation.TabNavigation" Value="None" />
+    </Style>
     <Style Selector="^:right /template/ Panel#PART_PaneRoot">
       <Setter Property="HorizontalAlignment" Value="Right" />
     </Style>
@@ -58,6 +64,43 @@
     </Style>
     <Style Selector="^:right /template/ Border#PaneEdge">
       <Setter Property="HorizontalAlignment" Value="Left" />
+    </Style>
+
+    <!-- At the top or bottom the pane has a height and the full width.
+         shortcut: a closed pane that moves from the top to the bottom shows until it is opened once, replace the transition when an app needs that -->
+    <Style Selector="^:top, ^:bottom">
+      <Style Selector="^ /template/ Panel#PART_PaneRoot">
+        <Setter Property="Width" Value="NaN" />
+        <Setter Property="Height" Value="0" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="VerticalAlignment" Value="Top" />
+      </Style>
+      <Style Selector="^ /template/ Border#PaneSpace">
+        <Setter Property="Width" Value="NaN" />
+        <Setter Property="Height" Value="0" />
+        <Setter Property="DockPanel.Dock" Value="Top" />
+      </Style>
+      <Style Selector="^ /template/ Border#PaneEdge">
+        <Setter Property="Width" Value="NaN" />
+        <Setter Property="Height" Value="1" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="VerticalAlignment" Value="Bottom" />
+      </Style>
+      <Style Selector="^:compactinline /template/ Panel#PART_PaneRoot, ^:compactoverlay /template/ Panel#PART_PaneRoot, ^:compactinline /template/ Border#PaneSpace, ^:compactoverlay /template/ Border#PaneSpace">
+        <Setter Property="Height" Value="{Binding $parent[SplitView].CompactPaneLength}" />
+      </Style>
+      <Style Selector="^:open /template/ Panel#PART_PaneRoot, ^:inline:open /template/ Border#PaneSpace, ^:compactinline:open /template/ Border#PaneSpace">
+        <Setter Property="Height" Value="{Binding $parent[SplitView].OpenPaneLength}" />
+      </Style>
+    </Style>
+    <Style Selector="^:bottom /template/ Panel#PART_PaneRoot">
+      <Setter Property="VerticalAlignment" Value="Bottom" />
+    </Style>
+    <Style Selector="^:bottom /template/ Border#PaneSpace">
+      <Setter Property="DockPanel.Dock" Value="Bottom" />
+    </Style>
+    <Style Selector="^:bottom /template/ Border#PaneEdge">
+      <Setter Property="VerticalAlignment" Value="Top" />
     </Style>
 
     <Style Selector="^:overlay:open /template/ Border#LightDismissLayer, ^:compactoverlay:open /template/ Border#LightDismissLayer">

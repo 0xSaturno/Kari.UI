@@ -1,0 +1,210 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:Kari.UI.Controls">
+
+  <!-- Avalonia 12 only. The orbit marks the selected row like in ListBox.orbitList, so all rows must have the same height.
+       Add Classes="noOrbit" to hide it: the rows then start at the edge and the selected one gets the accent bar. -->
+
+  <!-- Padding is the space beside the headers, as wide as the one beside the cells -->
+  <ControlTheme x:Key="KariTableViewScrollViewer" TargetType="ScrollViewer">
+    <Setter Property="Template">
+      <ControlTemplate TargetType="ScrollViewer">
+        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,*,Auto">
+          <Border Grid.ColumnSpan="2"
+                  Background="{DynamicResource KariSurface2}"
+                  CornerRadius="{DynamicResource KariCompactRadius}" />
+          <Border Height="28"
+                  Padding="{TemplateBinding Padding}"
+                  CornerRadius="{DynamicResource KariCompactRadius}"
+                  ClipToBounds="True">
+            <TableViewColumnHeadersPresenter />
+          </Border>
+
+          <ScrollContentPresenter x:Name="PART_ContentPresenter"
+                                  Grid.Row="1"
+                                  Background="{TemplateBinding Background}"
+                                  HorizontalSnapPointsType="{TemplateBinding HorizontalSnapPointsType}"
+                                  VerticalSnapPointsType="{TemplateBinding VerticalSnapPointsType}"
+                                  HorizontalSnapPointsAlignment="{TemplateBinding HorizontalSnapPointsAlignment}"
+                                  VerticalSnapPointsAlignment="{TemplateBinding VerticalSnapPointsAlignment}"
+                                  ScrollViewer.IsScrollInertiaEnabled="{TemplateBinding IsScrollInertiaEnabled}">
+            <ScrollContentPresenter.GestureRecognizers>
+              <ScrollGestureRecognizer CanHorizontallyScroll="{Binding CanHorizontallyScroll, ElementName=PART_ContentPresenter}"
+                                       CanVerticallyScroll="{Binding CanVerticallyScroll, ElementName=PART_ContentPresenter}"
+                                       IsScrollInertiaEnabled="{Binding (ScrollViewer.IsScrollInertiaEnabled), ElementName=PART_ContentPresenter}" />
+            </ScrollContentPresenter.GestureRecognizers>
+          </ScrollContentPresenter>
+
+          <ScrollBar x:Name="PART_HorizontalScrollBar" Grid.Row="2" Orientation="Horizontal" />
+          <ScrollBar x:Name="PART_VerticalScrollBar" Grid.Row="1" Grid.Column="1" Orientation="Vertical" />
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type TableViewColumnHeader}" TargetType="TableViewColumnHeader">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextMuted}" />
+    <Setter Property="FontSize" Value="{DynamicResource KariFontSizeLabel}" />
+    <Setter Property="Padding" Value="10,0" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="TableViewColumnHeader">
+        <Panel>
+          <ContentPresenter x:Name="PART_ContentPresenter"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            Padding="{TemplateBinding Padding}"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+          <Thumb x:Name="PART_Resizer"
+                 Theme="{StaticResource KariTableViewResizer}"
+                 HorizontalAlignment="Right"
+                 IsEnabled="{Binding Column?.CanUserEffectivelyResize, RelativeSource={RelativeSource TemplatedParent}, FallbackValue=False}" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource KariListRowHover}" />
+      <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="KariTableViewResizer" TargetType="Thumb">
+    <Setter Property="Width" Value="9" />
+    <Setter Property="Cursor" Value="SizeWestEast" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="Thumb">
+        <Border Background="Transparent">
+          <Border x:Name="Line" Width="2" HorizontalAlignment="Right" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover /template/ Border#Line">
+      <Setter Property="Background" Value="{DynamicResource KariBorderHover}" />
+    </Style>
+    <Style Selector="^:pressed /template/ Border#Line">
+      <Setter Property="Background" Value="{DynamicResource KariAccent}" />
+    </Style>
+  </ControlTheme>
+
+  <!-- The first cell of the selected row is styled in Themes/Avalonia12.axaml -->
+  <ControlTheme x:Key="{x:Type TableViewCell}" TargetType="TableViewCell">
+    <Setter Property="Padding" Value="10,0" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type TableViewRow}" TargetType="TableViewRow">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Padding" Value="26,0,0,0" />
+    <Setter Property="MinHeight" Value="30" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KariItemRadius}" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="TableViewRow">
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}">
+          <Panel>
+            <Border x:Name="SelectionBar" Width="3" HorizontalAlignment="Left" />
+            <TableViewCellsPresenter x:Name="PART_CellsPresenter" Margin="{TemplateBinding Padding}" />
+            <Border x:Name="FocusRing"
+                    BorderBrush="{DynamicResource KariAccent}"
+                    BorderThickness="1"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    IsVisible="False"
+                    IsHitTestVisible="False" />
+          </Panel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource KariListRowHover}" />
+    </Style>
+    <Style Selector="^:selected">
+      <Setter Property="Background" Value="{DynamicResource KariAccentRowSelected}" />
+    </Style>
+    <Style Selector="^:selected:pointerover">
+      <Setter Property="Background" Value="{DynamicResource KariAccentRowSelectedHover}" />
+    </Style>
+    <Style Selector="^:focus-visible /template/ Border#FocusRing">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource KariDisabledOpacity}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="KariPlainTableViewRow" TargetType="TableViewRow" BasedOn="{StaticResource {x:Type TableViewRow}}">
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="CornerRadius" Value="0" />
+    <Style Selector="^:selected /template/ Border#SelectionBar">
+      <Setter Property="Background" Value="{DynamicResource KariAccent}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type TableView}" TargetType="TableView">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KariBorderSubtle}" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto" />
+    <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+    <Setter Property="ScrollViewer.IsScrollChainingEnabled" Value="True" />
+    <Setter Property="TextBlock.TextTrimming" Value="CharacterEllipsis" />
+    <Setter Property="ItemsPanel">
+      <ItemsPanelTemplate>
+        <VirtualizingStackPanel />
+      </ItemsPanelTemplate>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate TargetType="TableView">
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                ClipToBounds="True">
+          <ScrollViewer x:Name="PART_ScrollViewer"
+                        Theme="{StaticResource KariTableViewScrollViewer}"
+                        AllowAutoHide="False"
+                        HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}"
+                        VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}"
+                        IsScrollChainingEnabled="{TemplateBinding (ScrollViewer.IsScrollChainingEnabled)}"
+                        BringIntoViewOnFocusChange="{TemplateBinding (ScrollViewer.BringIntoViewOnFocusChange)}">
+            <Panel Margin="{TemplateBinding Padding}">
+              <ItemsPresenter x:Name="PART_ItemsPresenter"
+                              ItemsPanel="{TemplateBinding ItemsPanel}" />
+              <controls:KariOrbitPager x:Name="Orbit"
+                                       Orientation="Vertical"
+                                       HorizontalAlignment="Left"
+                                       Margin="5,0,0,0"
+                                       IsHitTestVisible="False"
+                                       Focusable="False"
+                                       AutomationProperties.AccessibilityView="Raw"
+                                       SlideCount="{TemplateBinding ItemCount}"
+                                       SelectedIndex="{TemplateBinding SelectedIndex}" />
+            </Panel>
+          </ScrollViewer>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^ /template/ ScrollViewer#PART_ScrollViewer">
+      <Setter Property="Padding" Value="26,0,0,0" />
+    </Style>
+    <Style Selector="^.noOrbit">
+      <Setter Property="ItemContainerTheme" Value="{StaticResource KariPlainTableViewRow}" />
+    </Style>
+    <Style Selector="^.noOrbit /template/ ScrollViewer#PART_ScrollViewer">
+      <Setter Property="Padding" Value="0" />
+    </Style>
+    <Style Selector="^.noOrbit /template/ controls|KariOrbitPager#Orbit">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+  </ControlTheme>
+
+</ResourceDictionary>

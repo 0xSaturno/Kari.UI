@@ -31,6 +31,25 @@
     </Style>
   </ControlTheme>
 
+  <MenuFlyout x:Key="KariTextBoxMenu">
+    <MenuItem Header="Cut" Command="{Binding $parent[TextBox].Cut}" IsEnabled="{Binding $parent[TextBox].CanCut}" InputGesture="{x:Static TextBox.CutGesture}" />
+    <MenuItem Header="Copy" Command="{Binding $parent[TextBox].Copy}" IsEnabled="{Binding $parent[TextBox].CanCopy}" InputGesture="{x:Static TextBox.CopyGesture}" />
+    <MenuItem Header="Paste" Command="{Binding $parent[TextBox].Paste}" IsEnabled="{Binding $parent[TextBox].CanPaste}" InputGesture="{x:Static TextBox.PasteGesture}" />
+  </MenuFlyout>
+
+  <MenuFlyout x:Key="KariSelectableTextMenu">
+    <MenuItem Header="Copy" Command="{Binding $parent[SelectableTextBlock].Copy}" IsEnabled="{Binding $parent[SelectableTextBlock].CanCopy}" InputGesture="{x:Static TextBox.CopyGesture}" />
+  </MenuFlyout>
+
+  <ControlTheme x:Key="{x:Type SelectableTextBlock}" TargetType="SelectableTextBlock">
+    <Setter Property="SelectionBrush" Value="{DynamicResource KariAccentTextSelection}" />
+    <Setter Property="SelectionForegroundBrush" Value="{DynamicResource KariTextOnAccent}" />
+    <Style Selector="^:not(:disabled)">
+      <Setter Property="Cursor" Value="IBeam" />
+      <Setter Property="ContextFlyout" Value="{StaticResource KariSelectableTextMenu}" />
+    </Style>
+  </ControlTheme>
+
   <ControlTheme x:Key="{x:Type TextBox}" TargetType="TextBox">
     <Setter Property="MinHeight" Value="{DynamicResource KariControlHeight}" />
     <Setter Property="Padding" Value="9,4" />
@@ -44,6 +63,7 @@
     <Setter Property="SelectionBrush" Value="{DynamicResource KariAccentTextSelection}" />
     <Setter Property="SelectionForegroundBrush" Value="{DynamicResource KariTextOnAccent}" />
     <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="ContextFlyout" Value="{StaticResource KariTextBoxMenu}" />
     <Setter Property="Template">
       <ControlTemplate TargetType="TextBox">
         <DataValidationErrors>

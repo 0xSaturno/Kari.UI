@@ -14,10 +14,10 @@
     <DebugType Condition="'$(_IsPacking)' == 'true'">none</DebugType>
   </PropertyGroup>
 
-  <!-- Avalonia 11 and 12 need separate builds: 0.1.x is for 11, and 0.2.x, built with -p:KariAvalonia=12, is for 12. -->
+  <!-- Avalonia 11 and 12 need separate builds: 0.1.x is for 11, and 0.2 and later, built with -p:KariAvalonia=12, is for 12. -->
   <PropertyGroup>
-    <Version>0.1.1</Version>
-    <Version Condition="'$(KariAvalonia)' == '12'">0.2.1</Version>
+    <Version>0.1.2</Version>
+    <Version Condition="'$(KariAvalonia)' == '12'">0.3.0</Version>
     <DefineConstants Condition="'$(KariAvalonia)' == '12'">$(DefineConstants);AVALONIA12</DefineConstants>
     <Authors>Saturno</Authors>
     <Copyright>Copyright (c) 2026 Saturno</Copyright>
@@ -31,7 +31,8 @@
   </PropertyGroup>
 
   <ItemGroup Condition="'$(KariAvalonia)' != '12'">
-    <AvaloniaXaml Remove="Themes/WindowDecorations.axaml" />
+    <!-- Controls that only Avalonia 12 has -->
+    <AvaloniaXaml Remove="Themes/Avalonia12.axaml;Themes/CarouselPage.axaml;Themes/CommandBar.axaml;Themes/ContentPage.axaml;Themes/DrawerPage.axaml;Themes/GroupBox.axaml;Themes/NavigationPage.axaml;Themes/PipsPager.axaml;Themes/TabbedPage.axaml;Themes/TableView.axaml;Themes/WindowDecorations.axaml" />
     <PackageReference Include="Avalonia" Version="[11.2.3,12.0)" />
     <PackageReference Include="Avalonia.Controls.DataGrid" Version="[11.2.3,12.0)" />
     <Using Include="Avalonia.Interactivity.RoutedEventArgs" Alias="LostFocusEventArgs" />

@@ -3,6 +3,7 @@ using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
+using Avalonia.Layout;
 using Avalonia.Markup.Xaml;
 using Avalonia.Markup.Xaml.Styling;
 using Avalonia.Media;
@@ -29,27 +30,49 @@ public class KariTheme : Styles
     {
         AvaloniaXamlLoader.Load(sp, this);
 #if AVALONIA12
-        ((ResourceDictionary)Resources).MergedDictionaries.Add(
-            new ResourceInclude((Uri?)null) { Source = new Uri("avares://Kari.UI/Themes/WindowDecorations.axaml") });
+        Insert(0, new StyleInclude((Uri?)null) { Source = new Uri("avares://Kari.UI/Themes/Avalonia12.axaml") });
 #endif
         ApplyAccent();
     }
 
 #if AVALONIA12
-    // Avalonia 12 ends the animations of a theme when their control leaves the window, and does not start them when it comes back.
-    static KariTheme() => Control.LoadedEvent.AddClassHandler<Control>((control, _) =>
+    static KariTheme()
     {
-        string? running = control switch
+        // Avalonia 12 ends the animations of a theme when their control leaves the window, and does not start them when it comes back.
+        Control.LoadedEvent.AddClassHandler<Control>((control, _) =>
         {
-            KariSpinner { IsActive: true } => ":active",
-            KariEasingPreview { IsPlaying: true } => ":playing",
-            ProgressBar { IsIndeterminate: true } => ":indeterminate",
-            _ => null
-        };
-        if (running == null) return;
-        ((IPseudoClasses)control.Classes).Set(running, false);
-        ((IPseudoClasses)control.Classes).Set(running, true);
-    });
+            string? running = control switch
+            {
+                KariSpinner { IsActive: true } => ":active",
+                KariEasingPreview { IsPlaying: true } => ":playing",
+                ProgressBar { IsIndeterminate: true } => ":indeterminate",
+                _ => null
+            };
+            if (running == null) return;
+            ((IPseudoClasses)control.Classes).Set(running, false);
+            ((IPseudoClasses)control.Classes).Set(running, true);
+        });
+
+        // Selectors cannot read IsSelected, and CarouselPage.peek dims the other pages
+        SelectingItemsControl.IsSelectedProperty.Changed.AddClassHandler<Control>((item, e) =>
+        {
+            if (item.Parent is CarouselPage or Carousel) item.Classes.Set("current", e.GetNewValue<bool>());
+        });
+
+        // The outermost visible dot of a PipsPager is smaller where more pages follow
+        ScrollViewer.ScrollChangedEvent.AddClassHandler<PipsPager>((pager, e) =>
+        {
+            if (e.Source is not ScrollViewer { TemplatedParent: ListBox list } viewer) return;
+            bool across = pager.Orientation == Orientation.Horizontal;
+            var (offset, view, all) = (viewer.Offset, viewer.Viewport, viewer.Extent);
+            double from = across ? offset.X : offset.Y, to = from + (across ? view.Width : view.Height), end = across ? all.Width : all.Height;
+            foreach (var pip in list.GetRealizedContainers())
+            {
+                double middle = across ? pip.Bounds.Center.X : pip.Bounds.Center.Y, size = across ? pip.Bounds.Width : pip.Bounds.Height;
+                pip.Classes.Set("edge", from > 1 && middle < from + size || to < end - 1 && middle > to - size);
+            }
+        });
+    }
 #else
     // Avalonia 11 must be told which layers belong to a popup. Avalonia 12 dropped the property, so the templates cannot set it.
     static KariTheme() => TemplatedControl.TemplateAppliedEvent.AddClassHandler<TemplatedControl>((control, e) =>

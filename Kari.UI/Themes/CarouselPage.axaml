@@ -1,0 +1,54 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- Avalonia 12 only. It looks like Kari's Carousel. Add Classes="peek" to show the edges of the pages beside the current one;
+       Themes/Avalonia12.axaml dims them. -->
+
+  <ControlTheme x:Key="KariPeekCarousel" TargetType="Carousel">
+    <Setter Property="ViewportFraction" Value="0.75" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="Carousel">
+        <Grid RowDefinitions="*,Auto">
+          <ScrollViewer x:Name="PART_ScrollViewer"
+                        BringIntoViewOnFocusChange="False"
+                        HorizontalScrollBarVisibility="Hidden"
+                        VerticalScrollBarVisibility="Hidden">
+            <ItemsPresenter x:Name="PART_ItemsPresenter"
+                            ItemsPanel="{TemplateBinding ItemsPanel}"
+                            Margin="{TemplateBinding Padding}" />
+          </ScrollViewer>
+          <PipsPager Grid.Row="1"
+                     Margin="0,6,0,0"
+                     HorizontalAlignment="Center"
+                     IsPreviousButtonVisible="False"
+                     IsNextButtonVisible="False"
+                     NumberOfPages="{TemplateBinding ItemCount}"
+                     SelectedPageIndex="{TemplateBinding SelectedIndex, Mode=TwoWay}" />
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type CarouselPage}" TargetType="CarouselPage">
+    <Setter Property="Background" Value="{DynamicResource KariCanvasBg}" />
+    <Setter Property="Foreground" Value="{DynamicResource KariTextPrimary}" />
+    <Setter Property="PageTransition">
+      <PageSlide Duration="0:0:0.42" SlideInEasing="CubicEaseOut" SlideOutEasing="CubicEaseOut" />
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate TargetType="CarouselPage">
+        <Border Background="{TemplateBinding Background}" Padding="0,0,0,6">
+          <Carousel x:Name="PART_Carousel"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    CornerRadius="0" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^.peek /template/ Carousel#PART_Carousel">
+      <Setter Property="Theme" Value="{StaticResource KariPeekCarousel}" />
+    </Style>
+  </ControlTheme>
+
+</ResourceDictionary>

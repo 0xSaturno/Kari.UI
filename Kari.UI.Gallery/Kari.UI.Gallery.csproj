@@ -13,7 +13,13 @@
   <PropertyGroup>
     <AvaloniaVersion>11.2.3</AvaloniaVersion>
     <AvaloniaVersion Condition="'$(KariAvalonia)' == '12'">12.1.0</AvaloniaVersion>
+    <DefineConstants Condition="'$(KariAvalonia)' == '12'">$(DefineConstants);AVALONIA12</DefineConstants>
   </PropertyGroup>
+
+  <ItemGroup Condition="'$(KariAvalonia)' != '12'">
+    <AvaloniaXaml Remove="Pages/Avalonia12Page.axaml" />
+    <Compile Remove="Pages/Avalonia12Page.axaml.cs" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Avalonia.Desktop" Version="$(AvaloniaVersion)" />

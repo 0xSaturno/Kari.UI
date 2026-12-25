@@ -12,6 +12,9 @@ public partial class MainWindow : KariWindow
     public MainWindow()
     {
         InitializeComponent();
+#if AVALONIA12
+        Nav.Items.Add(new ListBoxItem { Content = "Avalonia 12", Tag = new Pages.Avalonia12Page() });
+#endif
         Tones.ItemsSource = Enum.GetValues<KariTone>();
         Tones.SelectedItem = KariTheme.TryGetCurrent()!.Tone;
         Tones.SelectionChanged += (_, _) => KariTheme.TryGetCurrent()!.Tone = (KariTone)Tones.SelectedItem!;
@@ -45,7 +48,7 @@ public partial class MainWindow : KariWindow
         foreach (var item in Nav.Items.Cast<ListBoxItem>())
         {
             Nav.SelectedItem = item;
-            await Task.Delay(300); // layout and hover/selection transitions
+            await Task.Delay(900); // loading a large page, then hover/selection transitions
             using var shot = new RenderTargetBitmap(PixelSize.FromSize(PageHost.Bounds.Size, 1));
             shot.Render(PageHost);
             shot.Save(Path.Combine(folder, $"{item.Content}.png"));
