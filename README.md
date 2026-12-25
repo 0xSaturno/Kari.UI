@@ -1,5 +1,9 @@
 ![Kari.UI: Avalonia themes and controls for creative apps](https://raw.githubusercontent.com/0xSaturno/Kari.UI/main/.github/banner.svg)
 
+[![NuGet version](https://img.shields.io/nuget/v/Kari.UI?style=flat-square&label=NuGet&color=0369A1)](https://www.nuget.org/packages/Kari.UI)
+[![Avalonia 11 and 12](https://img.shields.io/badge/Avalonia-11%20%7C%2012-0369A1?style=flat-square)](https://github.com/0xSaturno/Kari.UI#use-it-in-your-app)
+[![MIT license](https://img.shields.io/badge/License-MIT-0369A1?style=flat-square)](https://github.com/0xSaturno/Kari.UI/blob/main/LICENSE)
+
 Kari.UI is a compact dark theme and control library for [Avalonia](https://avaloniaui.net) desktop apps. It styles Avalonia's own controls, from buttons to the DataGrid, and adds new ones: a color picker with HDR, a command palette, an easing editor, a tool menu at the pointer, toasts, dialogs and more.
 
 ## Try it
