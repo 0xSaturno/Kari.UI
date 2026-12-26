@@ -6,7 +6,8 @@
   <!-- ======================================================================= -->
 
   <!-- Font Families -->
-  <FontFamily x:Key="KariFontMono">Consolas, Cascadia Mono, Monospace</FontFamily>
+  <!-- On Linux, Avalonia only finds the system's monospace font when the name stands alone. -->
+  <OnPlatform x:Key="KariFontMono" x:TypeArguments="FontFamily" Default="Consolas, Cascadia Mono, Monospace" Linux="Monospace" />
 
   <!-- Type Scale -->
   <x:Double x:Key="KariFontSizeBadge">10.5</x:Double>

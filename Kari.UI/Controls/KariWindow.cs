@@ -98,6 +98,8 @@ public class KariWindow : Window
         if (_maximizeButton != null) _maximizeButton.Click += OnMaximizeClick;
         if (_closeButton != null) _closeButton.Click += OnCloseClick;
 
+        if (SystemDrawsTitleBar && TitleBarContent == null)
+            SetCurrentValue(ShowTitleBarProperty, false);
         UpdateCaptionButtons();
     }
 
@@ -115,12 +117,23 @@ public class KariWindow : Window
         }
     }
 
+    /// <summary>On Linux, Avalonia leaves the system's title bar on unless the app turns it off, so a second one would show under it.</summary>
+    private bool SystemDrawsTitleBar => OperatingSystem.IsLinux() && !IsExtendedIntoWindowDecorations &&
+#if AVALONIA12
+        WindowDecorations == WindowDecorations.Full;
+#else
+        SystemDecorations == SystemDecorations.Full;
+#endif
+
     private void UpdateCaptionButtons()
     {
+        bool buttons = !SystemDrawsTitleBar;
         if (_minimizeButton != null)
-            _minimizeButton.IsVisible = !ShowAsDialog;
+            _minimizeButton.IsVisible = buttons && !ShowAsDialog;
         if (_maximizeButton != null)
-            _maximizeButton.IsVisible = !ShowAsDialog && CanResize;
+            _maximizeButton.IsVisible = buttons && !ShowAsDialog && CanResize;
+        if (_closeButton != null)
+            _closeButton.IsVisible = buttons;
     }
 
     private void OnTitleBarPointerPressed(object? sender, PointerPressedEventArgs e)
