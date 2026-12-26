@@ -77,14 +77,14 @@
     </StackPanel>
 
     <StackPanel Grid.Column="2" Spacing="12">
-      <kari:KariCard Header="ScrubNumberBox (drag, click to type, or Tab and arrow keys)">
+      <kari:KariCard Header="ScrubNumberBox (drag, click to type, Tab and arrow keys, or right-click to reset)">
         <StackPanel Spacing="8">
           <Grid ColumnDefinitions="*,8,*">
             <kari:ScrubNumberBox Label="X" LabelAccent="{DynamicResource KariSemanticDanger}" Value="128.5" Step="0.5" />
             <kari:ScrubNumberBox Grid.Column="2" Label="Y" LabelAccent="{DynamicResource KariSemanticSuccess}" Value="-42" />
           </Grid>
-          <kari:ScrubNumberBox Label="Rotation" Value="45" Suffix="°" Minimum="-180" Maximum="180" />
-          <kari:ScrubNumberBox Label="Scale" Value="1" Step="0.01" FormatString="0.00" Suffix="×" Minimum="0" />
+          <kari:ScrubNumberBox Label="Rotation" Value="45" DefaultValue="0" Suffix="°" Minimum="-180" Maximum="180" />
+          <kari:ScrubNumberBox Label="Scale" Value="1" DefaultValue="1" Step="0.01" FormatString="0.00" Suffix="×" Minimum="0" />
           <kari:ScrubNumberBox Label="Disabled" Value="10" IsEnabled="False" />
         </StackPanel>
       </kari:KariCard>

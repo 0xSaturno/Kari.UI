@@ -20,7 +20,7 @@ namespace Kari.UI.Controls;
 [TemplatePart("PART_LabelText", typeof(TextBlock))]
 [TemplatePart("PART_ValueText", typeof(TextBlock))]
 [TemplatePart("PART_EditBox", typeof(TextBox))]
-[PseudoClasses(":dragging", ":editing")]
+[PseudoClasses(":dragging", ":editing", ":resettable")]
 public class ScrubNumberBox : TemplatedControl
 {
     public static readonly StyledProperty<string> LabelProperty =
@@ -47,6 +47,9 @@ public class ScrubNumberBox : TemplatedControl
     public static readonly StyledProperty<double> MaximumProperty =
         AvaloniaProperty.Register<ScrubNumberBox, double>(nameof(Maximum), double.PositiveInfinity);
 
+    public static readonly StyledProperty<double> DefaultValueProperty =
+        AvaloniaProperty.Register<ScrubNumberBox, double>(nameof(DefaultValue), double.NaN);
+
     public static readonly DirectProperty<ScrubNumberBox, string> FormattedValueProperty =
         AvaloniaProperty.RegisterDirect<ScrubNumberBox, string>(
             nameof(FormattedValue),
@@ -60,6 +63,9 @@ public class ScrubNumberBox : TemplatedControl
     public string Suffix { get => GetValue(SuffixProperty); set => SetValue(SuffixProperty, value); }
     public double Minimum { get => GetValue(MinimumProperty); set => SetValue(MinimumProperty, value); }
     public double Maximum { get => GetValue(MaximumProperty); set => SetValue(MaximumProperty, value); }
+
+    /// <summary>What "Reset to Default" in the right-click menu goes back to. NaN, the default, leaves it out of the menu.</summary>
+    public double DefaultValue { get => GetValue(DefaultValueProperty); set => SetValue(DefaultValueProperty, value); }
 
     private string _formattedValue = "0";
     public string FormattedValue
@@ -136,18 +142,33 @@ public class ScrubNumberBox : TemplatedControl
         {
             UpdateDisplay();
         }
+        if (change.Property == DefaultValueProperty)
+            PseudoClasses.Set(":resettable", !double.IsNaN(DefaultValue));
         if (change.Property == ValueProperty)
             (ControlAutomationPeer.FromElement(this) as KariRangeAutomationPeer)?.RaiseValueChanged(change.GetOldValue<double>(), Value);
     }
 
     protected override AutomationPeer OnCreateAutomationPeer() => new KariRangeAutomationPeer(
-        this, AutomationControlType.Spinner, () => Label, () => (Value, Minimum, Maximum, Step),
-        value =>
+        this, AutomationControlType.Spinner, () => Label, () => (Value, Minimum, Maximum, Step), SetAndCommit);
+
+    /// <summary>Goes back to <see cref="DefaultValue"/>, if there is one. A text being typed is dropped.</summary>
+    public void ResetToDefault()
+    {
+        if (double.IsNaN(DefaultValue)) return;
+        if (_isEditing)
         {
-            DragStarted?.Invoke(this, EventArgs.Empty);
-            SetCurrentValue(ValueProperty, Math.Clamp(value, Minimum, Maximum));
-            ValueCommitted?.Invoke(this, Value);
-        });
+            CancelTextEdit();
+            FocusAfterEdit();
+        }
+        SetAndCommit(DefaultValue);
+    }
+
+    private void SetAndCommit(double value)
+    {
+        DragStarted?.Invoke(this, EventArgs.Empty);
+        SetCurrentValue(ValueProperty, Math.Clamp(value, Minimum, Maximum));
+        ValueCommitted?.Invoke(this, Value);
+    }
 
     private void UpdateDisplay()
     {
@@ -306,7 +327,8 @@ public class ScrubNumberBox : TemplatedControl
 
     private void OnEditBoxLostFocus(object? sender, RoutedEventArgs e)
     {
-        CommitTextEdit();
+        if (_editBox?.ContextFlyout?.IsOpen != true) // its menu gives the focus back, and needs the text until then
+            CommitTextEdit();
     }
 
     private void BeginTextEdit()

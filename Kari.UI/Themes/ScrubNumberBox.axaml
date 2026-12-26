@@ -2,6 +2,19 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:controls="using:Kari.UI.Controls">
 
+  <MenuFlyout x:Key="KariScrubNumberBoxMenu">
+    <MenuItem Header="Reset to Default" Command="{Binding $parent[controls:ScrubNumberBox].ResetToDefault}" />
+  </MenuFlyout>
+
+  <!-- KariTextBoxMenu and the reset -->
+  <MenuFlyout x:Key="KariScrubNumberBoxEditMenu">
+    <MenuItem Header="Cut" Command="{Binding $parent[TextBox].Cut}" IsEnabled="{Binding $parent[TextBox].CanCut}" InputGesture="{x:Static TextBox.CutGesture}" />
+    <MenuItem Header="Copy" Command="{Binding $parent[TextBox].Copy}" IsEnabled="{Binding $parent[TextBox].CanCopy}" InputGesture="{x:Static TextBox.CopyGesture}" />
+    <MenuItem Header="Paste" Command="{Binding $parent[TextBox].Paste}" IsEnabled="{Binding $parent[TextBox].CanPaste}" InputGesture="{x:Static TextBox.PasteGesture}" />
+    <Separator />
+    <MenuItem Header="Reset to Default" Command="{Binding $parent[controls:ScrubNumberBox].ResetToDefault}" />
+  </MenuFlyout>
+
   <ControlTheme x:Key="{x:Type controls:ScrubNumberBox}" TargetType="controls:ScrubNumberBox">
     <Setter Property="Height" Value="{DynamicResource KariCompactHeight}" />
     <Setter Property="MinWidth" Value="64" />
@@ -101,6 +114,12 @@
       <Setter Property="Background" Value="{DynamicResource KariInputBgFocus}" />
       <Setter Property="BorderBrush" Value="{DynamicResource KariAccent}" />
       <Setter Property="BoxShadow" Value="{DynamicResource KariFocusRingShadow}" />
+    </Style>
+    <Style Selector="^:resettable">
+      <Setter Property="ContextFlyout" Value="{StaticResource KariScrubNumberBoxMenu}" />
+    </Style>
+    <Style Selector="^:resettable /template/ TextBox#PART_EditBox">
+      <Setter Property="ContextFlyout" Value="{StaticResource KariScrubNumberBoxEditMenu}" />
     </Style>
     <Style Selector="^:disabled">
       <Setter Property="Opacity" Value="{DynamicResource KariDisabledOpacity}" />
